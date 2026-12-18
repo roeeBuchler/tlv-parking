@@ -6,5 +6,5 @@
   "assets": { "directory": "./public", "binding": "ASSETS", "not_found_handling": "none" },
   "observability": { "enabled": true },
   // users + favorites (D1 "tlv-parking", created 2026-10-14)
-  "d1_databases": [{ "binding": "DB", "database_name": "tlv-parking", "database_id": "c608be2d-35d3-4e6a-b379-be03dddfb43a" }]
+  "d1_databases": [{ "binding": "DB", "database_name": "tlv-parking", "database_id": "6ca86f47-b049-4c03-b7fc-d3a1b11121d2" }]
 }
