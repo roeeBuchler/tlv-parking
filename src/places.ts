@@ -16,6 +16,8 @@ export async function gisQuery(layer: number, params: Record<string, string>, ti
   for (const [k, v] of Object.entries({ f: "json", returnGeometry: "false", ...params })) u.searchParams.set(k, v);
   const r = await fetch(u, { headers: { "user-agent": UA }, signal: AbortSignal.timeout(timeoutMs) }).catch((e) => { if (retries < 1) throw e; });
   if (!r) return gisQuery(layer, params, timeoutMs, retries - 1);
+  // the GIS answers a short-lived 503 now and then (live snapshot run, 2026-12-20): wait a moment and retry
+  if (r.status >= 500 && retries > 0) { await new Promise((ok) => setTimeout(ok, 3000)); return gisQuery(layer, params, timeoutMs, retries - 1); }
   if (!r.ok) throw new Error(`GIS ${layer}: HTTP ${r.status}`);
   const j: any = await r.json();
   if (j.error) throw new Error(`GIS ${layer}: ${j.error.message}`);
