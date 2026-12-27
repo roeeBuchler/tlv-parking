@@ -1,4 +1,4 @@
-# Temporary: read-only check of the live page in a real Chrome. Not for merging.
+# Temporary: read-only check of the city's parking API. Not for merging.
 name: live probe
 on: { push: { branches: [claude/live-probe] } }
 permissions: { contents: read }
@@ -7,8 +7,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - run: |
-          for l in centralpark-24 centralpark-83 ahuzot-3 ahuzot-126; do
-            timeout 60 google-chrome --headless=new --no-sandbox --use-angle=swiftshader --enable-unsafe-swiftshader --window-size=1300,900 --virtual-time-budget=20000 --dump-dom "https://tlv-parking.roee-agents.workers.dev/?lot=$l" > $l.html 2> err.txt
-            echo "PAGE $l: $(grep -oP '<h2>[^<]*</h2>|<p><span class="status \w+"[^>]*>.*?</p>' $l.html | sed 's/<[^>]*>//g' | tr '\n' '|') pins:$(grep -o 'class="plate' $l.html | wc -l) dots:$(grep -o '<i class="live' $l.html | wc -l)"
+          for i in 1 2 3 4 5; do
+            curl -s -m 15 -D h.txt -o b.txt -A "tlv-parking-bot/1.0 (+https://github.com/roeeBuchler/tlv-parking)" https://api.tel-aviv.gov.il/parking/StationsStatus
+            echo "CALL $(date -u +%T) $(head -1 h.txt | tr -d '\r') $(head -c 130 b.txt)"; sleep 15
           done
-          grep -i "uncaught\|webgl" err.txt | head -3
+          echo "HEADERS"; grep -viE "set-cookie" h.txt
+          curl -s -m 15 -o /dev/null -w "ROBOTS %{http_code}\n" https://api.tel-aviv.gov.il/robots.txt
