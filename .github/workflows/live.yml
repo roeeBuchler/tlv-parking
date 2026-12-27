@@ -1,8 +1,8 @@
-# Backup only. The Worker refreshes occupancy itself every 5 minutes (wrangler.jsonc cron, src/live.ts); GitHub runs scheduled
-# jobs hours late. This writes the same D1 table without deploying, in case a source stops answering Cloudflare.
+# The city's occupancy (Ahuzot lots) -> D1, without deploying. The only thing that reads the city's parking API: the limit agreed
+# with the city is one read every 10 minutes, so never schedule this tighter and don't add retries.
 name: live snapshot
 on:
-  schedule: [{ cron: "*/5 * * * *" }]
+  schedule: [{ cron: "7,37 * * * *" }]
   workflow_dispatch:
 permissions: { contents: read }
 concurrency: live
