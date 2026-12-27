@@ -13,12 +13,12 @@ if (EN) {
   for (const a of ["aria-label", "title", "placeholder", "clear-label", "handle-label"]) document.querySelectorAll(`[data-en-${a}]`).forEach((e) => e.setAttribute(a, e.getAttribute(`data-en-${a}`)));
 }
 const P = new URL(location.href).searchParams;
-// "my settings" (discounts: resident, permit zone, Central Park app, Pango/Cello + bus; my car: height, disabled badge, motorcycle)
+// "my settings" (filters: EV charging, covered; discounts: resident, permit zone, Central Park app, Pango/Cello + bus; my car: height, disabled badge, motorcycle)
 // belong to the user, not the search: saved in this browser; a link's res/zone/... override them for that visit only
 const SAVED = (() => { try { return JSON.parse(localStorage.settings ?? "{}"); } catch { return {}; } })();
 const mine = (k) => (P.has(k) ? P.get(k) : SAVED[k] ?? "");
 const state = { lot: P.get("lot"), when: P.get("when") ?? "", dur: P.get("dur") ?? "120", res: mine("res") === "1" || !!mine("zone"), bus: mine("bus") === "1", cp: mine("cp") === "1", zone: mine("zone"),
-  ev: P.get("ev") === "1", cov: P.get("cov") === "1", acc: mine("acc") === "1", h: mine("h"), moto: mine("moto") === "1", walk: mine("walk"), center: null, view: "list", shown: 0, results: [], street: null, best: null, alts: [] };
+  ev: mine("ev") === "1", cov: mine("cov") === "1", acc: mine("acc") === "1", h: mine("h"), moto: mine("moto") === "1", walk: mine("walk"), center: null, view: "list", shown: 0, results: [], street: null, best: null, alts: [] };
 
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`); // scraped text: never raw HTML
 const LIVE = { free: L("פנוי", "Free"), few: L("מעט מקומות", "Few spaces"), full: L("מלא", "Full"), closed: L("סגור", "Closed") }; // "open" / "unknown" carry no occupancy
@@ -252,7 +252,7 @@ function showList(at) {
   state.shown = Math.max(state.shown, PAGE);
   view("list", title, sub, tools + (c && state.best ? bestCard(state.best) : "") + (c && state.street ? streetCard(state.street) : "")
     + (rows.length ? `<m3e-action-list id="items" variant="segmented">${rows.slice(0, state.shown).map(rowHtml).join("")}</m3e-action-list><div id="more" style="height:1px"></div>`
-      : `<div class="card">${c ? L("אין חניונים ידועים עד קילומטר מכאן. חפשו כתובת אחרת, או הסירו מסנן.", "No known lots within 1 km. Search another address, or remove a filter.") : L("אף חניון לא מתאים למסננים. הסירו מסנן כדי לראות עוד.", "No lot matches the filters. Remove one to see more.")}</div>`), at);
+      : `<div class="card">${c ? L("אין חניונים ידועים עד קילומטר מכאן. חפשו כתובת אחרת, או בדקו את הסינון בהגדרות.", "No known lots within 1 km. Search another address, or check the filters in settings.") : L("אף חניון לא מתאים לסינון שבהגדרות.", "No lot matches the filters in settings.")} <button class="link" data-settings>${L("לשינוי ההגדרות", "Change settings")}</button></div>`), at);
   if (rows.length > state.shown) moreSeen.observe($("#more"));
 }
 const moreSeen = new IntersectionObserver((es) => {
@@ -613,10 +613,11 @@ function showAccount(msg = "") {
   });
 }
 
-// --- my settings: discounts and car, saved in this browser; prices, lots and the street card follow them
-const PREFS = ["res", "zone", "cp", "bus", "h", "acc", "moto", "walk"], ZONES = [1, 2, 4, 6, 7, 9, 10, 12, 13], HEIGHTS = ["1.8", "1.9", "2", "2.1", "2.2"];
+// --- my settings: filters, discounts and car, saved in this browser; prices, lots and the street card follow them
+const PREFS = ["ev", "cov", "res", "zone", "cp", "bus", "h", "acc", "moto", "walk"], ZONES = [1, 2, 4, 6, 7, 9, 10, 12, 13], HEIGHTS = ["1.8", "1.9", "2", "2.1", "2.2"];
 function setLabel() {
-  const parts = [state.zone ? `${L("אזור", "Zone")} ${state.zone}` : state.res && L("תושב/ת", "Resident"), state.cp && L("סנטרל פארק", "Central Park"),
+  const parts = [state.ev && L("טעינה", "EV charging"), state.cov && L("מקורה", "Covered"), // first: they hide lots, so the chip must say so
+    state.zone ? `${L("אזור", "Zone")} ${state.zone}` : state.res && L("תושב/ת", "Resident"), state.cp && L("סנטרל פארק", "Central Park"),
     state.bus && L("פנגו + אוטובוס", "Pango + bus"), state.h && L(`עד ${(+state.h).toFixed(1)} מ׳`, `≤ ${(+state.h).toFixed(1)} m`), state.acc && L("תג נכה", "Disabled badge"), state.moto && L("אופנוע", "Motorcycle"),
     state.walk === "far" && L("הולך/ת רחוק", "Walks far"), state.walk === "near" && L("חונה קרוב", "Parks close")].filter(Boolean);
   $("#setTxt").textContent = parts.length ? parts.join(", ") : L("ההגדרות שלי", "My settings");
@@ -627,6 +628,9 @@ function showSettings() {
   const line = (k, ic, t, sub) => `<label class="set">${icon(ic)}<span>${t}<small>${sub}</small></span><m3e-switch name="${k}"${state[k] ? " checked" : ""}${k === "res" && state.zone ? " disabled" : ""}></m3e-switch></label>`;
   const pick = (k, ic, t, sub, opts) => `<div class="set tall">${icon(ic)}<span>${t}<small>${sub}</small></span><m3e-filter-chip-set data-pick="${k}" aria-label="${t}">${opts.map(([v, label]) => `<m3e-filter-chip value="${v}"${String(state[k]) === String(v) ? " selected" : ""}>${label}</m3e-filter-chip>`).join("")}</m3e-filter-chip-set></div>`;
   view("settings", L("ההגדרות שלי", "My settings"), L("המחירים והחניונים מוצגים לפיהן. נשמר בדפדפן הזה.", "Prices and lots follow these. Saved in this browser."), `
+    <h2>${L("להציג רק", "Show only")}</h2><div class="card group">
+      ${line("ev", "ev_station", L("חניונים עם טעינה", "Lots with EV charging"), L("רק כשידוע שיש עמדות", "Only where chargers are known"))}
+      ${line("cov", "garage", L("חניונים מקורים", "Covered lots"), L("רק כשידוע, לפי הגבלת הגובה", "Only where known, from the height limit"))}</div>
     <h2>${L("ההנחות שלי", "My discounts")}</h2><div class="card group">
       ${pick("zone", "badge", L("תו חניה אזורי", "Residential parking permit"), L("כחול-לבן חינם באזור התו", "Blue-white parking is free in your zone"), ZONES.map((z) => [z, z]))}
       ${line("res", "home", L("תושב/ת תל אביב-יפו", "Tel Aviv-Yafo resident"), L("מחיר תושב בחניוני אחוזות החוף", "Resident prices at Ahuzot HaHof lots"))}
@@ -650,7 +654,7 @@ vb.addEventListener("change", (e) => {
   }
   if (k === "zone") { const res = $("m3e-switch[name=res]"); if (state.zone) state.res = res.checked = true; res.disabled = !!state.zone; } // a permit means a resident
   try { localStorage.settings = JSON.stringify(Object.fromEntries(PREFS.map((x) => [x, state[x] === true ? "1" : state[x] || ""]))); } catch {}
-  setLabel();
+  setLabel(); sync();
   k === "moto" ? drawMoto() : load();
 });
 
@@ -690,11 +694,6 @@ const toggle = (name, open) => () => (state.view === name && (wide.matches || sh
 $("#whenBtn").addEventListener("click", toggle("when", showTime));
 $("#setBtn").addEventListener("click", toggle("settings", showSettings));
 $("#meBtn").addEventListener("click", toggle("me", () => showAccount()));
-$("#only").addEventListener("change", () => {
-  const on = $("#only").selected.map((c) => c.getAttribute("value"));
-  state.ev = on.includes("ev"); state.cov = on.includes("cov"); state.shown = 0;
-  sync(); load();
-});
 
 // language: reload with the other one, so every view is rebuilt from the same code path
 $("#langBtn").addEventListener("click", () => {
@@ -708,7 +707,6 @@ $("#langBtn").addEventListener("click", () => {
 // --- init from URL (deep links from the MCP land here)
 showWhen();
 setLabel();
-document.querySelectorAll("#only m3e-filter-chip").forEach((c) => (c.selected = state[c.getAttribute("value")]));
 showList(PEEK);
 dock();
 load();

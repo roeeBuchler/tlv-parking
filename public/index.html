@@ -75,9 +75,8 @@
   #langBtn:hover { background: var(--s-hi); }
   #opts { display: flex; gap: 8px; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; padding: 8px var(--edge) 12px; }
   #opts > * { flex: none; }
-  #opts m3e-assist-chip, #opts m3e-filter-chip { --m3e-chip-container-height: 40px; --m3e-chip-container-shape: 20px; --m3e-elevated-chip-container-color: var(--float);
-    --m3e-chip-label-text-color: var(--ink); --m3e-chip-unselected-label-text-color: var(--ink); border-radius: 20px; box-shadow: var(--shadow); }
-  #opts m3e-filter-chip-set { flex-wrap: nowrap; }
+  #opts m3e-assist-chip { --m3e-chip-container-height: 40px; --m3e-chip-container-shape: 20px; --m3e-elevated-chip-container-color: var(--float);
+    --m3e-chip-label-text-color: var(--ink); border-radius: 20px; box-shadow: var(--shadow); }
   #setBtn.on { --m3e-elevated-chip-container-color: var(--md-sys-color-secondary-container); --m3e-chip-label-text-color: var(--md-sys-color-on-secondary-container); }
   #loc { position: fixed; z-index: 9; inset-inline-end: 16px; bottom: calc(min(var(--sheet-h, 84px), 62dvh) + 16px); }
 
@@ -231,7 +230,7 @@
   .cal .today { box-shadow: inset 0 0 0 1px var(--blue); color: var(--blue); }
 
   /* settings, account */
-  .set { display: flex; align-items: center; gap: 16px; min-height: 64px; }
+  .set { display: flex; align-items: center; gap: 16px; min-height: 64px; box-sizing: border-box; padding: 9px 0; }
   .set + .set { border-top: 1px solid var(--line); }
   .set > span { flex: 1; font-size: 16px; line-height: 22px; }
   .set small { display: block; font-size: 14px; line-height: 20px; color: var(--dim); }
@@ -281,10 +280,6 @@
   <div id="opts">
     <m3e-assist-chip variant="elevated" id="whenBtn"><m3e-icon slot="icon" name="schedule"></m3e-icon><span id="whenTxt"></span></m3e-assist-chip>
     <m3e-assist-chip variant="elevated" id="setBtn"><m3e-icon slot="icon" name="tune"></m3e-icon><span id="setTxt"></span></m3e-assist-chip>
-    <m3e-filter-chip-set id="only" multi aria-label="סינון" data-en-aria-label="Filters">
-      <m3e-filter-chip variant="elevated" value="ev" title="רק חניונים עם עמדות טעינה ידועות" data-en-title="Only lots known to have EV chargers"><m3e-icon slot="icon" name="ev_station"></m3e-icon><span data-en="EV charging">טעינה</span></m3e-filter-chip>
-      <m3e-filter-chip variant="elevated" value="cov" title="רק חניונים שידוע שהם מקורים (נגזר מהגבלת גובה)" data-en-title="Only lots known to be covered (inferred from a height limit)"><m3e-icon slot="icon" name="garage"></m3e-icon><span data-en="Covered">מקורה</span></m3e-filter-chip>
-    </m3e-filter-chip-set>
   </div>
 </header>
 <m3e-fab id="loc" variant="surface" size="small" aria-label="המיקום שלי" data-en-aria-label="My location"><m3e-icon name="my_location"></m3e-icon></m3e-fab>
