@@ -1,10 +1,10 @@
 <!doctype html><html lang="he" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@6.12.0/dist/maplibre-gl.css">
-<style>html,body{margin:0;height:100%;overflow:hidden}#map{position:fixed;inset:0}.pin{width:14px;height:14px;border-radius:50%;background:#e60}</style><div id="map"></div>
-<script>window.LOG=[];const T0=performance.now();const lg=(...x)=>LOG.push(Math.round(performance.now()-T0)+" "+x.join(" "));addEventListener("error",e=>lg("ERR",e.message));addEventListener("unhandledrejection",e=>lg("REJ",e.reason?.message??e.reason));</script>
+<style>html,body{margin:0;height:100%;overflow:hidden}#map{position:fixed;inset:0}.pin{width:14px;height:14px;border-radius:50%;background:#e60}</style><div id="map"></div><pre id="L0" dir="ltr" style="position:fixed;left:8px;top:70px;z-index:99;background:#fffd;font:11px/14px monospace;max-width:94%;white-space:pre-wrap;margin:0"></pre>
+<script>window.LOG=[];const T0=performance.now();const lg=(...x)=>{LOG.push(Math.round(performance.now()-T0)+" "+x.join(" "));L0.textContent=location.search+"\n"+LOG.slice(-22).join("\n")};try{const n=+(sessionStorage.n??0)+1;sessionStorage.n=n;setTimeout(()=>lg("page load number",n))}catch{};addEventListener("error",e=>lg("ERR",e.message));addEventListener("unhandledrejection",e=>lg("REJ",e.reason?.message??e.reason));</script>
 <script type="module">
-import { Map, Marker } from "https://cdn.jsdelivr.net/npm/maplibre-gl@6.12.0/dist/maplibre-gl.mjs";
 const p=new URLSearchParams(location.search),EN=false;
+const { Map, Marker } = await import(`https://cdn.jsdelivr.net/npm/maplibre-gl@${p.get("v")??"6.12.0"}/dist/maplibre-gl.mjs`);
 const dark = matchMedia("(prefers-color-scheme: dark)");
 const MAPS = {
   light: { land: "#f4f3f1", block: "#efedea", green: "#cfeed8", sand: "#f7ecd0", water: "#96d9ec", house: "#e6e4e0", minor: "#dbe1e8", mid: "#c6d1dc", major: "#b3c2d1", fast: "#93a8bd", rail: "#cfcdca", text: "#4a5563", sea: "#1c6a80", halo: "#ffffff" },
