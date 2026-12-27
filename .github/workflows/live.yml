@@ -1,21 +1,56 @@
 # The city's occupancy (Ahuzot lots) -> D1, without deploying. The only thing that reads the city's parking API: the limit agreed
-# with the city is one read every 10 minutes, so never schedule this tighter and don't add retries.
+# with the city is one read every 10 minutes, so never shorten the wait and don't add retries.
+#
+# GitHub starts scheduled runs hours late, so each run starts the next one instead. The 10 minutes between them are the wait timer
+# of the environment "every-10-minutes" (repo Settings > Environments, set by the owner); no runner is held while it waits.
+# The schedule and pushes to main only restart the chain if it ever breaks. To stop it: Actions > live snapshot > Disable workflow.
 name: live snapshot
 on:
+  push: { branches: [main] }
   schedule: [{ cron: "7,37 * * * *" }]
   workflow_dispatch:
-permissions: { contents: read }
-concurrency: live
+permissions: { contents: read, actions: write }
+concurrency: live # one run at a time, the wait included
 jobs:
   run:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment: { name: every-10-minutes, deployment: false }
+    env: { GH_TOKEN: "${{ github.token }}", RUNS: "repos/${{ github.repository }}/actions/workflows/live.yml/runs" }
     steps:
+      # The limit itself, also when the wait timer is missing: count from the end of the last run that wasn't cancelled.
+      - name: At least 10 minutes since the last read?
+        id: slot
+        run: |
+          last=$(gh api "$RUNS?status=completed&per_page=30" --jq 'first(.workflow_runs[] | select(.conclusion != "cancelled") | .updated_at) // "2000-01-01T00:00:00Z"')
+          left=$(( $(date -d "$last" +%s) + 600 - $(date +%s) ))
+          echo "last run ended $last, $left s left"
+          if [ "$left" -gt 60 ]; then
+            echo "::notice::Too soon to read the city again. Is the 10-minute wait timer set on the environment every-10-minutes?"
+          else
+            if [ "$left" -gt 0 ]; then sleep "$left"; fi
+            echo "open=true" >> "$GITHUB_OUTPUT"
+          fi
       - uses: actions/checkout@v5
+        if: steps.slot.outputs.open
       - uses: actions/setup-node@v5
+        if: steps.slot.outputs.open
         with: { node-version: 22 }
-      - run: npm run live
+      - name: Read the city once
+        id: read
+        if: steps.slot.outputs.open
+        continue-on-error: true # a refusal waits for the next slot; the site hides a reading after 30 minutes
+        run: npm run live
       - uses: cloudflare/wrangler-action@v3
+        if: steps.read.outcome == 'success'
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           command: d1 execute tlv-parking --remote --yes --file=live.sql
+      # skipped when a step failed (GitHub mails the owner once, the schedule tries again later) or a run already waits its turn
+      - name: Start the next run
+        if: steps.slot.outputs.open
+        run: |
+          waiting=$(gh api "$RUNS?status=pending&per_page=1" --jq .total_count)
+          if [ "$waiting" = 0 ]; then gh workflow run live.yml --repo "$GITHUB_REPOSITORY" --ref main; fi

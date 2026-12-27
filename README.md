@@ -33,6 +33,7 @@ npm run dev         # http://localhost:8787
 
 1. Create a free Cloudflare account and run `npx wrangler login`. Run `npx wrangler d1 create tlv-parking` and paste the `database_id` it prints into `wrangler.jsonc`. Then run `npx wrangler d1 migrations apply tlv-parking --remote` and `npm run deploy`. The site goes live at `https://tlv-parking.<your-subdomain>.workers.dev`.
 2. For CI, add the repo secrets `CLOUDFLARE_API_TOKEN` (use the "Edit Cloudflare Workers" template) and `CLOUDFLARE_ACCOUNT_ID`. After that, every push to main deploys, and every Sunday a run refreshes the data, commits it and deploys.
+   For the city's occupancy every 10 minutes: Settings > Environments > New environment, name it `every-10-minutes`, and set its Wait timer to 10. Without it, `live.yml` reads only when GitHub starts a scheduled run (a few times a day).
 3. Optional, to add Foursquare's places to the index: on huggingface.co, sign in, accept the terms at `datasets/foursquare/fsq-os-places`, create a read token, and add it as the repo secret `HF_TOKEN` (locally: `HF_TOKEN=... npm run pois`).
 
 ## Connect an AI
