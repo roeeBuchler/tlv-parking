@@ -1,0 +1,24 @@
+# Looks at the public site's map in real browsers. Reads only; no secrets.
+name: map check
+on: { push: { branches: [design-preview], paths: [map-check.mjs, .github/workflows/map-check.yml] } }
+permissions: {}
+jobs:
+  chrome:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/setup-node@v5
+        with: { node-version: 22 }
+      - run: |
+          curl -fsS "https://raw.githubusercontent.com/${{ github.repository }}/${{ github.sha }}/map-check.mjs" -o map-check.mjs
+          node map-check.mjs "new|https://tlv-parking.roee-agents.workers.dev/|light" "old|https://tlv-parking.tlv-parking.workers.dev/|light" "dark|https://tlv-parking.roee-agents.workers.dev/?lang=en|dark"
+          for f in shots/*.jpg; do echo "SHOT $f $(base64 -w0 $f)"; done
+  iphone:
+    runs-on: macos-latest
+    steps:
+      - run: |
+          xcrun simctl list devices available | grep iPhone | head -12
+          U=$(xcrun simctl list devices available | grep -E "iPhone 1[5-9]" | head -1 | grep -oE "[0-9A-F-]{36}")
+          xcrun simctl boot $U; xcrun simctl bootstatus $U -b | tail -1
+          shot() { xcrun simctl io $U screenshot /tmp/s.png >/dev/null; sips -Z 1100 -s format jpeg -s formatOptions 55 /tmp/s.png --out /tmp/s.jpg >/dev/null; echo "SHOT shots/ios-$1.jpg $(base64 -i /tmp/s.jpg | tr -d '\n')"; }
+          xcrun simctl openurl $U "https://tlv-parking.roee-agents.workers.dev/"; sleep 60; shot new1; sleep 20; shot new2
+          xcrun simctl openurl $U "https://tlv-parking.tlv-parking.workers.dev/"; sleep 40; shot old
