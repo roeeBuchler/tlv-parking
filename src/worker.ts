@@ -6,6 +6,7 @@ import { search, lotDetails, resolveStart, placeOut, WALK, type Walk } from "./s
 import { resolvePlace } from "./places.ts";
 import { streetZones } from "./street.ts";
 import { handleUsers, type Env as UsersEnv } from "./users.ts";
+import { refreshLive } from "./live.ts";
 import { handleReports, crowdLive, crowdPrices } from "./reports.ts";
 
 const json = (data: unknown, status = 200) => Response.json(data, {
@@ -19,6 +20,8 @@ const loadPois = (env: Env, url: URL) => (poisText ??= env.ASSETS.fetch(new URL(
   .catch((e) => { poisText = undefined; throw e; }));
 
 export default {
+  // cron in wrangler.jsonc: refresh the occupancy table
+  scheduled: (_: unknown, env: Env) => refreshLive(env.DB),
   async fetch(req: Request, env: Env): Promise<Response> {
     const url = new URL(req.url), p = url.searchParams, origin = url.origin;
     const pois = () => loadPois(env, url);
@@ -36,7 +39,7 @@ export default {
       const common = () => ({
         start: resolveStart(p.get("start") ?? undefined, p.get("weekday") ?? undefined, p.get("time") ?? undefined),
         minutes: Math.min(Math.max(num("duration") ?? 120, 1), 7 * 1440),
-        crowd, resident: bool("resident"), apps: p.get("apps")?.split(",").filter(Boolean) ?? [], transit: bool("transit"), zone: num("zone"), origin,
+        crowd, resident: bool("resident"), apps: p.get("apps")?.split(",").filter(Boolean) ?? [], transit: bool("transit"), zone: num("zone"), origin, db: env.DB,
       });
       switch (true) {
         case url.pathname === "/api/search": {

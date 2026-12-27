@@ -2,7 +2,8 @@
 import lotsJson from "../data/lots.json" with { type: "json" };
 import offersJson from "../data/offers.json" with { type: "json" };
 import { WEEK, quote, distanceM, parseLocal, fmtLocal, localNow, dayOf, DAY, HOUR, type Day, type Lot, type Offer, type Profile, type Sub } from "./engine.ts";
-import { gisQuery, type Place } from "./places.ts";
+import type { Place } from "./places.ts";
+import { live, type LiveMap } from "./live.ts";
 import { zoneAt, streetQuote, streetChance, streetWho } from "./street.ts";
 
 export const lots = lotsJson as unknown as Lot[];
@@ -20,6 +21,7 @@ export const CAVEATS = [
   "price_ils null = the lot publishes no tariff ('as per the sign at the lot'); see notes.",
   "price_basis 'municipal_data_unverified' = an open municipal lot the city lists as free (price_ils 0); say it is unverified and to check the traffic sign.",
   "subscriptions (monthly/weekly passes) are not part of price_ils. With subscription=night|full|weekdays the results are ranked by that plan's monthly price. source 'operator' = the operator's own site; 'city' = the city's open data, possibly out of date: confirm with the lot before buying.",
+  "live = occupancy now: free / few / full / closed, `updated` = when it was read (Jerusalem time); null = the lot publishes none. live.free = approximate free spaces, Central Park only.",
   "live.source 'crowd' = reported by app users in the last 30 minutes (unverified); crowd_prices = what drivers say they paid (unverified, never used in price_ils).",
   "Central Park lots: price_ils is the gate price unless apps includes 'centralpark'; gate_price_ils and app_price_ils give both.",
   `Coverage, Tel Aviv-Yafo: ${n("ahuzot")} Ahuzot HaHof (municipal), ${n("centralpark")} Central Park, ${n("green")} Green Parking and ` +
@@ -27,7 +29,7 @@ export const CAVEATS = [
     `${n("registry") + n("osm")} more public lots with no published price (city license registry, OpenStreetMap): price_ils null.`,
   "street = blue-white curbside parking at the searched point (null outside Tel Aviv-Yafo's parking zones): its zone, price for the stay, " +
     "who = that price for each kind of driver (own_zone permit, other_zone permit, visitor), " +
-    "and chance_pct, a rough estimate of finding a spot (time of day plus live occupancy of nearby municipal lots), not live street data. Say it is an estimate.",
+    "and chance_pct, a rough estimate of finding a spot (time of day plus live occupancy of nearby lots), not live street data. Say it is an estimate.",
   "best = the one recommendation: lowest price + walking cost (walk: far/normal/near = ₪1/3/8 per 100 m), among priced lots within 1 km open the whole stay. " +
     "kind 'street' = try blue-white first (its cost counts the chance of no spot, circling, then paying best.lot); best.lot is then the fallback. " +
     "cost_ils is a ranking score, not a price: quote price_ils to the user.",
@@ -49,42 +51,11 @@ export function resolveStart(start?: string, weekday?: string, time?: string): n
   return t;
 }
 
-// Live occupancy from GIS layer 970.
-// ponytail: per-isolate memory cache (Cache API is a no-op on workers.dev); fine at this traffic
-export const STATUS: Record<string, string> = { "פנוי": "free", "מעט": "few", "מלא": "full", "סגור": "closed", "פעיל": "open" };
-// GIS rows → { code_achoza: { status, updated } }. Shared with the pipeline's snapshot (pipeline/live.ts) so they can't drift.
-export const snapshot = (rows: any[]): Record<number, { status: string; updated: string }> =>
-  Object.fromEntries(rows.map((r) => [r.code_achoza, {
-    status: STATUS[r.status_chenyon] ?? "unknown",
-    updated: r.tr_status_chenyon ? fmtLocal(r.tr_status_chenyon) : "", // GIS stores local time as if UTC
-  }]));
-let liveCache: { at: number; data: Record<number, { status: string; updated: string }> } | undefined;
-export async function live(origin?: string) {
-  if (liveCache && Date.now() - liveCache.at < 120_000) return liveCache.data;
-  try {
-    const rows = await gisQuery(970, { where: "1=1", outFields: "code_achoza,status_chenyon,tr_status_chenyon" }, 3000, 0); // optional data: never stall a search
-    liveCache = { at: Date.now(), data: snapshot(rows) };
-    return liveCache.data;
-  } catch {
-    // The GIS blocks Cloudflare in production (HTTP 571). Fall back to the snapshot GitHub Actions ships as /live.json.
-    if (origin) try {
-      const r = await fetch(`${origin}/live.json`);
-      if (r.ok) {
-        // an old "free"/"full" is worse than none (it would show as "now" and sway the best pick): keep the last 3 h only
-        const since = fmtLocal(localNow() - 3 * HOUR), snap = (await r.json() as { data: Record<string, { status: string; updated: string }> }).data;
-        liveCache = { at: Date.now(), data: Object.fromEntries(Object.entries(snap).filter(([, v]) => v.updated >= since)) };
-        return liveCache.data;
-      }
-    } catch { /* snapshot is a nice-to-have too */ }
-    return liveCache?.data ?? {}; // live status is a nice-to-have; never fail a search over it
-  }
-}
-
-// lot id → newest "full"/"space" report (src/reports.ts); beats the GIS status when newer, or when GIS has no occupancy
+// lot id → newest "full"/"space" report (src/reports.ts); beats the operator's status when newer, or when that has no occupancy
 export type Crowd = Record<string, { status: "full" | "free"; updated: string }>;
 const OCCUPANCY = ["free", "few", "full", "closed"];
-export function liveFor(l: Lot, gis: Record<number, { status: string; updated: string }>, crowd?: Crowd) {
-  const g = l.live_key != null ? gis[l.live_key] : undefined, c = crowd?.[l.id];
+export function liveFor(l: Lot, now: LiveMap, crowd?: Crowd) {
+  const g = now[l.live_key ?? l.id], c = crowd?.[l.id];
   return c && (!g || !OCCUPANCY.includes(g.status) || g.updated < c.updated) ? { ...c, source: "crowd" } : g || null;
 }
 
@@ -114,7 +85,7 @@ export function bestPick(results: Cand[], street: { price_ils: number; chance_pc
 export type Features = { ev?: boolean; covered?: boolean; accessible?: boolean; height_m?: number };
 type SearchInput = Profile & Features & {
   crowd?: Crowd; lat?: number; lng?: number; start: number; minutes: number;
-  max_walk_m?: number; sort_by?: "price" | "distance"; limit?: number; origin: string;
+  max_walk_m?: number; sort_by?: "price" | "distance"; limit?: number; origin: string; db?: any; // D1, for live status
   sub?: Sub["type"]; // only lots selling this plan, ranked by its monthly price instead of the price of the stay
   walk?: Walk;
 };
@@ -124,7 +95,7 @@ export const hasFeatures = (l: Lot, f: Features) =>
   (!f.ev || !!l.ev_chargers) && (!f.covered || !!l.covered) && (!f.accessible || !!l.accessible) && (f.height_m == null || l.height_m == null || l.height_m >= f.height_m);
 
 export async function search(s: SearchInput) {
-  const status = await live(s.origin);
+  const status = await live(s.db);
   const here = s.lat != null && s.lng != null ? { lat: s.lat, lng: s.lng } : null;
   const profile = { resident: s.resident, apps: s.apps, transit: s.transit, zone: s.zone };
   const results = lots
@@ -163,7 +134,7 @@ export async function search(s: SearchInput) {
 export async function lotDetails(id: string, s: Omit<SearchInput, "lat" | "lng">) {
   const l = lots.find((l) => l.id === id);
   if (!l) return null;
-  const status = await live(s.origin);
+  const status = await live(s.db);
   return {
     ...l,
     quote: { start: fmtLocal(s.start), duration_minutes: s.minutes, ...quote(l, s.start, s.minutes, s, offers) },

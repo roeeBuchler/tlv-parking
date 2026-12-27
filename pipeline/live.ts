@@ -1,20 +1,14 @@
-// Occupancy snapshot for production. The Worker can't read the city GIS (it blocks Cloudflare, HTTP 571),
-// but GitHub Actions can, so Actions snapshots live status to public/live.json and ships it; the Worker
-// falls back to it when its own live read fails (src/search.ts live()).
-// ponytail: fresh only as of the last Actions run. Cadence is the live.yml cron, not per-request — no evasion.
+// Backup for the Worker's own 5-minute cron (src/live.ts): reads the same sources and writes live.sql, which live.yml loads into D1.
 import { writeFileSync } from "node:fs";
-import { gisQuery } from "../src/places.ts";
-import { snapshot } from "../src/search.ts";
-import { fmtLocal } from "../src/engine.ts";
+import { readLive } from "../src/live.ts";
 
-export async function snapshotLive() {
-  const rows = await gisQuery(970, { where: "1=1", outFields: "code_achoza,status_chenyon,tr_status_chenyon" }, 15_000, 2);
-  const out = { updated: fmtLocal(Date.now()), data: snapshot(rows) };
-  writeFileSync("public/live.json", JSON.stringify(out) + "\n");
-  const known = Object.values(out.data).filter((d) => d.status !== "unknown").length;
-  console.log(`live snapshot: ${Object.keys(out.data).length} lots, ${known} with a status`);
-  return out;
+const got = Object.entries(await readLive());
+if (!got.length) throw new Error("no occupancy source answered");
+const q = (s: string) => `'${s.replaceAll("'", "''")}'`;
+writeFileSync("live.sql", got.map(([name, data]) =>
+  `INSERT INTO live (source, data) VALUES (${q(name)}, ${q(JSON.stringify(data))}) ON CONFLICT (source) DO UPDATE SET data = excluded.data;\n`).join(""));
+for (const [name, data] of got) {
+  const n: Record<string, number> = {};
+  for (const v of Object.values(data)) n[v.status] = (n[v.status] ?? 0) + 1;
+  console.log(`live ${name}: ${Object.keys(data).length} lots, ${JSON.stringify(n)}`);
 }
-
-// run only when invoked directly (npm run live), not when build.ts imports snapshotLive
-if (process.argv[1]?.endsWith("live.ts")) await snapshotLive();
