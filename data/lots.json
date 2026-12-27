@@ -4,8 +4,8 @@
   "name": "חניון אבולעפיה",
   "operator": "ahuzot",
   "address": "קבוץ גלויות 32 תל-אביב יפו",
-  "lat": 32.0515,
-  "lng": 34.769,
+  "lat": 32.05,
+  "lng": 34.77,
   "spaces": 90,
   "serves": "בניין מרכזים, דרך קיבוץ גלויות, רחוב הרצל, רחוב שלבים",
   "hours_text": "בהתאם לשילוט במקום",
@@ -17,16 +17,16 @@
    "he": "חניון עירוני פתוח, חינם לפי נתוני העירייה (לא מאומת). בדקו את התמרור בכניסה.",
    "en": "Open municipal lot, free per Tel Aviv GIS data (unverified). Check the traffic sign at the entrance."
   },
-  "live_key": 2033,
+  "live_key": 301,
   "source_url": "https://www.ahuzot.co.il/Parking/ParkingDetails/?ID=56",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "ahuzot-64",
   "name": "חניון אחימאיר",
   "operator": "ahuzot",
   "address": "אחימאיר אבא 28 תל-אביב יפו",
-  "lat": 32.1244,
+  "lat": 32.1245,
   "lng": 34.8038,
   "spaces": 70,
   "serves": "",
@@ -39,17 +39,17 @@
    "he": "חניון עירוני פתוח, חינם לפי נתוני העירייה (לא מאומת). בדקו את התמרור בכניסה.",
    "en": "Open municipal lot, free per Tel Aviv GIS data (unverified). Check the traffic sign at the entrance."
   },
-  "live_key": 202,
+  "live_key": 302,
   "source_url": "https://www.ahuzot.co.il/Parking/ParkingDetails/?ID=64",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "ahuzot-110",
   "name": "חניון אלוף",
   "operator": "ahuzot",
   "address": "אלוף פינת בן חיל תל- אביב יפו",
-  "lat": 32.052,
-  "lng": 34.7977,
+  "lat": 32.0524,
+  "lng": 34.7975,
   "spaces": 115,
   "serves": "גן הבנים , גן התקווה , בית ספר נתיב",
   "hours_text": "בהתאם לשילוט במקום",
@@ -61,9 +61,9 @@
    "he": "חניון עירוני פתוח, חינם לפי נתוני העירייה (לא מאומת). בדקו את התמרור בכניסה.",
    "en": "Open municipal lot, free per Tel Aviv GIS data (unverified). Check the traffic sign at the entrance."
   },
-  "live_key": 2036,
+  "live_key": 73,
   "source_url": "https://www.ahuzot.co.il/Parking/ParkingDetails/?ID=110",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "ahuzot-122",
@@ -104,15 +104,15 @@
   ],
   "live_key": 76,
   "source_url": "https://www.ahuzot.co.il/Parking/ParkingDetails/?ID=122",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "ahuzot-1",
   "name": "חניון ארלוזורוב - חנה וסע",
   "operator": "ahuzot",
   "address": "יעקב דורי תל-אביב יפו",
-  "lat": 32.085,
-  "lng": 34.7964,
+  "lat": 32.050087,
+  "lng": 34.757488,
   "spaces": 250,
   "serves": "תחנת רכבת מרכז / מסוף אוטובוסים ארלוזורוב",
   "hours_text": "24 שעות 7 ימים בשבוע",
@@ -146,15 +146,15 @@
   ],
   "live_key": 21,
   "source_url": "https://www.ahuzot.co.il/Parking/ParkingDetails/?ID=1",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "ahuzot-123",
   "name": "חניון ארלוזורוב 17",
   "operator": "ahuzot",
   "address": "ארלוזורוב 17 תל-אביב יפו",
-  "lat": 32.0875,
-  "lng": 34.7738,
+  "lat": 32.087305,
+  "lng": 34.774123,
   "spaces": 162,
   "serves": "באי רחוב בן יהודה, מגדל ארלוזורוב17",
   "hours_text": "24 שעות 7 ימים בשבוע",
@@ -187,7 +187,7 @@
   ],
   "live_key": 77,
   "source_url": "https://www.ahuzot.co.il/Parking/ParkingDetails/?ID=123",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "ahuzot-2",
@@ -228,15 +228,15 @@
   ],
   "live_key": 17,
   "source_url": "https://www.ahuzot.co.il/Parking/ParkingDetails/?ID=2",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "ahuzot-3",
   "name": "חניון בזל",
   "operator": "ahuzot",
   "address": "אשתורי הפרחי 5 תל-אביב יפו",
-  "lat": 32.09,
-  "lng": 34.7801,
+  "lat": 32.0898,
+  "lng": 34.7798,
   "spaces": 196,
   "serves": "מתחם בזל, מד\"א, קופ\"ח מכבי",
   "hours_text": "24 שעות 7 ימים בשבוע",
@@ -269,15 +269,15 @@
   ],
   "live_key": 10,
   "source_url": "https://www.ahuzot.co.il/Parking/ParkingDetails/?ID=3",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "ahuzot-21",
   "name": "חניון בית האצ\"ל",
   "operator": "ahuzot",
   "address": "נחום גולדמן 2 תל-אביב יפו",
-  "lat": 32.0596,
-  "lng": 34.7596,
+  "lat": 32.057904,
+  "lng": 34.757979,
   "spaces": 260,
   "serves": "בית האצ\"ל, מתחם הדולפינריום, החוף המערבי",
   "hours_text": "24 שעות 7 ימים בשבוע",
@@ -311,15 +311,15 @@
   ],
   "live_key": 26,
   "source_url": "https://www.ahuzot.co.il/Parking/ParkingDetails/?ID=21",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "ahuzot-93",
   "name": "חניון בית הדר",
   "operator": "ahuzot",
   "address": "הרכבת 3 תל-אביב יפו",
-  "lat": 32.0638,
-  "lng": 34.7771,
+  "lat": 32.063693,
+  "lng": 34.777481,
   "spaces": 558,
   "serves": "בית הדר, באי רחוב הרכבת , יד חרוצים",
   "hours_text": "24 שעות 7 ימים בשבוע",
@@ -375,7 +375,7 @@
   ],
   "live_key": 65,
   "source_url": "https://www.ahuzot.co.il/Parking/ParkingDetails/?ID=93",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "ahuzot-72",
@@ -395,9 +395,9 @@
    "he": "חניון עירוני פתוח, חינם לפי נתוני העירייה וביקורות גולשים (לא מאומת). בדקו את התמרור בכניסה.",
    "en": "Open municipal lot, free per Tel Aviv GIS data and visitor reviews (unverified). Check the traffic sign at the entrance."
   },
-  "live_key": 2030,
+  "live_key": 300,
   "source_url": "https://www.ahuzot.co.il/Parking/ParkingDetails/?ID=72",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "ahuzot-85",
@@ -417,9 +417,9 @@
    "he": "חניון עירוני פתוח, חינם לפי נתוני העירייה (לא מאומת). בדקו את התמרור בכניסה.",
    "en": "Open municipal lot, free per Tel Aviv GIS data (unverified). Check the traffic sign at the entrance."
   },
-  "live_key": 2029,
+  "live_key": 307,
   "source_url": "https://www.ahuzot.co.il/Parking/ParkingDetails/?ID=85",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "ahuzot-138",
@@ -427,7 +427,7 @@
   "operator": "ahuzot",
   "address": "בן יוסף 22 תל-אביב יפו",
   "lat": 32.1258,
-  "lng": 34.7985,
+  "lng": 34.7981,
   "serves": "קאנטרי ברזני,מרכז יום לקשיש, מרכז שוסטר, מכבי טבעי, שופרסל",
   "hours_text": "בהתאם לשילוט במקום",
   "tariff_text": "בהתאם לשילוט במקום",
@@ -437,9 +437,9 @@
    "he": "נתונים סותרים: העירייה מציגה גם תעריף בתשלום (₪16 לשעה הראשונה) וגם חניה חינם. בדקו את השילוט.",
    "en": "Conflicting data: the city lists both a paid tariff (₪16 first hour) and free parking. Check the sign."
   },
-  "live_key": 57,
+  "live_key": 210,
   "source_url": "https://www.ahuzot.co.il/Parking/ParkingDetails/?ID=138",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "ahuzot-88",
@@ -459,9 +459,9 @@
    "he": "חניון עירוני פתוח, חינם לפי נתוני העירייה (לא מאומת). בדקו את התמרור בכניסה.",
    "en": "Open municipal lot, free per Tel Aviv GIS data (unverified). Check the traffic sign at the entrance."
   },
-  "live_key": 2028,
+  "live_key": 211,
   "source_url": "https://www.ahuzot.co.il/Parking/ParkingDetails/?ID=88",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "ahuzot-7",
@@ -525,7 +525,7 @@
   ],
   "live_key": 15,
   "source_url": "https://www.ahuzot.co.il/Parking/ParkingDetails/?ID=7",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "ahuzot-8",
@@ -589,7 +589,7 @@
   ],
   "live_key": 14,
   "source_url": "https://www.ahuzot.co.il/Parking/ParkingDetails/?ID=8",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "ahuzot-87",
@@ -609,9 +609,9 @@
    "he": "חניון עירוני פתוח, חינם לפי נתוני העירייה (לא מאומת). בדקו את התמרור בכניסה.",
    "en": "Open municipal lot, free per Tel Aviv GIS data (unverified). Check the traffic sign at the entrance."
   },
-  "live_key": 2026,
+  "live_key": 212,
   "source_url": "https://www.ahuzot.co.il/Parking/ParkingDetails/?ID=87",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "ahuzot-10",
@@ -694,15 +694,15 @@
   ],
   "live_key": 13,
   "source_url": "https://www.ahuzot.co.il/Parking/ParkingDetails/?ID=10",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "ahuzot-124",
   "name": "חניון גולדמן",
   "operator": "ahuzot",
   "address": "גולדמן נחום 2ב תל-אביב יפו",
-  "lat": 32.0579,
-  "lng": 34.758,
+  "lat": 32.056846,
+  "lng": 34.757797,
   "spaces": 82,
   "serves": "בית האצ\"ל, מתחם הדולפינריום, החוף המערבי",
   "hours_text": "24 שעות 7 ימים בשבוע",
@@ -749,15 +749,15 @@
   ],
   "live_key": 41,
   "source_url": "https://www.ahuzot.co.il/Parking/ParkingDetails/?ID=124",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "ahuzot-98",
   "name": "חניון גולפיטק",
   "operator": "ahuzot",
   "address": "רוקח 80 תל-אביב יפו",
-  "lat": 32.1,
-  "lng": 34.7954,
+  "lat": 32.1001,
+  "lng": 34.7953,
   "spaces": 297,
   "serves": "גני יהושוע, פארק הירקון, גולפיטק",
   "hours_text": "24 שעות 7 ימים בשבוע",
@@ -791,7 +791,7 @@
   ],
   "live_key": 62,
   "source_url": "https://www.ahuzot.co.il/Parking/ParkingDetails/?ID=98",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "ahuzot-12",
@@ -833,7 +833,7 @@
   ],
   "live_key": 44,
   "source_url": "https://www.ahuzot.co.il/Parking/ParkingDetails/?ID=12",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "ahuzot-54",
@@ -853,9 +853,9 @@
    "he": "חניון עירוני פתוח, חינם לפי נתוני העירייה (לא מאומת). בדקו את התמרור בכניסה.",
    "en": "Open municipal lot, free per Tel Aviv GIS data (unverified). Check the traffic sign at the entrance."
   },
-  "live_key": 2025,
+  "live_key": 215,
   "source_url": "https://www.ahuzot.co.il/Parking/ParkingDetails/?ID=54",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "ahuzot-13",
@@ -912,15 +912,15 @@
   ],
   "live_key": 53,
   "source_url": "https://www.ahuzot.co.il/Parking/ParkingDetails/?ID=13",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "ahuzot-129",
   "name": "חניון גן הכובשים 2 - מערב",
   "operator": "ahuzot",
   "address": "יוסף לוי 3 תל אביב - יפו",
-  "lat": 32.0661,
-  "lng": 34.7636,
+  "lat": 32.043135,
+  "lng": 34.781598,
   "spaces": 41,
   "serves": "מסגד חסן בק , מלון דיויד אינטרקונטיננטל , מלון דן פנורמה, שוק הכרמל, מגדל שלום",
   "hours_text": "24 שעות 7 ימים בשבוע",
@@ -984,15 +984,15 @@
   ],
   "live_key": 196,
   "source_url": "https://www.ahuzot.co.il/Parking/ParkingDetails/?ID=129",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "ahuzot-99",
   "name": "חניון גני יהושע",
   "operator": "ahuzot",
   "address": "רוקח 94 תל-אביב יפו",
-  "lat": 32.1057,
-  "lng": 34.8135,
+  "lat": 32.1055,
+  "lng": 34.8138,
   "spaces": 1310,
   "serves": "פארק הירקון, צפארי, ממדיון",
   "hours_text": "24 שעות 7 ימים בשבוע",
@@ -1026,7 +1026,7 @@
   ],
   "live_key": 61,
   "source_url": "https://www.ahuzot.co.il/Parking/ParkingDetails/?ID=99",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "ahuzot-15",
@@ -1090,14 +1090,14 @@
   ],
   "live_key": 24,
   "source_url": "https://www.ahuzot.co.il/Parking/ParkingDetails/?ID=15",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "ahuzot-16",
   "name": "חניון הארד",
   "operator": "ahuzot",
   "address": "הארד 2 תל-אביב יפו",
-  "lat": 32.111,
+  "lat": 32.1109,
   "lng": 34.842,
   "spaces": 84,
   "serves": "רמת החייל, רחוב הברזל",
@@ -1154,15 +1154,15 @@
   ],
   "live_key": 12,
   "source_url": "https://www.ahuzot.co.il/Parking/ParkingDetails/?ID=16",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "ahuzot-55",
   "name": "חניון הבעש\"ט",
   "operator": "ahuzot",
   "address": "הבעש\"ט פינת יפת 171 תל-אביב יפו",
-  "lat": 32.0376,
-  "lng": 34.7533,
+  "lat": 32.0379,
+  "lng": 34.7542,
   "spaces": 80,
   "serves": "יפו",
   "hours_text": "",
@@ -1174,17 +1174,17 @@
    "he": "חניון עירוני פתוח, חינם לפי נתוני העירייה (לא מאומת). בדקו את התמרור בכניסה.",
    "en": "Open municipal lot, free per Tel Aviv GIS data (unverified). Check the traffic sign at the entrance."
   },
-  "live_key": 2024,
+  "live_key": 217,
   "source_url": "https://www.ahuzot.co.il/Parking/ParkingDetails/?ID=55",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "ahuzot-18",
   "name": "חניון החשמל",
   "operator": "ahuzot",
   "address": "לבונטין 20 תל-אביב יפו",
-  "lat": 32.0622,
-  "lng": 34.7763,
+  "lat": 32.0623,
+  "lng": 34.7761,
   "spaces": 36,
   "serves": "משרדי חברת חשמל, גן החשמל, אברהם הוסטל",
   "hours_text": "24 שעות 7 ימים בשבוע",
@@ -1240,15 +1240,15 @@
   ],
   "live_key": 52,
   "source_url": "https://www.ahuzot.co.il/Parking/ParkingDetails/?ID=18",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "ahuzot-25",
   "name": "חניון הלוחמים",
   "operator": "ahuzot",
   "address": "הלוחמים 15 תל-אביב יפו",
-  "lat": 32.0376,
-  "lng": 34.7625,
+  "lat": 32.0378,
+  "lng": 34.7623,
   "spaces": 260,
   "serves": "ביה\"ח עידית וולפסון, מגרשי הפועל תל-אביב בכדורגל",
   "hours_text": "24 שעות 7 ימים בשבוע",
@@ -1282,7 +1282,7 @@
   ],
   "live_key": 63,
   "source_url": "https://www.ahuzot.co.il/Parking/ParkingDetails/?ID=25",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "ahuzot-77",
@@ -1302,17 +1302,17 @@
    "he": "חניון עירוני פתוח, חינם לפי נתוני העירייה וביקורות גולשים (לא מאומת). בדקו את התמרור בכניסה.",
    "en": "Open municipal lot, free per Tel Aviv GIS data and visitor reviews (unverified). Check the traffic sign at the entrance."
   },
-  "live_key": 2022,
+  "live_key": 219,
   "source_url": "https://www.ahuzot.co.il/Parking/ParkingDetails/?ID=77",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "ahuzot-133",
   "name": "חניון המשתלה",
   "operator": "ahuzot",
   "address": "משה וילנסקי 55 תל-אביב יפו‭",
-  "lat": 32.1273,
-  "lng": 34.837,
+  "lat": 32.127436,
+  "lng": 34.835996,
   "spaces": 100,
   "serves": "בית ספר המשתלה",
   "hours_text": "בהתאם לשילוט במקום",
@@ -1326,15 +1326,15 @@
   },
   "live_key": 2037,
   "source_url": "https://www.ahuzot.co.il/Parking/ParkingDetails/?ID=133",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "ahuzot-19",
   "name": "חניון הצפירה 1",
   "operator": "ahuzot",
   "address": "הצפירה 2 תל-אביב יפו",
-  "lat": 32.0609,
-  "lng": 34.7822,
+  "lat": 32.0616,
+  "lng": 34.7815,
   "spaces": 53,
   "serves": "רחוב הרכבת",
   "hours_text": "24 שעות 7 ימים בשבוע",
@@ -1368,15 +1368,15 @@
   ],
   "live_key": 32,
   "source_url": "https://www.ahuzot.co.il/Parking/ParkingDetails/?ID=19",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "ahuzot-20",
   "name": "חניון הצפירה 2",
   "operator": "ahuzot",
   "address": "הצפירה 8 תל-אביב יפו",
-  "lat": 32.0616,
-  "lng": 34.7815,
+  "lat": 32.061,
+  "lng": 34.7821,
   "spaces": 113,
   "serves": "רחוב הרכבת",
   "hours_text": "24 שעות 7 ימים בשבוע",
@@ -1410,7 +1410,7 @@
   ],
   "live_key": 33,
   "source_url": "https://www.ahuzot.co.il/Parking/ParkingDetails/?ID=20",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "ahuzot-57",
@@ -1430,16 +1430,16 @@
    "he": "ביום: תשלום לפי תעריף כחול-לבן (פנגו/סלו). מ-17:00: לבעלי תו אזור 4 בלבד. לפי ביקורות, לא מאומת.",
    "en": "Daytime: blue-white street rate (pay by Pango/Cello). From 17:00: zone-4 resident permits only. Per reviews, unverified."
   },
-  "live_key": 2021,
+  "live_key": 320,
   "source_url": "https://www.ahuzot.co.il/Parking/ParkingDetails/?ID=57",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "ahuzot-28",
   "name": "חניון התחנה",
   "operator": "ahuzot",
   "address": "המרד פינת קויפמן יחזקאל 65 תל-אביב יפו",
-  "lat": 32.0606,
+  "lat": 32.0608,
   "lng": 34.7617,
   "spaces": 590,
   "serves": "סוזן דלל, מלון דן פנורמה, בית האצ\"ל, בית גיבור, מתחם הדולפינריום",
@@ -1474,15 +1474,15 @@
   ],
   "live_key": 22,
   "source_url": "https://www.ahuzot.co.il/Parking/ParkingDetails/?ID=28",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "ahuzot-44",
   "name": "חניון התקומה",
   "operator": "ahuzot",
   "address": "המרד 36 תל-אביב יפו",
-  "lat": 32.0647,
-  "lng": 34.7646,
+  "lat": 32.0649,
+  "lng": 34.7645,
   "spaces": 20,
   "serves": "מלון דיויד אינטרקונטיננטל , מלון דן פנורמה, בית גיבור",
   "hours_text": "24 שעות 7 ימים בשבוע",
@@ -1516,15 +1516,15 @@
   ],
   "live_key": 51,
   "source_url": "https://www.ahuzot.co.il/Parking/ParkingDetails/?ID=44",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "ahuzot-94",
   "name": "חניון התרבות",
   "operator": "ahuzot",
   "address": "הוברמן 1 תל-אביב יפו",
-  "lat": 32.0721,
-  "lng": 34.7801,
+  "lat": 32.072,
+  "lng": 34.78,
   "spaces": 997,
   "serves": "היכל התרבות , תאטרון הבימה , שדרות רוטשילד",
   "hours_text": "פתוח 24 שעות 7 ימים בשבוע למעט הכניסה שלא תתאפשר בין השעות 20:00 עד 21:00 בימי א` – ה` ושבת ובשעות 12:00 עד 13:00 בימי שישי",
@@ -1601,7 +1601,7 @@
   ],
   "live_key": 42,
   "source_url": "https://www.ahuzot.co.il/Parking/ParkingDetails/?ID=94",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "ahuzot-89",
@@ -1621,17 +1621,17 @@
    "he": "חניון עירוני פתוח, חינם לפי נתוני העירייה (לא מאומת). בדקו את התמרור בכניסה.",
    "en": "Open municipal lot, free per Tel Aviv GIS data (unverified). Check the traffic sign at the entrance."
   },
-  "live_key": 2020,
+  "live_key": 222,
   "source_url": "https://www.ahuzot.co.il/Parking/ParkingDetails/?ID=89",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "ahuzot-4",
   "name": "חניון חברה חדשה",
   "operator": "ahuzot",
   "address": "חברה חדשה 9 תל-אביב יפו",
-  "lat": 32.0848,
-  "lng": 34.7902,
+  "lat": 32.0847,
+  "lng": 34.7901,
   "spaces": 68,
   "serves": "כיכר המדינה",
   "hours_text": "24 שעות 7 ימים בשבוע",
@@ -1687,15 +1687,15 @@
   ],
   "live_key": 16,
   "source_url": "https://www.ahuzot.co.il/Parking/ParkingDetails/?ID=4",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "ahuzot-134",
   "name": "חניון חוף תל ברוך",
   "operator": "ahuzot",
   "address": "יצחק ארצי 34, תל-אביב יפו",
-  "lat": 32.1231,
-  "lng": 34.7855,
+  "lat": 32.052633,
+  "lng": 34.768751,
   "spaces": 1495,
   "serves": "חוף תל ברוך",
   "hours_text": "24 שעות 7 ימים בשבוע",
@@ -1729,15 +1729,15 @@
   ],
   "live_key": 167,
   "source_url": "https://www.ahuzot.co.il/Parking/ParkingDetails/?ID=134",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "ahuzot-79",
   "name": "חניון טאגור",
   "operator": "ahuzot",
   "address": "סמטת טאגור 38 תל-אביב יפו",
-  "lat": 32.1163,
-  "lng": 34.7966,
+  "lat": 32.1164,
+  "lng": 34.7964,
   "spaces": 153,
   "serves": "בית מילמן, רחוב טאגור",
   "hours_text": "בהתאם לשילוט במקום",
@@ -1749,9 +1749,9 @@
    "he": "חניון עירוני פתוח, חינם לפי נתוני העירייה וביקורות גולשים (לא מאומת). בדקו את התמרור בכניסה.",
    "en": "Open municipal lot, free per Tel Aviv GIS data and visitor reviews (unverified). Check the traffic sign at the entrance."
   },
-  "live_key": 2018,
+  "live_key": 223,
   "source_url": "https://www.ahuzot.co.il/Parking/ParkingDetails/?ID=79",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "ahuzot-76",
@@ -1771,9 +1771,9 @@
    "he": "חניון עירוני פתוח, חינם לפי נתוני העירייה (לא מאומת). בדקו את התמרור בכניסה.",
    "en": "Open municipal lot, free per Tel Aviv GIS data (unverified). Check the traffic sign at the entrance."
   },
-  "live_key": 2017,
+  "live_key": 224,
   "source_url": "https://www.ahuzot.co.il/Parking/ParkingDetails/?ID=76",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "ahuzot-58",
@@ -1793,9 +1793,9 @@
    "he": "חניון עירוני פתוח, חינם לפי נתוני העירייה (לא מאומת). בדקו את התמרור בכניסה.",
    "en": "Open municipal lot, free per Tel Aviv GIS data (unverified). Check the traffic sign at the entrance."
   },
-  "live_key": 2016,
+  "live_key": 225,
   "source_url": "https://www.ahuzot.co.il/Parking/ParkingDetails/?ID=58",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "ahuzot-132",
@@ -1859,15 +1859,15 @@
   ],
   "live_key": 88,
   "source_url": "https://www.ahuzot.co.il/Parking/ParkingDetails/?ID=132",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "ahuzot-137",
   "name": "חניון כיתן",
   "operator": "ahuzot",
   "address": "קהילת סלוניקי 7 תל-אביב יפו",
-  "lat": 32.1146,
-  "lng": 34.8239,
+  "lat": 32.114157,
+  "lng": 34.824621,
   "spaces": 60,
   "serves": "מתחם גולף, מרכז טופ דן, קופת חולים מכבי",
   "hours_text": "24 שעות 7 ימים בשבוע",
@@ -1900,15 +1900,15 @@
   ],
   "live_key": 173,
   "source_url": "https://www.ahuzot.co.il/Parking/ParkingDetails/?ID=137",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "ahuzot-96",
   "name": "חניון כלכלה",
   "operator": "ahuzot",
   "address": "ג`ורג` וייז 16 תל-אביב יפו",
-  "lat": 32.1095,
-  "lng": 34.8036,
+  "lat": 32.1096,
+  "lng": 34.8035,
   "spaces": 114,
   "serves": "אוניברסיטת תל-אביב, אודיטוריום אולם סמולרש באוניברסיטה, מכון התקנים הישראלי",
   "hours_text": "24 שעות 7 ימים בשבוע",
@@ -1960,15 +1960,15 @@
   ],
   "live_key": 67,
   "source_url": "https://www.ahuzot.co.il/Parking/ParkingDetails/?ID=96",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "ahuzot-24",
   "name": "חניון כרמל 1",
   "operator": "ahuzot",
   "address": "קלישר פינת הכרמל תל-אביב יפו",
-  "lat": 32.0668,
-  "lng": 34.7664,
+  "lat": 32.0667,
+  "lng": 34.7665,
   "spaces": 243,
   "serves": "שוק הכרמל, מסוף כרמלית",
   "hours_text": "24 שעות 7 ימים בשבוע",
@@ -2026,15 +2026,15 @@
   ],
   "live_key": 48,
   "source_url": "https://www.ahuzot.co.il/Parking/ParkingDetails/?ID=24",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "ahuzot-114",
   "name": "חניון כרמל 2",
   "operator": "ahuzot",
   "address": "סמטת הכרמל 12 תל אביב",
-  "lat": 32.0685,
-  "lng": 34.7659,
+  "lat": 32.06827,
+  "lng": 34.766339,
   "spaces": 124,
   "serves": "שוק הכרמל, מסוף כרמלית",
   "hours_text": "בהתאם לשילוט במקום",
@@ -2068,14 +2068,14 @@
   ],
   "live_key": 78,
   "source_url": "https://www.ahuzot.co.il/Parking/ParkingDetails/?ID=114",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "ahuzot-26",
   "name": "חניון לולאה",
   "operator": "ahuzot",
   "address": "פרשת דרכים 10 תל אביב",
-  "lat": 32.0818,
+  "lat": 32.0819,
   "lng": 34.7998,
   "spaces": 186,
   "serves": "קניון דימול, מתחם הבורסה, מלון סיטי טאואר",
@@ -2110,15 +2110,15 @@
   ],
   "live_key": 30,
   "source_url": "https://www.ahuzot.co.il/Parking/ParkingDetails/?ID=26",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "ahuzot-120",
   "name": "חניון ליבר",
   "operator": "ahuzot",
   "address": "פינס 41 תל-אביב יפו",
-  "lat": 32.0604,
-  "lng": 34.7683,
+  "lat": 32.07568,
+  "lng": 34.771401,
   "spaces": 50,
   "serves": "מגדל נווה צדק, מתחם בית רומנו, דרך יפו, רחוב אילת, מגדל ליבר, שוק לוינסקי",
   "hours_text": "24 שעות 7 ימים בשבוע",
@@ -2151,15 +2151,15 @@
   ],
   "live_key": 833,
   "source_url": "https://www.ahuzot.co.il/Parking/ParkingDetails/?ID=120",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "ahuzot-119",
   "name": "חניון לסקוב",
   "operator": "ahuzot",
   "address": "לסקוב 28 תל-אביב יפו",
-  "lat": 32.073193,
-  "lng": 34.784049,
+  "lat": 32.073,
+  "lng": 34.7834,
   "spaces": 53,
   "serves": "בית מפעל הפיס, מתחם שרונה",
   "hours_text": "24 שעות 7 ימים בשבוע",
@@ -2213,8 +2213,9 @@
    "credit",
    "app"
   ],
+  "live_key": 29,
   "source_url": "https://www.ahuzot.co.il/Parking/ParkingDetails/?ID=119",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "ahuzot-70",
@@ -2234,9 +2235,9 @@
    "he": "חניון עירוני פתוח, חינם לפי נתוני העירייה וביקורות גולשים (לא מאומת). בדקו את התמרור בכניסה.",
    "en": "Open municipal lot, free per Tel Aviv GIS data and visitor reviews (unverified). Check the traffic sign at the entrance."
   },
-  "live_key": 2014,
+  "live_key": 229,
   "source_url": "https://www.ahuzot.co.il/Parking/ParkingDetails/?ID=70",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "ahuzot-50",
@@ -2244,7 +2245,7 @@
   "operator": "ahuzot",
   "address": "ג`ורג` וייז פינת חיים לבנון תל-אביב יפו (מתחם אונ` 493)",
   "lat": 32.1106,
-  "lng": 34.8032,
+  "lng": 34.8034,
   "spaces": 263,
   "serves": "אוניברסיטת תל-אביב",
   "hours_text": "24 שעות 7 ימים בשבוע",
@@ -2296,7 +2297,7 @@
   ],
   "live_key": 20,
   "source_url": "https://www.ahuzot.co.il/Parking/ParkingDetails/?ID=50",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "ahuzot-121",
@@ -2385,14 +2386,14 @@
   ],
   "live_key": 75,
   "source_url": "https://www.ahuzot.co.il/Parking/ParkingDetails/?ID=121",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "ahuzot-29",
   "name": "חניון מונטיפיורי",
   "operator": "ahuzot",
   "address": "מונטיפיורי 5 תל-אביב יפו",
-  "lat": 32.0648,
+  "lat": 32.0647,
   "lng": 34.7695,
   "spaces": 18,
   "serves": "מגדל שלום, נחלת בנימין,",
@@ -2449,7 +2450,7 @@
   ],
   "live_key": 54,
   "source_url": "https://www.ahuzot.co.il/Parking/ParkingDetails/?ID=29",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "ahuzot-62",
@@ -2469,9 +2470,9 @@
    "he": "חניון עירוני פתוח, חינם לפי נתוני העירייה (לא מאומת). בדקו את התמרור בכניסה.",
    "en": "Open municipal lot, free per Tel Aviv GIS data (unverified). Check the traffic sign at the entrance."
   },
-  "live_key": 2012,
+  "live_key": 231,
   "source_url": "https://www.ahuzot.co.il/Parking/ParkingDetails/?ID=62",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "ahuzot-48",
@@ -2479,7 +2480,7 @@
   "operator": "ahuzot",
   "address": "קלצ`קין 25 תל-אביב יפו",
   "lat": 32.1175,
-  "lng": 34.8069,
+  "lng": 34.8068,
   "spaces": 62,
   "serves": "אוניברסיטת תל-אביב",
   "hours_text": "24 שעות 7 ימים בשבוע",
@@ -2531,15 +2532,15 @@
   ],
   "live_key": 18,
   "source_url": "https://www.ahuzot.co.il/Parking/ParkingDetails/?ID=48",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "ahuzot-63",
   "name": "חניון מכללה למינהל ומכללת לוינסקי 1",
   "operator": "ahuzot",
   "address": "שושנה פרסיץ 9 תל-אביב יפו",
-  "lat": 32.1352,
-  "lng": 34.7969,
+  "lat": 32.1322,
+  "lng": 34.7956,
   "spaces": 21,
   "serves": "סמינר הקיבוצים, מכללת אמי\"ת",
   "hours_text": "בהתאם לשילוט במקום",
@@ -2551,9 +2552,9 @@
    "he": "חניון עירוני פתוח, חינם לפי נתוני העירייה (לא מאומת). בדקו את התמרור בכניסה.",
    "en": "Open municipal lot, free per Tel Aviv GIS data (unverified). Check the traffic sign at the entrance."
   },
-  "live_key": 2011,
+  "live_key": 233,
   "source_url": "https://www.ahuzot.co.il/Parking/ParkingDetails/?ID=63",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "ahuzot-91",
@@ -2573,9 +2574,9 @@
    "he": "חניון עירוני פתוח, חינם לפי נתוני העירייה (לא מאומת). בדקו את התמרור בכניסה.",
    "en": "Open municipal lot, free per Tel Aviv GIS data (unverified). Check the traffic sign at the entrance."
   },
-  "live_key": 2034,
+  "live_key": 256,
   "source_url": "https://www.ahuzot.co.il/Parking/ParkingDetails/?ID=91",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "ahuzot-90",
@@ -2595,9 +2596,9 @@
    "he": "חניון עירוני פתוח, חינם לפי נתוני העירייה (לא מאומת). בדקו את התמרור בכניסה.",
    "en": "Open municipal lot, free per Tel Aviv GIS data (unverified). Check the traffic sign at the entrance."
   },
-  "live_key": 2035,
+  "live_key": 257,
   "source_url": "https://www.ahuzot.co.il/Parking/ParkingDetails/?ID=90",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "ahuzot-80",
@@ -2617,16 +2618,16 @@
    "he": "חניון עירוני פתוח, חינם לפי נתוני העירייה וביקורות גולשים (לא מאומת). בדקו את התמרור בכניסה.",
    "en": "Open municipal lot, free per Tel Aviv GIS data and visitor reviews (unverified). Check the traffic sign at the entrance."
   },
-  "live_key": 2010,
+  "live_key": 234,
   "source_url": "https://www.ahuzot.co.il/Parking/ParkingDetails/?ID=80",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "ahuzot-31",
   "name": "חניון מפעל הפיס",
   "operator": "ahuzot",
   "address": "ליאונרדו דוינצ'י 5 תל-אביב יפו",
-  "lat": 32.0729,
+  "lat": 32.0727,
   "lng": 34.7847,
   "spaces": 83,
   "serves": "בית מפעל הפיס, מתחם שרונה",
@@ -2683,7 +2684,7 @@
   ],
   "live_key": 23,
   "source_url": "https://www.ahuzot.co.il/Parking/ParkingDetails/?ID=31",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "ahuzot-33",
@@ -2747,7 +2748,7 @@
   ],
   "live_key": 49,
   "source_url": "https://www.ahuzot.co.il/Parking/ParkingDetails/?ID=33",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "ahuzot-32",
@@ -2789,7 +2790,7 @@
   ],
   "live_key": 47,
   "source_url": "https://www.ahuzot.co.il/Parking/ParkingDetails/?ID=32",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "ahuzot-34",
@@ -2853,15 +2854,15 @@
   ],
   "live_key": 28,
   "source_url": "https://www.ahuzot.co.il/Parking/ParkingDetails/?ID=34",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "ahuzot-140",
   "name": "חניון סוללים",
   "operator": "ahuzot",
   "address": "הסוללים 3 תל-אביב יפו",
-  "lat": 32.0707,
-  "lng": 34.796,
+  "lat": 32.070674,
+  "lng": 34.796037,
   "spaces": 240,
   "serves": "רכבת תל-אביב השלום, קניון עזריאלי, מרכז רפואי אסותא השלום, קופ\"ח מכבי השלום, שדרות ההשכלה, מגדלי אלון.",
   "hours_text": "",
@@ -2936,15 +2937,15 @@
   ],
   "live_key": 19,
   "source_url": "https://www.ahuzot.co.il/Parking/ParkingDetails/?ID=140",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "ahuzot-108",
   "name": "חניון סוציאלית (מעונות)",
   "operator": "ahuzot",
   "address": "שבט בנימין 1 תל-אביב יפו",
-  "lat": 32.1087,
-  "lng": 34.8039,
+  "lat": 32.1088,
+  "lng": 34.8033,
   "spaces": 104,
   "serves": "אוניברסיטת תל-אביב, לבאי האודיטוריום , אולם סמולרש באוניברסיטה , מכון התקנים הישראלי ,",
   "hours_text": "24 שעות 7 ימים בשבוע",
@@ -2996,15 +2997,15 @@
   ],
   "live_key": 72,
   "source_url": "https://www.ahuzot.co.il/Parking/ParkingDetails/?ID=108",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "ahuzot-37",
   "name": "חניון סינרמה",
   "operator": "ahuzot",
   "address": "יצחק שדה 45 תל-אביב יפו",
-  "lat": 32.0647,
-  "lng": 34.7914,
+  "lat": 32.0646,
+  "lng": 34.7913,
   "spaces": 311,
   "serves": "היכל הספורט נוקיה (יד אליהו), יצחק שדה",
   "hours_text": "24 שעות 7 ימים בשבוע",
@@ -3038,7 +3039,7 @@
   ],
   "live_key": 25,
   "source_url": "https://www.ahuzot.co.il/Parking/ParkingDetails/?ID=37",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "ahuzot-65",
@@ -3058,17 +3059,17 @@
    "he": "חניון עירוני פתוח, חינם לפי נתוני העירייה (לא מאומת). בדקו את התמרור בכניסה.",
    "en": "Open municipal lot, free per Tel Aviv GIS data (unverified). Check the traffic sign at the entrance."
   },
-  "live_key": 2008,
+  "live_key": 240,
   "source_url": "https://www.ahuzot.co.il/Parking/ParkingDetails/?ID=65",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "ahuzot-95",
   "name": "חניון סמולרש",
   "operator": "ahuzot",
   "address": "ג`ורג` וייז 16 תל-אביב יפו",
-  "lat": 32.1095,
-  "lng": 34.8037,
+  "lat": 32.1096,
+  "lng": 34.8036,
   "spaces": 490,
   "serves": "אוניברסיטת תל-אביב, אודיטוריום אולם סמולרש באוניברסיטה, מכון התקנים הישראלי",
   "hours_text": "ימים א`-ה` 07:00-23:00 , ימי שישי 07:00-14:00 שבת סגור (לא תתאפשר כניסה ו/או יציאה מעבר לשעות הפעילות)",
@@ -3141,15 +3142,15 @@
   ],
   "live_key": 64,
   "source_url": "https://www.ahuzot.co.il/Parking/ParkingDetails/?ID=95",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "ahuzot-38",
   "name": "חניון סעדיה גאון",
   "operator": "ahuzot",
   "address": "ציקלג 7 תל-אביב יפו",
-  "lat": 32.0671,
-  "lng": 34.7828,
+  "lat": 32.0672,
+  "lng": 34.7829,
   "spaces": 66,
   "serves": "צומת מעריב",
   "hours_text": "24 שעות 7 ימים בשבוע",
@@ -3205,7 +3206,7 @@
   ],
   "live_key": 31,
   "source_url": "https://www.ahuzot.co.il/Parking/ParkingDetails/?ID=38",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "ahuzot-81",
@@ -3213,7 +3214,7 @@
   "operator": "ahuzot",
   "address": "עיר שמש 40 תל-אביב יפו",
   "lat": 32.1245,
-  "lng": 34.8278,
+  "lng": 34.8274,
   "spaces": 65,
   "serves": "רחוב עיר שמש",
   "hours_text": "בהתאם לשילוט במקום",
@@ -3225,17 +3226,17 @@
    "he": "חניון עירוני פתוח, חינם לפי נתוני העירייה (לא מאומת). בדקו את התמרור בכניסה.",
    "en": "Open municipal lot, free per Tel Aviv GIS data (unverified). Check the traffic sign at the entrance."
   },
-  "live_key": 2005,
+  "live_key": 243,
   "source_url": "https://www.ahuzot.co.il/Parking/ParkingDetails/?ID=81",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "ahuzot-75",
   "name": "חניון פליטי הספר",
   "operator": "ahuzot",
   "address": "פליטי הספר פינת דם המכבים תל-אביב יפו",
-  "lat": 32.0696,
-  "lng": 34.8006,
+  "lat": 32.0695,
+  "lng": 34.8004,
   "spaces": 27,
   "serves": "מרכז קהילתי רמת ישראל",
   "hours_text": "בהתאם לשילוט במקום",
@@ -3247,16 +3248,16 @@
    "he": "בפועל לתושבי האזור בלבד, לפי ביקורות. לא מאומת.",
    "en": "Effectively residents only, per reviews. Unverified."
   },
-  "live_key": 2004,
+  "live_key": 244,
   "source_url": "https://www.ahuzot.co.il/Parking/ParkingDetails/?ID=75",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "ahuzot-39",
   "name": "חניון פלמ\"ח",
   "operator": "ahuzot",
   "address": "יגאל אלון 68 תל-אביב יפו",
-  "lat": 32.0627,
+  "lat": 32.0628,
   "lng": 34.7924,
   "spaces": 135,
   "serves": "היכל הספורט נוקיה (יד אליהו)",
@@ -3291,15 +3292,15 @@
   ],
   "live_key": 43,
   "source_url": "https://www.ahuzot.co.il/Parking/ParkingDetails/?ID=39",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "ahuzot-23",
   "name": "חניון פנחס רוזן",
   "operator": "ahuzot",
   "address": "פנחס רוזן 51 תל-אביב יפו",
-  "lat": 32.1124,
-  "lng": 34.825,
+  "lat": 32.112448,
+  "lng": 34.824866,
   "spaces": 143,
   "serves": "מרכז מסחרי קהילת סלוניקי, מתחם כיתן",
   "hours_text": "24 שעות 7 ימים בשבוע",
@@ -3355,7 +3356,7 @@
   ],
   "live_key": 50,
   "source_url": "https://www.ahuzot.co.il/Parking/ParkingDetails/?ID=23",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "ahuzot-67",
@@ -3375,17 +3376,17 @@
    "he": "חניון עירוני פתוח, חינם לפי נתוני העירייה (לא מאומת). בדקו את התמרור בכניסה.",
    "en": "Open municipal lot, free per Tel Aviv GIS data (unverified). Check the traffic sign at the entrance."
   },
-  "live_key": 2003,
+  "live_key": 245,
   "source_url": "https://www.ahuzot.co.il/Parking/ParkingDetails/?ID=67",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "ahuzot-127",
   "name": "חניון צמרות",
   "operator": "ahuzot",
   "address": "רחוב אלכסנדר בוסקוביץ 1 תל-אביב יפו",
-  "lat": 32.0869,
-  "lng": 34.7962,
+  "lat": 32.087234,
+  "lng": 34.796198,
   "spaces": 168,
   "serves": "באי מתחם צמרות, איזור מתחם G, רכבת סבידור מרכז",
   "hours_text": "24 שעות 7 ימים בשבוע",
@@ -3419,15 +3420,15 @@
   ],
   "live_key": 83,
   "source_url": "https://www.ahuzot.co.il/Parking/ParkingDetails/?ID=127",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "ahuzot-135",
   "name": "חניון קצה השדרה (רוטשילד 1)",
   "operator": "ahuzot",
   "address": "שדרות רוטשילד 1 תל-אביב יפו",
-  "lat": 32.0628,
-  "lng": 34.7696,
+  "lat": 32.048403,
+  "lng": 34.752364,
   "spaces": 390,
   "serves": "מגדל שלום מאיר, רחוב הרצל, שדרות רוטשילד,",
   "hours_text": "24 שעות 7 ימים בשבוע",
@@ -3483,7 +3484,7 @@
   ],
   "live_key": 170,
   "source_url": "https://www.ahuzot.co.il/Parking/ParkingDetails/?ID=135",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "ahuzot-40",
@@ -3547,15 +3548,15 @@
   ],
   "live_key": 58,
   "source_url": "https://www.ahuzot.co.il/Parking/ParkingDetails/?ID=40",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "ahuzot-126",
   "name": "חניון רידינג מזרח",
   "operator": "ahuzot",
   "address": "רוקח 15 תל-אביב יפו",
-  "lat": 32.1001,
-  "lng": 34.781,
+  "lat": 32.0987,
+  "lng": 34.78,
   "spaces": 147,
   "serves": "מתחם שפך הירקון, מסוף אוטובוסים רידינג, מתחם בית הלוויות הישן, נמל תל-אביב",
   "hours_text": "24 שעות 7 ימים בשבוע",
@@ -3587,17 +3588,17 @@
    "credit",
    "app"
   ],
-  "live_key": 81,
+  "live_key": 496,
   "source_url": "https://www.ahuzot.co.il/Parking/ParkingDetails/?ID=126",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "ahuzot-41",
   "name": "חניון רידינג מערב",
   "operator": "ahuzot",
   "address": "רוקח 7 תל-אביב יפו",
-  "lat": 32.0987,
-  "lng": 34.7787,
+  "lat": 32.0985,
+  "lng": 34.7791,
   "spaces": 485,
   "serves": "מתחם שפך הירקון, מסוף אוטובוסים רידינג, מתחם בית הלוויות הישן, באי נמל תל-אביב והסביבה",
   "hours_text": "24 שעות 7 ימים בשבוע",
@@ -3629,17 +3630,17 @@
    "credit",
    "app"
   ],
-  "live_key": 80,
+  "live_key": 206,
   "source_url": "https://www.ahuzot.co.il/Parking/ParkingDetails/?ID=41",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "ahuzot-131",
   "name": "חניון רמז-ארלוזורוב",
   "operator": "ahuzot",
   "address": "רמז 1 תל-אביב יפו",
-  "lat": 32.0856,
-  "lng": 34.7857,
+  "lat": 32.08506,
+  "lng": 34.785639,
   "spaces": 185,
   "serves": "קאנטרי רמז ארלוזורוב, כיכר המדינה, בית ההסתדרות, בית הוועד הפועל, שגרירות מולדובה, מגדלי שקל, גמנסייה הרצליה, רחוב ארלוזורוב,",
   "hours_text": "24 שעות 7 ימים בשבוע",
@@ -3714,15 +3715,15 @@
   ],
   "live_key": 86,
   "source_url": "https://www.ahuzot.co.il/Parking/ParkingDetails/?ID=131",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "ahuzot-53",
   "name": "חניון רפואת שיניים",
   "operator": "ahuzot",
   "address": "קלצ`קין 4 תל-אביב יפו",
-  "lat": 32.1176,
-  "lng": 34.8034,
+  "lat": 32.1169,
+  "lng": 34.8035,
   "spaces": 121,
   "serves": "אוניברסיטת תל-אביב",
   "hours_text": "24 שעות 7 ימים בשבוע",
@@ -3772,17 +3773,17 @@
     "valid_until": "07:00"
    }
   ],
-  "live_key": 39,
+  "live_key": 40,
   "source_url": "https://www.ahuzot.co.il/Parking/ParkingDetails/?ID=53",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "ahuzot-68",
   "name": "חניון רפידים",
   "operator": "ahuzot",
   "address": "רפידים 7 תל-אביב יפו",
-  "lat": 32.1096,
-  "lng": 34.8128,
+  "lat": 32.109,
+  "lng": 34.8137,
   "spaces": 100,
   "serves": "רחוב רפידים",
   "hours_text": "בהתאם לשילוט במקום",
@@ -3794,9 +3795,9 @@
    "he": "חלק בתשלום (מגודר, עם קופה) וחלק עפר בחינם. לפי ביקורת מ-2025, לא מאומת.",
    "en": "Part paid (barrier + pay machine), part free dirt lot. Per a 2025 review, unverified."
   },
-  "live_key": 2002,
+  "live_key": 246,
   "source_url": "https://www.ahuzot.co.il/Parking/ParkingDetails/?ID=68",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "ahuzot-69",
@@ -3816,9 +3817,9 @@
    "he": "חניון עירוני פתוח, חינם לפי נתוני העירייה (לא מאומת). בדקו את התמרור בכניסה.",
    "en": "Open municipal lot, free per Tel Aviv GIS data (unverified). Check the traffic sign at the entrance."
   },
-  "live_key": 2000,
+  "live_key": 249,
   "source_url": "https://www.ahuzot.co.il/Parking/ParkingDetails/?ID=69",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "ahuzot-42",
@@ -3875,14 +3876,14 @@
   ],
   "live_key": 66,
   "source_url": "https://www.ahuzot.co.il/Parking/ParkingDetails/?ID=42",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "ahuzot-45",
   "name": "חניון תל-נורדאו",
   "operator": "ahuzot",
   "address": "פרישמן 28 תל-אביב יפו",
-  "lat": 32.0797,
+  "lat": 32.0798,
   "lng": 34.7718,
   "spaces": 165,
   "serves": "תאטרון בית לסין דיזנגוף, רחוב דיזנגוף, רחוב בן-יהודה, מלון דן, בית כלל",
@@ -3939,7 +3940,7 @@
   ],
   "live_key": 11,
   "source_url": "https://www.ahuzot.co.il/Parking/ParkingDetails/?ID=45",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "centralpark-6",
@@ -4136,7 +4137,7 @@
    }
   ],
   "source_url": "https://centralpark.co.il/he/parking/6",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "centralpark-5",
@@ -4254,7 +4255,7 @@
    }
   ],
   "source_url": "https://centralpark.co.il/he/parking/5",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "centralpark-24",
@@ -4372,7 +4373,7 @@
    }
   ],
   "source_url": "https://centralpark.co.il/he/parking/24",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "centralpark-48",
@@ -4386,7 +4387,7 @@
   "height_m": 2,
   "covered": true,
   "hours_text": "פתוח 24 שעות",
-  "tariff_text": "ימים ראשון עד רביעי 07:00–07:00: שעה ראשונה ₪40 (באפליקציה ₪30), כל שעה נוספת ₪40 (באפליקציה ₪30), חניה יומית ₪125 (באפליקציה ₪95)\nימים חמישי עד שבת 07:00–07:00: שעה ראשונה ₪45 (באפליקציה ₪35), כל שעה נוספת ₪45 (באפליקציה ₪35), חניה יומית ₪160 (באפליקציה ₪135)",
+  "tariff_text": "ימים ראשון עד רביעי 07:00–07:00: שעה ראשונה ₪40 (באפליקציה ₪30), כל שעה נוספת ₪40 (באפליקציה ₪30), חניה יומית ₪125 (באפליקציה ₪95)\nימים חמישי עד שבת 07:00–07:00: שעה ראשונה ₪40 (באפליקציה ₪30), כל שעה נוספת ₪40 (באפליקציה ₪30), חניה יומית ₪140 (באפליקציה ₪120)",
   "tariffs": [
    {
     "days": [
@@ -4412,10 +4413,10 @@
     "from": "07:00",
     "to": "07:00",
     "kind": "step",
-    "first_hour": 45,
+    "first_hour": 40,
     "step_minutes": 60,
-    "step_price": 45,
-    "daily_max": 160
+    "step_price": 40,
+    "daily_max": 140
    }
   ],
   "app_tariffs": [
@@ -4443,14 +4444,14 @@
     "from": "07:00",
     "to": "07:00",
     "kind": "step",
-    "first_hour": 35,
+    "first_hour": 30,
     "step_minutes": 60,
-    "step_price": 35,
-    "daily_max": 135
+    "step_price": 30,
+    "daily_max": 120
    }
   ],
   "source_url": "https://centralpark.co.il/he/parking/48",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "centralpark-20",
@@ -4461,41 +4462,49 @@
   "lng": 34.7691596,
   "spaces": 48,
   "hours_text": "פתוח 24 שעות",
-  "tariff_text": "ימים ראשון עד חמישי 07:00–14:00: כניסה חד פעמית (יציאה עד למחרת בשעה 07:00) ₪36 (באפליקציה ₪25)\nימים ראשון עד חמישי 14:00–07:00: כניסה חד פעמית (יציאה עד למחרת בשעה 07:00) ₪15 (באפליקציה ₪8)\nיום שישי 07:00–07:00: כניסה חד פעמית (יציאה עד למחרת בשעה 07:00) ₪15 (באפליקציה ₪8)\nיום שבת 07:00–07:00: כניסה חד פעמית (יציאה עד למחרת בשעה 07:00) ₪40",
+  "tariff_text": "יום ראשון 07:00–16:00: כניסה חד פעמית (יציאה עד למחרת בשעה 07:00) ₪36 (באפליקציה ₪25)\nיום ראשון 16:00–07:00: כניסה חד פעמית (יציאה עד למחרת בשעה 07:00) ₪40\nימים שני עד חמישי 07:00–16:00: כניסה חד פעמית (יציאה עד למחרת בשעה 07:00) ₪36 (באפליקציה ₪25)\nימים שני עד חמישי 16:00–07:00: כניסה חד פעמית (יציאה עד למחרת בשעה 07:00) ₪15 (באפליקציה ₪8)\nימים שישי עד שבת 07:00–07:00: כניסה חד פעמית (יציאה עד למחרת בשעה 07:00) ₪15 (באפליקציה ₪8)",
   "tariffs": [
    {
     "days": [
-     "sun",
-     "mon",
-     "tue",
-     "wed",
-     "thu"
+     "sun"
     ],
     "from": "07:00",
-    "to": "14:00",
+    "to": "16:00",
     "kind": "flat",
     "price": 36,
     "valid_until": "07:00"
    },
    {
     "days": [
-     "sun",
+     "sun"
+    ],
+    "from": "16:00",
+    "to": "07:00",
+    "kind": "flat",
+    "price": 40,
+    "valid_until": "07:00"
+   },
+   {
+    "days": [
      "mon",
      "tue",
      "wed",
      "thu"
     ],
-    "from": "14:00",
-    "to": "07:00",
-    "kind": "flat",
-    "price": 15,
-    "valid_until": "07:00"
-   },
-   {
-    "days": [
-     "fri"
-    ],
     "from": "07:00",
+    "to": "16:00",
+    "kind": "flat",
+    "price": 36,
+    "valid_until": "07:00"
+   },
+   {
+    "days": [
+     "mon",
+     "tue",
+     "wed",
+     "thu"
+    ],
+    "from": "16:00",
     "to": "07:00",
     "kind": "flat",
     "price": 15,
@@ -4503,49 +4512,58 @@
    },
    {
     "days": [
+     "fri",
      "sat"
     ],
     "from": "07:00",
     "to": "07:00",
     "kind": "flat",
-    "price": 40,
+    "price": 15,
     "valid_until": "07:00"
    }
   ],
   "app_tariffs": [
    {
     "days": [
-     "sun",
-     "mon",
-     "tue",
-     "wed",
-     "thu"
+     "sun"
     ],
     "from": "07:00",
-    "to": "14:00",
+    "to": "16:00",
     "kind": "flat",
     "price": 25,
     "valid_until": "07:00"
    },
    {
     "days": [
-     "sun",
+     "sun"
+    ],
+    "from": "16:00",
+    "to": "07:00",
+    "kind": "flat",
+    "price": 40,
+    "valid_until": "07:00"
+   },
+   {
+    "days": [
      "mon",
      "tue",
      "wed",
      "thu"
     ],
-    "from": "14:00",
-    "to": "07:00",
-    "kind": "flat",
-    "price": 8,
-    "valid_until": "07:00"
-   },
-   {
-    "days": [
-     "fri"
-    ],
     "from": "07:00",
+    "to": "16:00",
+    "kind": "flat",
+    "price": 25,
+    "valid_until": "07:00"
+   },
+   {
+    "days": [
+     "mon",
+     "tue",
+     "wed",
+     "thu"
+    ],
+    "from": "16:00",
     "to": "07:00",
     "kind": "flat",
     "price": 8,
@@ -4553,12 +4571,13 @@
    },
    {
     "days": [
+     "fri",
      "sat"
     ],
     "from": "07:00",
     "to": "07:00",
     "kind": "flat",
-    "price": 40,
+    "price": 8,
     "valid_until": "07:00"
    }
   ],
@@ -4566,13 +4585,13 @@
    {
     "type": "full",
     "period": "week",
-    "price_ils": 354,
-    "text": "300 ש\"ח לא כולל מעמ",
+    "price_ils": 472,
+    "text": "400 ש\"ח לא כולל מעמ",
     "source": "operator"
    }
   ],
   "source_url": "https://centralpark.co.il/he/parking/20",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "centralpark-46",
@@ -4694,7 +4713,7 @@
    }
   ],
   "source_url": "https://centralpark.co.il/he/parking/46",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "centralpark-53",
@@ -4890,7 +4909,7 @@
    }
   ],
   "source_url": "https://centralpark.co.il/he/parking/53",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "centralpark-60",
@@ -5111,7 +5130,7 @@
    }
   ],
   "source_url": "https://centralpark.co.il/he/parking/60",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "centralpark-45",
@@ -5231,13 +5250,13 @@
    {
     "type": "night",
     "period": "month",
-    "price_ils": 250,
-    "text": "212 ש\"ח לא כולל מעמ",
+    "price_ils": 360,
+    "text": "306 ש\"ח לא כולל מעמ",
     "source": "operator"
    }
   ],
   "source_url": "https://centralpark.co.il/he/parking/45",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "centralpark-14",
@@ -5251,7 +5270,7 @@
   "height_m": 2.2,
   "covered": true,
   "hours_text": "א׳ 06:00–00:00 · ב׳ 06:00–00:00 · ג׳ 06:00–00:00 · ד׳ 06:00–00:00 · ה׳ 06:00–00:00 · ו׳ 06:00–00:00 · ש׳ 06:00–00:00",
-  "tariff_text": "ימים ראשון עד חמישי 06:00–18:00: שעה ראשונה ₪35 (באפליקציה ₪26), כל שעה נוספת ₪35 (באפליקציה ₪26), חניה יומית ₪95 (באפליקציה ₪80)\nימים ראשון עד חמישי 18:00–06:00: כניסה חד פעמית (יציאה עד למחרת בשעה 06:00) ₪25 (באפליקציה ₪15)\nימים שישי עד שבת 06:00–06:00: כניסה חד פעמית (יציאה עד למחרת בשעה 06:00) ₪25 (באפליקציה ₪15)",
+  "tariff_text": "ימים ראשון עד חמישי 06:00–18:00: שעה ראשונה ₪40 (באפליקציה ₪30), כל שעה נוספת ₪40 (באפליקציה ₪30), חניה יומית ₪115 (באפליקציה ₪90)\nימים ראשון עד חמישי 18:00–06:00: כניסה חד פעמית (יציאה עד למחרת בשעה 06:00) ₪25 (באפליקציה ₪15)\nימים שישי עד שבת 06:00–06:00: כניסה חד פעמית (יציאה עד למחרת בשעה 06:00) ₪25 (באפליקציה ₪15)",
   "tariffs": [
    {
     "days": [
@@ -5264,10 +5283,10 @@
     "from": "06:00",
     "to": "18:00",
     "kind": "step",
-    "first_hour": 35,
+    "first_hour": 40,
     "step_minutes": 60,
-    "step_price": 35,
-    "daily_max": 95
+    "step_price": 40,
+    "daily_max": 115
    },
    {
     "days": [
@@ -5307,10 +5326,10 @@
     "from": "06:00",
     "to": "18:00",
     "kind": "step",
-    "first_hour": 26,
+    "first_hour": 30,
     "step_minutes": 60,
-    "step_price": 26,
-    "daily_max": 80
+    "step_price": 30,
+    "daily_max": 90
    },
    {
     "days": [
@@ -5399,7 +5418,7 @@
    }
   ],
   "source_url": "https://centralpark.co.il/he/parking/14",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "centralpark-23",
@@ -5411,11 +5430,32 @@
   "spaces": 306,
   "ev_chargers": 2,
   "hours_text": "פתוח 24 שעות",
-  "tariff_text": "ימים ראשון עד חמישי 06:00–16:00: שעה ראשונה ₪15 (באפליקציה ₪12), כל שעה נוספת ₪15 (באפליקציה ₪12), חניה יומית ₪36 (באפליקציה ₪25)\nימים ראשון עד חמישי 16:00–06:00: כניסה חד פעמית (יציאה עד למחרת בשעה 06:00) ₪22 (באפליקציה ₪15)\nיום שישי 06:00–06:00: כניסה חד פעמית (יציאה עד למחרת בשעה 06:00) ₪20 (באפליקציה ₪15)\nיום שבת 06:00–06:00: כניסה חד פעמית (יציאה עד למחרת בשעה 06:00) ₪40",
+  "tariff_text": "יום ראשון 06:00–16:00: שעה ראשונה ₪15 (באפליקציה ₪12), כל שעה נוספת ₪15 (באפליקציה ₪12), חניה יומית ₪36 (באפליקציה ₪25)\nיום ראשון 16:00–06:00: כניסה חד פעמית (יציאה עד למחרת בשעה 06:00) ₪40\nימים שני עד חמישי 06:00–16:00: שעה ראשונה ₪15 (באפליקציה ₪12), כל שעה נוספת ₪15 (באפליקציה ₪12), חניה יומית ₪36 (באפליקציה ₪25)\nימים שני עד חמישי 16:00–06:00: כניסה חד פעמית (יציאה עד למחרת בשעה 06:00) ₪22 (באפליקציה ₪15)\nימים שישי עד שבת 06:00–06:00: כניסה חד פעמית (יציאה עד למחרת בשעה 06:00) ₪20 (באפליקציה ₪15)",
   "tariffs": [
    {
     "days": [
-     "sun",
+     "sun"
+    ],
+    "from": "06:00",
+    "to": "16:00",
+    "kind": "step",
+    "first_hour": 15,
+    "step_minutes": 60,
+    "step_price": 15,
+    "daily_max": 36
+   },
+   {
+    "days": [
+     "sun"
+    ],
+    "from": "16:00",
+    "to": "06:00",
+    "kind": "flat",
+    "price": 40,
+    "valid_until": "06:00"
+   },
+   {
+    "days": [
      "mon",
      "tue",
      "wed",
@@ -5431,7 +5471,6 @@
    },
    {
     "days": [
-     "sun",
      "mon",
      "tue",
      "wed",
@@ -5445,29 +5484,41 @@
    },
    {
     "days": [
-     "fri"
+     "fri",
+     "sat"
     ],
     "from": "06:00",
     "to": "06:00",
     "kind": "flat",
     "price": 20,
     "valid_until": "06:00"
-   },
-   {
-    "days": [
-     "sat"
-    ],
-    "from": "06:00",
-    "to": "06:00",
-    "kind": "flat",
-    "price": 40,
-    "valid_until": "06:00"
    }
   ],
   "app_tariffs": [
    {
     "days": [
-     "sun",
+     "sun"
+    ],
+    "from": "06:00",
+    "to": "16:00",
+    "kind": "step",
+    "first_hour": 12,
+    "step_minutes": 60,
+    "step_price": 12,
+    "daily_max": 25
+   },
+   {
+    "days": [
+     "sun"
+    ],
+    "from": "16:00",
+    "to": "06:00",
+    "kind": "flat",
+    "price": 40,
+    "valid_until": "06:00"
+   },
+   {
+    "days": [
      "mon",
      "tue",
      "wed",
@@ -5483,7 +5534,6 @@
    },
    {
     "days": [
-     "sun",
      "mon",
      "tue",
      "wed",
@@ -5497,22 +5547,13 @@
    },
    {
     "days": [
-     "fri"
-    ],
-    "from": "06:00",
-    "to": "06:00",
-    "kind": "flat",
-    "price": 15,
-    "valid_until": "06:00"
-   },
-   {
-    "days": [
+     "fri",
      "sat"
     ],
     "from": "06:00",
     "to": "06:00",
     "kind": "flat",
-    "price": 40,
+    "price": 15,
     "valid_until": "06:00"
    }
   ],
@@ -5526,7 +5567,7 @@
    }
   ],
   "source_url": "https://centralpark.co.il/he/parking/23",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "centralpark-9",
@@ -5681,7 +5722,7 @@
    }
   ],
   "source_url": "https://centralpark.co.il/he/parking/9",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "centralpark-80",
@@ -5889,7 +5930,7 @@
    }
   ],
   "source_url": "https://centralpark.co.il/he/parking/80",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "centralpark-22",
@@ -5901,11 +5942,32 @@
   "spaces": 205,
   "ev_chargers": 1,
   "hours_text": "פתוח 24 שעות",
-  "tariff_text": "ימים ראשון עד חמישי 06:00–16:00: שעה ראשונה ₪15 (באפליקציה ₪10), כל שעה נוספת ₪15 (באפליקציה ₪10), חניה יומית ₪36 (באפליקציה ₪25)\nימים ראשון עד חמישי 16:00–06:00: כניסה חד פעמית (יציאה עד למחרת בשעה 06:00) ₪15 (באפליקציה ₪8)\nיום שישי 06:00–06:00: כניסה חד פעמית (יציאה עד למחרת בשעה 06:00) ₪15 (באפליקציה ₪8)\nיום שבת 06:00–06:00: כניסה חד פעמית (יציאה עד למחרת בשעה 06:00) ₪40",
+  "tariff_text": "יום ראשון 06:00–16:00: שעה ראשונה ₪15 (באפליקציה ₪10), כל שעה נוספת ₪15 (באפליקציה ₪10), חניה יומית ₪36 (באפליקציה ₪25)\nיום ראשון 16:00–06:00: כניסה חד פעמית (יציאה עד למחרת בשעה 06:00) ₪40\nימים שני עד חמישי 06:00–16:00: שעה ראשונה ₪15 (באפליקציה ₪10), כל שעה נוספת ₪15 (באפליקציה ₪10), חניה יומית ₪36 (באפליקציה ₪25)\nימים שני עד חמישי 16:00–06:00: כניסה חד פעמית (יציאה עד למחרת בשעה 06:00) ₪15 (באפליקציה ₪8)\nימים שישי עד שבת 06:00–06:00: כניסה חד פעמית (יציאה עד למחרת בשעה 06:00) ₪15 (באפליקציה ₪8)",
   "tariffs": [
    {
     "days": [
-     "sun",
+     "sun"
+    ],
+    "from": "06:00",
+    "to": "16:00",
+    "kind": "step",
+    "first_hour": 15,
+    "step_minutes": 60,
+    "step_price": 15,
+    "daily_max": 36
+   },
+   {
+    "days": [
+     "sun"
+    ],
+    "from": "16:00",
+    "to": "06:00",
+    "kind": "flat",
+    "price": 40,
+    "valid_until": "06:00"
+   },
+   {
+    "days": [
      "mon",
      "tue",
      "wed",
@@ -5921,7 +5983,6 @@
    },
    {
     "days": [
-     "sun",
      "mon",
      "tue",
      "wed",
@@ -5935,29 +5996,41 @@
    },
    {
     "days": [
-     "fri"
+     "fri",
+     "sat"
     ],
     "from": "06:00",
     "to": "06:00",
     "kind": "flat",
     "price": 15,
     "valid_until": "06:00"
-   },
-   {
-    "days": [
-     "sat"
-    ],
-    "from": "06:00",
-    "to": "06:00",
-    "kind": "flat",
-    "price": 40,
-    "valid_until": "06:00"
    }
   ],
   "app_tariffs": [
    {
     "days": [
-     "sun",
+     "sun"
+    ],
+    "from": "06:00",
+    "to": "16:00",
+    "kind": "step",
+    "first_hour": 10,
+    "step_minutes": 60,
+    "step_price": 10,
+    "daily_max": 25
+   },
+   {
+    "days": [
+     "sun"
+    ],
+    "from": "16:00",
+    "to": "06:00",
+    "kind": "flat",
+    "price": 40,
+    "valid_until": "06:00"
+   },
+   {
+    "days": [
      "mon",
      "tue",
      "wed",
@@ -5973,7 +6046,6 @@
    },
    {
     "days": [
-     "sun",
      "mon",
      "tue",
      "wed",
@@ -5987,22 +6059,13 @@
    },
    {
     "days": [
-     "fri"
-    ],
-    "from": "06:00",
-    "to": "06:00",
-    "kind": "flat",
-    "price": 8,
-    "valid_until": "06:00"
-   },
-   {
-    "days": [
+     "fri",
      "sat"
     ],
     "from": "06:00",
     "to": "06:00",
     "kind": "flat",
-    "price": 40,
+    "price": 8,
     "valid_until": "06:00"
    }
   ],
@@ -6016,7 +6079,7 @@
    }
   ],
   "source_url": "https://centralpark.co.il/he/parking/22",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "centralpark-26",
@@ -6171,7 +6234,7 @@
    }
   ],
   "source_url": "https://centralpark.co.il/he/parking/26",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "centralpark-43",
@@ -6282,7 +6345,7 @@
    }
   ],
   "source_url": "https://centralpark.co.il/he/parking/43",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "centralpark-66",
@@ -6293,11 +6356,32 @@
   "lng": 34.7711685153416,
   "ev_chargers": 1,
   "hours_text": "פתוח 24 שעות",
-  "tariff_text": "ימים ראשון עד רביעי 08:00–16:00: שעה ראשונה ₪40 (באפליקציה ₪28), כל שעה נוספת ₪40 (באפליקציה ₪28), חניה יומית ₪130 (באפליקציה ₪90)\nימים ראשון עד רביעי 16:00–08:00: כניסה חד פעמית (יציאה עד למחרת בשעה 08:00) ₪16 (באפליקציה ₪10)\nיום חמישי 08:00–16:00: שעה ראשונה ₪40 (באפליקציה ₪28), כל שעה נוספת ₪40 (באפליקציה ₪28), חניה יומית ₪130 (באפליקציה ₪90)\nיום חמישי 16:00–08:00: כניסה חד פעמית (יציאה עד למחרת בשעה 08:00) ₪50 (באפליקציה ₪30)\nימים שישי עד שבת 08:00–08:00: כניסה חד פעמית (יציאה עד למחרת בשעה 08:00) ₪50 (באפליקציה ₪35)",
+  "tariff_text": "יום ראשון 08:00–16:00: שעה ראשונה ₪40 (באפליקציה ₪28), כל שעה נוספת ₪40 (באפליקציה ₪28), חניה יומית ₪130 (באפליקציה ₪90)\nיום ראשון 16:00–08:00: כניסה חד פעמית (יציאה עד למחרת בשעה 08:00) ₪50 (באפליקציה ₪35)\nימים שני עד רביעי 08:00–16:00: שעה ראשונה ₪40 (באפליקציה ₪28), כל שעה נוספת ₪40 (באפליקציה ₪28), חניה יומית ₪130 (באפליקציה ₪90)\nימים שני עד רביעי 16:00–08:00: כניסה חד פעמית (יציאה עד למחרת בשעה 08:00) ₪16 (באפליקציה ₪10)\nיום חמישי 08:00–16:00: שעה ראשונה ₪40 (באפליקציה ₪28), כל שעה נוספת ₪40 (באפליקציה ₪28), חניה יומית ₪130 (באפליקציה ₪90)\nיום חמישי 16:00–08:00: כניסה חד פעמית (יציאה עד למחרת בשעה 08:00) ₪50 (באפליקציה ₪35)\nימים שישי עד שבת 08:00–08:00: כניסה חד פעמית (יציאה עד למחרת בשעה 08:00) ₪50 (באפליקציה ₪35)",
   "tariffs": [
    {
     "days": [
-     "sun",
+     "sun"
+    ],
+    "from": "08:00",
+    "to": "16:00",
+    "kind": "step",
+    "first_hour": 40,
+    "step_minutes": 60,
+    "step_price": 40,
+    "daily_max": 130
+   },
+   {
+    "days": [
+     "sun"
+    ],
+    "from": "16:00",
+    "to": "08:00",
+    "kind": "flat",
+    "price": 50,
+    "valid_until": "08:00"
+   },
+   {
+    "days": [
      "mon",
      "tue",
      "wed"
@@ -6312,7 +6396,6 @@
    },
    {
     "days": [
-     "sun",
      "mon",
      "tue",
      "wed"
@@ -6360,7 +6443,28 @@
   "app_tariffs": [
    {
     "days": [
-     "sun",
+     "sun"
+    ],
+    "from": "08:00",
+    "to": "16:00",
+    "kind": "step",
+    "first_hour": 28,
+    "step_minutes": 60,
+    "step_price": 28,
+    "daily_max": 90
+   },
+   {
+    "days": [
+     "sun"
+    ],
+    "from": "16:00",
+    "to": "08:00",
+    "kind": "flat",
+    "price": 35,
+    "valid_until": "08:00"
+   },
+   {
+    "days": [
      "mon",
      "tue",
      "wed"
@@ -6375,7 +6479,6 @@
    },
    {
     "days": [
-     "sun",
      "mon",
      "tue",
      "wed"
@@ -6405,7 +6508,7 @@
     "from": "16:00",
     "to": "08:00",
     "kind": "flat",
-    "price": 30,
+    "price": 35,
     "valid_until": "08:00"
    },
    {
@@ -6421,7 +6524,7 @@
    }
   ],
   "source_url": "https://centralpark.co.il/he/parking/66",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "centralpark-15",
@@ -6576,7 +6679,7 @@
    }
   ],
   "source_url": "https://centralpark.co.il/he/parking/15",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "centralpark-17",
@@ -6742,7 +6845,7 @@
    }
   ],
   "source_url": "https://centralpark.co.il/he/parking/17",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "centralpark-54",
@@ -6756,7 +6859,7 @@
   "height_m": 1.8,
   "covered": true,
   "hours_text": "פתוח 24 שעות",
-  "tariff_text": "ימים ראשון עד רביעי 07:00–16:00: שעה ראשונה ₪25 (באפליקציה ₪20), כל שעה נוספת ₪25 (באפליקציה ₪20), חניה יומית ₪75 (באפליקציה ₪65)\nימים ראשון עד רביעי 16:00–07:00: שעה ראשונה ₪20 (באפליקציה ₪12), כל שעה נוספת ₪25 (באפליקציה ₪22), חניה יומית ₪55 (באפליקציה ₪36)\nיום חמישי 07:00–16:00: שעה ראשונה ₪25 (באפליקציה ₪20), כל שעה נוספת ₪25 (באפליקציה ₪20), חניה יומית ₪75 (באפליקציה ₪65)\nיום חמישי 16:00–07:00: שעה ראשונה ₪35 (באפליקציה ₪25), כל שעה נוספת ₪35 (באפליקציה ₪25), חניה יומית ₪120 (באפליקציה ₪50)\nיום שישי 07:00–16:00: שעה ראשונה ₪35 (באפליקציה ₪25), כל שעה נוספת ₪35 (באפליקציה ₪25), חניה יומית ₪120 (באפליקציה ₪85)\nיום שישי 16:00–07:00: שעה ראשונה ₪35 (באפליקציה ₪20), כל שעה נוספת ₪35 (באפליקציה ₪20), חניה יומית ₪120 (באפליקציה ₪65)\nיום שבת 07:00–16:00: שעה ראשונה ₪35 (באפליקציה ₪20), כל שעה נוספת ₪35 (באפליקציה ₪20), חניה יומית ₪120 (באפליקציה ₪65)\nיום שבת 16:00–07:00: שעה ראשונה ₪35 (באפליקציה ₪22), כל שעה נוספת ₪35 (באפליקציה ₪22), חניה יומית ₪120 (באפליקציה ₪85)",
+  "tariff_text": "ימים ראשון עד רביעי 07:00–16:00: שעה ראשונה ₪25 (באפליקציה ₪20), כל שעה נוספת ₪25 (באפליקציה ₪20), חניה יומית ₪75 (באפליקציה ₪65)\nימים ראשון עד רביעי 16:00–07:00: שעה ראשונה ₪20 (באפליקציה ₪12), כל שעה נוספת ₪25 (באפליקציה ₪22), חניה יומית ₪55 (באפליקציה ₪36)\nיום חמישי 07:00–16:00: שעה ראשונה ₪25 (באפליקציה ₪20), כל שעה נוספת ₪25 (באפליקציה ₪20), חניה יומית ₪75 (באפליקציה ₪65)\nיום חמישי 16:00–07:00: שעה ראשונה ₪35 (באפליקציה ₪25), כל שעה נוספת ₪40 (באפליקציה ₪25), חניה יומית ₪120 (באפליקציה ₪50)\nיום שישי 07:00–16:00: שעה ראשונה ₪35 (באפליקציה ₪25), כל שעה נוספת ₪40 (באפליקציה ₪25), חניה יומית ₪120 (באפליקציה ₪85)\nיום שישי 16:00–07:00: שעה ראשונה ₪35 (באפליקציה ₪20), כל שעה נוספת ₪40 (באפליקציה ₪22), חניה יומית ₪120 (באפליקציה ₪65)\nיום שבת 07:00–16:00: שעה ראשונה ₪35 (באפליקציה ₪20), כל שעה נוספת ₪40 (באפליקציה ₪22), חניה יומית ₪120 (באפליקציה ₪65)\nיום שבת 16:00–07:00: שעה ראשונה ₪35 (באפליקציה ₪25), כל שעה נוספת ₪40 (באפליקציה ₪25), חניה יומית ₪120 (באפליקציה ₪85)",
   "tariffs": [
    {
     "days": [
@@ -6809,7 +6912,7 @@
     "kind": "step",
     "first_hour": 35,
     "step_minutes": 60,
-    "step_price": 35,
+    "step_price": 40,
     "daily_max": 120
    },
    {
@@ -6821,7 +6924,7 @@
     "kind": "step",
     "first_hour": 35,
     "step_minutes": 60,
-    "step_price": 35,
+    "step_price": 40,
     "daily_max": 120
    },
    {
@@ -6833,7 +6936,7 @@
     "kind": "step",
     "first_hour": 35,
     "step_minutes": 60,
-    "step_price": 35,
+    "step_price": 40,
     "daily_max": 120
    },
    {
@@ -6845,7 +6948,7 @@
     "kind": "step",
     "first_hour": 35,
     "step_minutes": 60,
-    "step_price": 35,
+    "step_price": 40,
     "daily_max": 120
    },
    {
@@ -6857,7 +6960,7 @@
     "kind": "step",
     "first_hour": 35,
     "step_minutes": 60,
-    "step_price": 35,
+    "step_price": 40,
     "daily_max": 120
    }
   ],
@@ -6937,7 +7040,7 @@
     "kind": "step",
     "first_hour": 20,
     "step_minutes": 60,
-    "step_price": 20,
+    "step_price": 22,
     "daily_max": 65
    },
    {
@@ -6949,7 +7052,7 @@
     "kind": "step",
     "first_hour": 20,
     "step_minutes": 60,
-    "step_price": 20,
+    "step_price": 22,
     "daily_max": 65
    },
    {
@@ -6959,9 +7062,9 @@
     "from": "16:00",
     "to": "07:00",
     "kind": "step",
-    "first_hour": 22,
+    "first_hour": 25,
     "step_minutes": 60,
-    "step_price": 22,
+    "step_price": 25,
     "daily_max": 85
    }
   ],
@@ -6969,34 +7072,34 @@
    {
     "type": "full",
     "period": "month",
-    "price_ils": 1800,
-    "text": "מנוי 24/7 ראשון עד שבת: 1525 ש\"ח לא כולל מעמ",
+    "price_ils": 2000,
+    "text": "מנוי 24/7 ראשון עד שבת: 1695 ש\"ח לא כולל מעמ",
     "source": "operator"
    },
    {
     "type": "night",
     "period": "month",
-    "price_ils": 750,
-    "text": "מנוי לילה: 635 ש\"ח לא כולל מעמ",
+    "price_ils": 800,
+    "text": "מנוי לילה: 678 ש\"ח לא כולל מעמ",
     "source": "operator"
    },
    {
     "type": "motorcycle",
     "period": "month",
-    "price_ils": 180,
-    "text": "153 ש\"ח לא כולל מעמ",
+    "price_ils": 210,
+    "text": "178 ש\"ח לא כולל מעמ",
     "source": "operator"
    },
    {
     "type": "weekdays",
     "period": "month",
     "price_ils": 1357,
-    "text": "מנוי 24/5 ראשון עד חמישי: 1150 ש\"ח לא כולל מעמ",
+    "text": "מנוי ראשון עד חמישי: שעות 07:00 עד 19:00 1150 ש\"ח לא כולל מעמ",
     "source": "operator"
    }
   ],
   "source_url": "https://centralpark.co.il/he/parking/54",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "centralpark-12",
@@ -7160,7 +7263,7 @@
    }
   ],
   "source_url": "https://centralpark.co.il/he/parking/12",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "centralpark-41",
@@ -7326,7 +7429,7 @@
    }
   ],
   "source_url": "https://centralpark.co.il/he/parking/41",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "centralpark-18",
@@ -7337,7 +7440,7 @@
   "lng": 34.7665015185767,
   "spaces": 26,
   "hours_text": "א׳ 24 שעות · ב׳ 24 שעות · ג׳ 24 שעות · ד׳ 24 שעות · ה׳ 24 שעות · ו׳ 06:00–16:00 · ש׳ 21:00–06:00",
-  "tariff_text": "ימים ראשון עד רביעי 06:00–16:00: שעה ראשונה ₪25 (באפליקציה ₪17), כל שעה נוספת ₪25 (באפליקציה ₪17), חניה יומית ₪70 (באפליקציה ₪40)\nימים ראשון עד רביעי 16:00–06:00: כניסה חד פעמית (יציאה עד למחרת בשעה 06:00) ₪30 (באפליקציה ₪15)\nיום חמישי 06:00–16:00: שעה ראשונה ₪25 (באפליקציה ₪17), כל שעה נוספת ₪25 (באפליקציה ₪17), חניה יומית ₪70 (באפליקציה ₪40)\nיום חמישי 16:00–06:00: שעה ראשונה ₪40 (באפליקציה ₪31), כל שעה נוספת ₪40 (באפליקציה ₪31), חניה יומית ₪150 (באפליקציה ₪115)\nימים שישי עד שבת 06:00–06:00: שעה ראשונה ₪40 (באפליקציה ₪31), כל שעה נוספת ₪40 (באפליקציה ₪31), חניה יומית ₪150 (באפליקציה ₪115)",
+  "tariff_text": "ימים ראשון עד רביעי 06:00–16:00: שעה ראשונה ₪25 (באפליקציה ₪17), כל שעה נוספת ₪25 (באפליקציה ₪17), חניה יומית ₪70 (באפליקציה ₪45)\nימים ראשון עד רביעי 16:00–06:00: כניסה חד פעמית (יציאה עד למחרת בשעה 06:00) ₪30 (באפליקציה ₪15)\nיום חמישי 06:00–16:00: שעה ראשונה ₪25 (באפליקציה ₪17), כל שעה נוספת ₪25 (באפליקציה ₪17), חניה יומית ₪70 (באפליקציה ₪45)\nיום חמישי 16:00–06:00: שעה ראשונה ₪40 (באפליקציה ₪31), כל שעה נוספת ₪40 (באפליקציה ₪31), חניה יומית ₪150 (באפליקציה ₪115)\nימים שישי עד שבת 06:00–06:00: שעה ראשונה ₪40 (באפליקציה ₪31), כל שעה נוספת ₪40 (באפליקציה ₪31), חניה יומית ₪150 (באפליקציה ₪115)",
   "tariffs": [
    {
     "days": [
@@ -7419,7 +7522,7 @@
     "first_hour": 17,
     "step_minutes": 60,
     "step_price": 17,
-    "daily_max": 40
+    "daily_max": 45
    },
    {
     "days": [
@@ -7444,7 +7547,7 @@
     "first_hour": 17,
     "step_minutes": 60,
     "step_price": 17,
-    "daily_max": 40
+    "daily_max": 45
    },
    {
     "days": [
@@ -7524,7 +7627,7 @@
    }
   ],
   "source_url": "https://centralpark.co.il/he/parking/18",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "centralpark-10",
@@ -7538,7 +7641,7 @@
   "height_m": 1.9,
   "covered": true,
   "hours_text": "פתוח 24 שעות",
-  "tariff_text": "ימים ראשון עד רביעי 08:00–16:00: שעה ראשונה ₪35 (באפליקציה ₪30), כל שעה נוספת ₪35 (באפליקציה ₪30), חניה יומית ₪130 (באפליקציה ₪100)\nימים ראשון עד רביעי 16:00–08:00: כניסה חד פעמית (יציאה עד למחרת בשעה 08:00) ₪40 (באפליקציה ₪20)\nיום חמישי 08:00–16:00: שעה ראשונה ₪35 (באפליקציה ₪30), כל שעה נוספת ₪35 (באפליקציה ₪30), חניה יומית ₪130 (באפליקציה ₪100)\nיום חמישי 16:00–08:00: שעה ראשונה ₪35 (באפליקציה ₪17), כל שעה נוספת ₪38 (באפליקציה ₪19), חניה יומית ₪140 (באפליקציה ₪70)\nימים שישי עד שבת 08:00–08:00: שעה ראשונה ₪35 (באפליקציה ₪17), כל שעה נוספת ₪38 (באפליקציה ₪19), חניה יומית ₪140 (באפליקציה ₪70)",
+  "tariff_text": "ימים ראשון עד רביעי 08:00–16:00: שעה ראשונה ₪30 (באפליקציה ₪24), כל שעה נוספת ₪30 (באפליקציה ₪24), חניה יומית ₪115 (באפליקציה ₪95)\nימים ראשון עד רביעי 16:00–08:00: כניסה חד פעמית (יציאה עד למחרת בשעה 08:00) ₪40 (באפליקציה ₪20)\nיום חמישי 08:00–16:00: שעה ראשונה ₪30 (באפליקציה ₪24), כל שעה נוספת ₪30 (באפליקציה ₪24), חניה יומית ₪115 (באפליקציה ₪95)\nיום חמישי 16:00–08:00: שעה ראשונה ₪35 (באפליקציה ₪17), כל שעה נוספת ₪38 (באפליקציה ₪19), חניה יומית ₪140 (באפליקציה ₪70)\nימים שישי עד שבת 08:00–08:00: שעה ראשונה ₪35 (באפליקציה ₪17), כל שעה נוספת ₪38 (באפליקציה ₪19), חניה יומית ₪140 (באפליקציה ₪70)",
   "tariffs": [
    {
     "days": [
@@ -7550,10 +7653,10 @@
     "from": "08:00",
     "to": "16:00",
     "kind": "step",
-    "first_hour": 35,
+    "first_hour": 30,
     "step_minutes": 60,
-    "step_price": 35,
-    "daily_max": 130
+    "step_price": 30,
+    "daily_max": 115
    },
    {
     "days": [
@@ -7575,10 +7678,10 @@
     "from": "08:00",
     "to": "16:00",
     "kind": "step",
-    "first_hour": 35,
+    "first_hour": 30,
     "step_minutes": 60,
-    "step_price": 35,
-    "daily_max": 130
+    "step_price": 30,
+    "daily_max": 115
    },
    {
     "days": [
@@ -7617,10 +7720,10 @@
     "from": "08:00",
     "to": "16:00",
     "kind": "step",
-    "first_hour": 30,
+    "first_hour": 24,
     "step_minutes": 60,
-    "step_price": 30,
-    "daily_max": 100
+    "step_price": 24,
+    "daily_max": 95
    },
    {
     "days": [
@@ -7642,10 +7745,10 @@
     "from": "08:00",
     "to": "16:00",
     "kind": "step",
-    "first_hour": 30,
+    "first_hour": 24,
     "step_minutes": 60,
-    "step_price": 30,
-    "daily_max": 100
+    "step_price": 24,
+    "daily_max": 95
    },
    {
     "days": [
@@ -7697,7 +7800,7 @@
    }
   ],
   "source_url": "https://centralpark.co.il/he/parking/10",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "centralpark-8",
@@ -7852,7 +7955,7 @@
    }
   ],
   "source_url": "https://centralpark.co.il/he/parking/8",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "centralpark-16",
@@ -7865,7 +7968,7 @@
   "height_m": 2.15,
   "covered": true,
   "hours_text": "פתוח 24 שעות",
-  "tariff_text": "ימים ראשון עד רביעי 07:00–16:00: שעה ראשונה ₪20 (באפליקציה ₪15), כל שעה נוספת ₪25 (באפליקציה ₪20), חניה יומית ₪70 (באפליקציה ₪58)\nימים ראשון עד רביעי 16:00–07:00: כניסה חד פעמית (יציאה עד למחרת בשעה 07:00) ₪25 (באפליקציה ₪20)\nיום חמישי 07:00–16:00: שעה ראשונה ₪20 (באפליקציה ₪15), כל שעה נוספת ₪25 (באפליקציה ₪20), חניה יומית ₪70 (באפליקציה ₪58)\nיום חמישי 16:00–07:00: שעה ראשונה ₪35 (באפליקציה ₪25), כל שעה נוספת ₪35 (באפליקציה ₪25), חניה יומית ₪95 (באפליקציה ₪60)\nימים שישי עד שבת 07:00–07:00: שעה ראשונה ₪35 (באפליקציה ₪25), כל שעה נוספת ₪35 (באפליקציה ₪25), חניה יומית ₪95 (באפליקציה ₪60)",
+  "tariff_text": "ימים ראשון עד רביעי 07:00–16:00: שעה ראשונה ₪20 (באפליקציה ₪15), כל שעה נוספת ₪25 (באפליקציה ₪20), חניה יומית ₪70 (באפליקציה ₪58)\nימים ראשון עד רביעי 16:00–07:00: כניסה חד פעמית (יציאה עד למחרת בשעה 07:00) ₪25 (באפליקציה ₪20)\nיום חמישי 07:00–16:00: שעה ראשונה ₪20 (באפליקציה ₪15), כל שעה נוספת ₪25 (באפליקציה ₪20), חניה יומית ₪70 (באפליקציה ₪58)\nיום חמישי 16:00–07:00: שעה ראשונה ₪30 (באפליקציה ₪23), כל שעה נוספת ₪30 (באפליקציה ₪23), חניה יומית ₪90 (באפליקציה ₪55)\nימים שישי עד שבת 07:00–07:00: שעה ראשונה ₪30 (באפליקציה ₪23), כל שעה נוספת ₪30 (באפליקציה ₪23), חניה יומית ₪90 (באפליקציה ₪55)",
   "tariffs": [
    {
     "days": [
@@ -7914,10 +8017,10 @@
     "from": "16:00",
     "to": "07:00",
     "kind": "step",
-    "first_hour": 35,
+    "first_hour": 30,
     "step_minutes": 60,
-    "step_price": 35,
-    "daily_max": 95
+    "step_price": 30,
+    "daily_max": 90
    },
    {
     "days": [
@@ -7927,10 +8030,10 @@
     "from": "07:00",
     "to": "07:00",
     "kind": "step",
-    "first_hour": 35,
+    "first_hour": 30,
     "step_minutes": 60,
-    "step_price": 35,
-    "daily_max": 95
+    "step_price": 30,
+    "daily_max": 90
    }
   ],
   "app_tariffs": [
@@ -7981,10 +8084,10 @@
     "from": "16:00",
     "to": "07:00",
     "kind": "step",
-    "first_hour": 25,
+    "first_hour": 23,
     "step_minutes": 60,
-    "step_price": 25,
-    "daily_max": 60
+    "step_price": 23,
+    "daily_max": 55
    },
    {
     "days": [
@@ -7994,10 +8097,10 @@
     "from": "07:00",
     "to": "07:00",
     "kind": "step",
-    "first_hour": 25,
+    "first_hour": 23,
     "step_minutes": 60,
-    "step_price": 25,
-    "daily_max": 60
+    "step_price": 23,
+    "daily_max": 55
    }
   ],
   "subscriptions": [
@@ -8017,7 +8120,7 @@
    }
   ],
   "source_url": "https://centralpark.co.il/he/parking/16",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "centralpark-11",
@@ -8031,7 +8134,7 @@
   "height_m": 1.85,
   "covered": true,
   "hours_text": "פתוח 24 שעות",
-  "tariff_text": "ימים ראשון עד רביעי 06:00–16:00: שעה ראשונה ₪30 (באפליקציה ₪25), כל שעה נוספת ₪30 (באפליקציה ₪25), חניה יומית ₪95 (באפליקציה ₪75)\nימים ראשון עד רביעי 16:00–06:00: כניסה חד פעמית (יציאה עד למחרת בשעה 06:00) ₪30 (באפליקציה ₪15)\nיום חמישי 06:00–16:00: שעה ראשונה ₪30 (באפליקציה ₪25), כל שעה נוספת ₪30 (באפליקציה ₪25), חניה יומית ₪95 (באפליקציה ₪75)\nיום חמישי 16:00–06:00: שעה ראשונה ₪35 (באפליקציה ₪25), כל שעה נוספת ₪35 (באפליקציה ₪25), חניה יומית ₪120 (באפליקציה ₪100)\nיום שישי 06:00–06:00: שעה ראשונה ₪35 (באפליקציה ₪25), כל שעה נוספת ₪35 (באפליקציה ₪25), חניה יומית ₪120 (באפליקציה ₪100)\nיום שבת 06:00–06:00: כניסה חד פעמית (יציאה עד למחרת בשעה 06:00) ₪30 (באפליקציה ₪21)",
+  "tariff_text": "ימים ראשון עד רביעי 06:00–16:00: שעה ראשונה ₪30 (באפליקציה ₪25), כל שעה נוספת ₪30 (באפליקציה ₪25), חניה יומית ₪110 (באפליקציה ₪90)\nימים ראשון עד רביעי 16:00–06:00: כניסה חד פעמית (יציאה עד למחרת בשעה 06:00) ₪30 (באפליקציה ₪15)\nיום חמישי 06:00–16:00: שעה ראשונה ₪30 (באפליקציה ₪25), כל שעה נוספת ₪30 (באפליקציה ₪25), חניה יומית ₪110 (באפליקציה ₪90)\nיום חמישי 16:00–06:00: שעה ראשונה ₪35 (באפליקציה ₪25), כל שעה נוספת ₪35 (באפליקציה ₪25), חניה יומית ₪120 (באפליקציה ₪100)\nיום שישי 06:00–06:00: שעה ראשונה ₪35 (באפליקציה ₪25), כל שעה נוספת ₪35 (באפליקציה ₪25), חניה יומית ₪120 (באפליקציה ₪100)\nיום שבת 06:00–06:00: כניסה חד פעמית (יציאה עד למחרת בשעה 06:00) ₪30 (באפליקציה ₪21)",
   "tariffs": [
    {
     "days": [
@@ -8046,7 +8149,7 @@
     "first_hour": 30,
     "step_minutes": 60,
     "step_price": 30,
-    "daily_max": 95
+    "daily_max": 110
    },
    {
     "days": [
@@ -8071,7 +8174,7 @@
     "first_hour": 30,
     "step_minutes": 60,
     "step_price": 30,
-    "daily_max": 95
+    "daily_max": 110
    },
    {
     "days": [
@@ -8122,7 +8225,7 @@
     "first_hour": 25,
     "step_minutes": 60,
     "step_price": 25,
-    "daily_max": 75
+    "daily_max": 90
    },
    {
     "days": [
@@ -8147,7 +8250,7 @@
     "first_hour": 25,
     "step_minutes": 60,
     "step_price": 25,
-    "daily_max": 75
+    "daily_max": 90
    },
    {
     "days": [
@@ -8201,7 +8304,7 @@
    }
   ],
   "source_url": "https://centralpark.co.il/he/parking/11",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "centralpark-83",
@@ -8212,31 +8315,29 @@
   "lng": 34.7944913306885,
   "spaces": 95,
   "hours_text": "פתוח 24 שעות",
-  "tariff_text": "ימים ראשון עד חמישי 06:00–16:00: שעה ראשונה ₪18 (באפליקציה ₪14), כל שעה נוספת ₪18 (באפליקציה ₪14), חניה יומית ₪60 (באפליקציה ₪45)\nימים ראשון עד חמישי 16:00–06:00: כניסה חד פעמית (יציאה עד למחרת בשעה 06:00) ₪20 (באפליקציה ₪10)\nימים שישי עד שבת 06:00–06:00: כניסה חד פעמית (יציאה עד למחרת בשעה 06:00) ₪15 (באפליקציה ₪10)",
+  "tariff_text": "ימים ראשון עד רביעי 06:00–16:00: שעה ראשונה ₪24 (באפליקציה ₪18), כל שעה נוספת ₪24 (באפליקציה ₪18), חניה יומית ₪75 (באפליקציה ₪50)\nימים ראשון עד רביעי 16:00–06:00: כניסה חד פעמית (יציאה עד למחרת בשעה 06:00) ₪20 (באפליקציה ₪15)\nיום חמישי 06:00–16:00: שעה ראשונה ₪24 (באפליקציה ₪18), כל שעה נוספת ₪24 (באפליקציה ₪18), חניה יומית ₪75 (באפליקציה ₪50)\nיום חמישי 16:00–06:00: כניסה חד פעמית (יציאה עד למחרת בשעה 06:00) ₪45 (באפליקציה ₪25)\nיום שישי 06:00–06:00: כניסה חד פעמית (יציאה עד למחרת בשעה 06:00) ₪15 (באפליקציה ₪10)\nיום שבת 06:00–06:00: כניסה חד פעמית (יציאה עד למחרת בשעה 06:00) ₪50 (באפליקציה ₪28)",
   "tariffs": [
    {
     "days": [
      "sun",
      "mon",
      "tue",
-     "wed",
-     "thu"
+     "wed"
     ],
     "from": "06:00",
     "to": "16:00",
     "kind": "step",
-    "first_hour": 18,
+    "first_hour": 24,
     "step_minutes": 60,
-    "step_price": 18,
-    "daily_max": 60
+    "step_price": 24,
+    "daily_max": 75
    },
    {
     "days": [
      "sun",
      "mon",
      "tue",
-     "wed",
-     "thu"
+     "wed"
     ],
     "from": "16:00",
     "to": "06:00",
@@ -8246,13 +8347,44 @@
    },
    {
     "days": [
-     "fri",
-     "sat"
+     "thu"
+    ],
+    "from": "06:00",
+    "to": "16:00",
+    "kind": "step",
+    "first_hour": 24,
+    "step_minutes": 60,
+    "step_price": 24,
+    "daily_max": 75
+   },
+   {
+    "days": [
+     "thu"
+    ],
+    "from": "16:00",
+    "to": "06:00",
+    "kind": "flat",
+    "price": 45,
+    "valid_until": "06:00"
+   },
+   {
+    "days": [
+     "fri"
     ],
     "from": "06:00",
     "to": "06:00",
     "kind": "flat",
     "price": 15,
+    "valid_until": "06:00"
+   },
+   {
+    "days": [
+     "sat"
+    ],
+    "from": "06:00",
+    "to": "06:00",
+    "kind": "flat",
+    "price": 50,
     "valid_until": "06:00"
    }
   ],
@@ -8262,26 +8394,56 @@
      "sun",
      "mon",
      "tue",
-     "wed",
-     "thu"
+     "wed"
     ],
     "from": "06:00",
     "to": "16:00",
     "kind": "step",
-    "first_hour": 14,
+    "first_hour": 18,
     "step_minutes": 60,
-    "step_price": 14,
-    "daily_max": 45
+    "step_price": 18,
+    "daily_max": 50
    },
    {
     "days": [
      "sun",
      "mon",
      "tue",
-     "wed",
+     "wed"
+    ],
+    "from": "16:00",
+    "to": "06:00",
+    "kind": "flat",
+    "price": 15,
+    "valid_until": "06:00"
+   },
+   {
+    "days": [
+     "thu"
+    ],
+    "from": "06:00",
+    "to": "16:00",
+    "kind": "step",
+    "first_hour": 18,
+    "step_minutes": 60,
+    "step_price": 18,
+    "daily_max": 50
+   },
+   {
+    "days": [
      "thu"
     ],
     "from": "16:00",
+    "to": "06:00",
+    "kind": "flat",
+    "price": 25,
+    "valid_until": "06:00"
+   },
+   {
+    "days": [
+     "fri"
+    ],
+    "from": "06:00",
     "to": "06:00",
     "kind": "flat",
     "price": 10,
@@ -8289,13 +8451,12 @@
    },
    {
     "days": [
-     "fri",
      "sat"
     ],
     "from": "06:00",
     "to": "06:00",
     "kind": "flat",
-    "price": 10,
+    "price": 28,
     "valid_until": "06:00"
    }
   ],
@@ -8303,13 +8464,13 @@
    {
     "type": "full",
     "period": "month",
-    "price_ils": 826,
-    "text": "מנוי לכל ימות השבוע - 700ש\"ח לא כולל מע\"מ",
+    "price_ils": 1003,
+    "text": "מנוי לכל ימות השבוע - 850 ש\"ח לא כולל מע\"מ",
     "source": "operator"
    }
   ],
   "source_url": "https://centralpark.co.il/he/parking/83",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "centralpark-44",
@@ -8464,7 +8625,7 @@
    }
   ],
   "source_url": "https://centralpark.co.il/he/parking/44",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "centralpark-49",
@@ -8476,14 +8637,25 @@
   "spaces": 505,
   "ev_chargers": 2,
   "hours_text": "פתוח 24 שעות",
-  "tariff_text": "ימים ראשון עד חמישי 06:00–06:00: שעה ראשונה ₪25 (באפליקציה ₪19), כל שעה נוספת ₪25 (באפליקציה ₪19), חניה יומית ₪70 (באפליקציה ₪45)\nימים שישי עד שבת 06:00–09:00: שעה ראשונה ₪30 (באפליקציה ₪19), כל שעה נוספת ₪30 (באפליקציה ₪19), חניה יומית ₪100 (באפליקציה ₪65)\nימים שישי עד שבת 09:00–06:00: שעה ראשונה ₪30 (באפליקציה ₪24), כל שעה נוספת ₪30 (באפליקציה ₪24), חניה יומית ₪100 (באפליקציה ₪75)",
+  "tariff_text": "ימים ראשון עד רביעי 06:00–06:00: שעה ראשונה ₪25 (באפליקציה ₪19), כל שעה נוספת ₪25 (באפליקציה ₪19), חניה יומית ₪70 (באפליקציה ₪45)\nיום חמישי 06:00–06:00: שעה ראשונה ₪25 (באפליקציה ₪19), כל שעה נוספת ₪25 (באפליקציה ₪19), חניה יומית ₪70 (באפליקציה ₪60)\nימים שישי עד שבת 06:00–09:00: שעה ראשונה ₪30 (באפליקציה ₪19), כל שעה נוספת ₪30 (באפליקציה ₪19), חניה יומית ₪100 (באפליקציה ₪65)\nימים שישי עד שבת 09:00–06:00: שעה ראשונה ₪30 (באפליקציה ₪24), כל שעה נוספת ₪30 (באפליקציה ₪24), חניה יומית ₪100 (באפליקציה ₪75)",
   "tariffs": [
    {
     "days": [
      "sun",
      "mon",
      "tue",
-     "wed",
+     "wed"
+    ],
+    "from": "06:00",
+    "to": "06:00",
+    "kind": "step",
+    "first_hour": 25,
+    "step_minutes": 60,
+    "step_price": 25,
+    "daily_max": 70
+   },
+   {
+    "days": [
      "thu"
     ],
     "from": "06:00",
@@ -8527,8 +8699,7 @@
      "sun",
      "mon",
      "tue",
-     "wed",
-     "thu"
+     "wed"
     ],
     "from": "06:00",
     "to": "06:00",
@@ -8537,6 +8708,18 @@
     "step_minutes": 60,
     "step_price": 19,
     "daily_max": 45
+   },
+   {
+    "days": [
+     "thu"
+    ],
+    "from": "06:00",
+    "to": "06:00",
+    "kind": "step",
+    "first_hour": 19,
+    "step_minutes": 60,
+    "step_price": 19,
+    "daily_max": 60
    },
    {
     "days": [
@@ -8582,7 +8765,7 @@
    }
   ],
   "source_url": "https://centralpark.co.il/he/parking/49",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "centralpark-13",
@@ -8693,7 +8876,7 @@
    }
   ],
   "source_url": "https://centralpark.co.il/he/parking/13",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "centralpark-84",
@@ -8703,54 +8886,12 @@
   "lat": 32.0685548860566,
   "lng": 34.7835055779112,
   "hours_text": "פתוח 24 שעות",
-  "tariff_text": "יום ראשון 06:00–20:00: שעה ראשונה ₪30 (באפליקציה ₪27), כל שעה נוספת ₪24 (באפליקציה ₪21), חניה יומית ₪126 (באפליקציה ₪113)\nיום ראשון 20:00–06:00: כניסה חד פעמית (יציאה עד למחרת בשעה 06:00) ₪20 (באפליקציה ₪15)\nיום שני 06:00–20:00: שעה ראשונה ₪29 (באפליקציה ₪27), כל שעה נוספת ₪24 (באפליקציה ₪21), חניה יומית ₪126 (באפליקציה ₪113)\nיום שני 20:00–06:00: כניסה חד פעמית (יציאה עד למחרת בשעה 06:00) ₪20 (באפליקציה ₪15)\nימים שלישי עד חמישי 06:00–20:00: שעה ראשונה ₪30 (באפליקציה ₪27), כל שעה נוספת ₪24 (באפליקציה ₪21), חניה יומית ₪126 (באפליקציה ₪113)\nימים שלישי עד חמישי 20:00–06:00: כניסה חד פעמית (יציאה עד למחרת בשעה 06:00) ₪20 (באפליקציה ₪15)\nיום שישי 06:00–16:00: שעה ראשונה ₪30 (באפליקציה ₪27), כל שעה נוספת ₪24 (באפליקציה ₪21), חניה יומית ₪126 (באפליקציה ₪113)\nיום שישי 16:00–06:00: כניסה חד פעמית (יציאה עד למחרת בשעה 06:00) ₪25 (באפליקציה ₪10)\nיום שבת 06:00–06:00: כניסה חד פעמית (יציאה עד למחרת בשעה 06:00) ₪25 (באפליקציה ₪10)",
+  "tariff_text": "ימים ראשון עד חמישי 06:00–20:00: שעה ראשונה ₪30 (באפליקציה ₪27), כל שעה נוספת ₪24 (באפליקציה ₪21), חניה יומית ₪126 (באפליקציה ₪113)\nימים ראשון עד חמישי 20:00–06:00: כניסה חד פעמית (יציאה עד למחרת בשעה 06:00) ₪20 (באפליקציה ₪15)\nיום שישי 06:00–16:00: שעה ראשונה ₪30 (באפליקציה ₪27), כל שעה נוספת ₪24 (באפליקציה ₪21), חניה יומית ₪126 (באפליקציה ₪113)\nיום שישי 16:00–06:00: כניסה חד פעמית (יציאה עד למחרת בשעה 06:00) ₪25 (באפליקציה ₪10)\nיום שבת 06:00–06:00: כניסה חד פעמית (יציאה עד למחרת בשעה 06:00) ₪25 (באפליקציה ₪10)",
   "tariffs": [
    {
     "days": [
-     "sun"
-    ],
-    "from": "06:00",
-    "to": "20:00",
-    "kind": "step",
-    "first_hour": 30,
-    "step_minutes": 60,
-    "step_price": 24,
-    "daily_max": 126
-   },
-   {
-    "days": [
-     "sun"
-    ],
-    "from": "20:00",
-    "to": "06:00",
-    "kind": "flat",
-    "price": 20,
-    "valid_until": "06:00"
-   },
-   {
-    "days": [
-     "mon"
-    ],
-    "from": "06:00",
-    "to": "20:00",
-    "kind": "step",
-    "first_hour": 29,
-    "step_minutes": 60,
-    "step_price": 24,
-    "daily_max": 126
-   },
-   {
-    "days": [
-     "mon"
-    ],
-    "from": "20:00",
-    "to": "06:00",
-    "kind": "flat",
-    "price": 20,
-    "valid_until": "06:00"
-   },
-   {
-    "days": [
+     "sun",
+     "mon",
      "tue",
      "wed",
      "thu"
@@ -8765,6 +8906,8 @@
    },
    {
     "days": [
+     "sun",
+     "mon",
      "tue",
      "wed",
      "thu"
@@ -8811,50 +8954,8 @@
   "app_tariffs": [
    {
     "days": [
-     "sun"
-    ],
-    "from": "06:00",
-    "to": "20:00",
-    "kind": "step",
-    "first_hour": 27,
-    "step_minutes": 60,
-    "step_price": 21,
-    "daily_max": 113
-   },
-   {
-    "days": [
-     "sun"
-    ],
-    "from": "20:00",
-    "to": "06:00",
-    "kind": "flat",
-    "price": 15,
-    "valid_until": "06:00"
-   },
-   {
-    "days": [
-     "mon"
-    ],
-    "from": "06:00",
-    "to": "20:00",
-    "kind": "step",
-    "first_hour": 27,
-    "step_minutes": 60,
-    "step_price": 21,
-    "daily_max": 113
-   },
-   {
-    "days": [
-     "mon"
-    ],
-    "from": "20:00",
-    "to": "06:00",
-    "kind": "flat",
-    "price": 15,
-    "valid_until": "06:00"
-   },
-   {
-    "days": [
+     "sun",
+     "mon",
      "tue",
      "wed",
      "thu"
@@ -8869,6 +8970,8 @@
    },
    {
     "days": [
+     "sun",
+     "mon",
      "tue",
      "wed",
      "thu"
@@ -8913,7 +9016,7 @@
    }
   ],
   "source_url": "https://centralpark.co.il/he/parking/84",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "centralpark-47",
@@ -9143,8 +9246,8 @@
    {
     "type": "night",
     "period": "month",
-    "price_ils": 413,
-    "text": "350 ש\"ח לא כולל מעמ",
+    "price_ils": 540,
+    "text": "458 ש\"ח לא כולל מעמ",
     "source": "operator"
    },
    {
@@ -9163,7 +9266,7 @@
    }
   ],
   "source_url": "https://centralpark.co.il/he/parking/47",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "centralpark-27",
@@ -9343,11 +9446,11 @@
    }
   ],
   "source_url": "https://centralpark.co.il/he/parking/27",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "centralpark-21",
-  "name": "חניון שוקן - בית המשפט",
+  "name": "חניון שוקן - בתי המשפט",
   "operator": "centralpark",
   "address": "שביל התנופה 9 תל אביב יפו",
   "lat": 32.05068657,
@@ -9357,13 +9460,56 @@
   "height_m": 1.9,
   "covered": true,
   "hours_text": "א׳ 06:00–22:00 · ב׳ 06:00–22:00 · ג׳ 06:00–22:00 · ד׳ 06:00–22:00 · ה׳ 06:00–00:00 · ו׳ 06:00–00:00 · ש׳ 10:00–00:00",
-  "tariff_text": "ימים ראשון עד חמישי 06:00–16:00: שעה ראשונה ₪35 (באפליקציה ₪28), כל שעה נוספת ₪35 (באפליקציה ₪28), חניה יומית ₪110 (באפליקציה ₪90)\nימים ראשון עד חמישי 16:00–06:00: כניסה חד פעמית (יציאה עד למחרת בשעה 06:00) ₪35 (באפליקציה ₪20)\nימים שישי עד שבת 06:00–06:00: כניסה חד פעמית (יציאה עד למחרת בשעה 06:00) ₪35 (באפליקציה ₪20)",
+  "tariff_text": "יום ראשון 06:00–16:00: שעה ראשונה ₪35 (באפליקציה ₪28), כל שעה נוספת ₪35 (באפליקציה ₪28), חניה יומית ₪110 (באפליקציה ₪90)\nיום ראשון 16:00–06:00: כניסה חד פעמית (יציאה עד למחרת בשעה 06:00) ₪40 (באפליקציה ₪30)\nימים שני עד שלישי 06:00–16:00: שעה ראשונה ₪35 (באפליקציה ₪28), כל שעה נוספת ₪35 (באפליקציה ₪28), חניה יומית ₪110 (באפליקציה ₪90)\nימים שני עד שלישי 16:00–06:00: כניסה חד פעמית (יציאה עד למחרת בשעה 06:00) ₪35 (באפליקציה ₪20)\nימים רביעי עד חמישי 06:00–16:00: שעה ראשונה ₪35 (באפליקציה ₪28), כל שעה נוספת ₪35 (באפליקציה ₪28), חניה יומית ₪110 (באפליקציה ₪90)\nימים רביעי עד חמישי 16:00–06:00: כניסה חד פעמית (יציאה עד למחרת בשעה 06:00) ₪40 (באפליקציה ₪20)\nימים שישי עד שבת 06:00–06:00: כניסה חד פעמית (יציאה עד למחרת בשעה 06:00) ₪40 (באפליקציה ₪30)",
   "tariffs": [
    {
     "days": [
-     "sun",
+     "sun"
+    ],
+    "from": "06:00",
+    "to": "16:00",
+    "kind": "step",
+    "first_hour": 35,
+    "step_minutes": 60,
+    "step_price": 35,
+    "daily_max": 110
+   },
+   {
+    "days": [
+     "sun"
+    ],
+    "from": "16:00",
+    "to": "06:00",
+    "kind": "flat",
+    "price": 40,
+    "valid_until": "06:00"
+   },
+   {
+    "days": [
      "mon",
-     "tue",
+     "tue"
+    ],
+    "from": "06:00",
+    "to": "16:00",
+    "kind": "step",
+    "first_hour": 35,
+    "step_minutes": 60,
+    "step_price": 35,
+    "daily_max": 110
+   },
+   {
+    "days": [
+     "mon",
+     "tue"
+    ],
+    "from": "16:00",
+    "to": "06:00",
+    "kind": "flat",
+    "price": 35,
+    "valid_until": "06:00"
+   },
+   {
+    "days": [
      "wed",
      "thu"
     ],
@@ -9377,16 +9523,13 @@
    },
    {
     "days": [
-     "sun",
-     "mon",
-     "tue",
      "wed",
      "thu"
     ],
     "from": "16:00",
     "to": "06:00",
     "kind": "flat",
-    "price": 35,
+    "price": 40,
     "valid_until": "06:00"
    },
    {
@@ -9397,16 +9540,59 @@
     "from": "06:00",
     "to": "06:00",
     "kind": "flat",
-    "price": 35,
+    "price": 40,
     "valid_until": "06:00"
    }
   ],
   "app_tariffs": [
    {
     "days": [
-     "sun",
+     "sun"
+    ],
+    "from": "06:00",
+    "to": "16:00",
+    "kind": "step",
+    "first_hour": 28,
+    "step_minutes": 60,
+    "step_price": 28,
+    "daily_max": 90
+   },
+   {
+    "days": [
+     "sun"
+    ],
+    "from": "16:00",
+    "to": "06:00",
+    "kind": "flat",
+    "price": 30,
+    "valid_until": "06:00"
+   },
+   {
+    "days": [
      "mon",
-     "tue",
+     "tue"
+    ],
+    "from": "06:00",
+    "to": "16:00",
+    "kind": "step",
+    "first_hour": 28,
+    "step_minutes": 60,
+    "step_price": 28,
+    "daily_max": 90
+   },
+   {
+    "days": [
+     "mon",
+     "tue"
+    ],
+    "from": "16:00",
+    "to": "06:00",
+    "kind": "flat",
+    "price": 20,
+    "valid_until": "06:00"
+   },
+   {
+    "days": [
      "wed",
      "thu"
     ],
@@ -9420,9 +9606,6 @@
    },
    {
     "days": [
-     "sun",
-     "mon",
-     "tue",
      "wed",
      "thu"
     ],
@@ -9440,7 +9623,7 @@
     "from": "06:00",
     "to": "06:00",
     "kind": "flat",
-    "price": 20,
+    "price": 30,
     "valid_until": "06:00"
    }
   ],
@@ -9512,7 +9695,7 @@
    }
   ],
   "source_url": "https://centralpark.co.il/he/parking/21",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "green-2353",
@@ -9543,7 +9726,7 @@
   ],
   "tariff_text": "שעה ראשונה או חלק ממנה - ₪16\nכל רבע שעה נוספת או חלק ממנה - ₪5\nחניה יומית\n₪55\nאובדן כרטיס\n100 ליום ₪\nשישי שבת",
   "source_url": "https://www.greenparking.co.il/parkings/חניון-עין-יעקב/",
-  "verified_at": "2026-12-20"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "green-2288",
@@ -9572,7 +9755,7 @@
   ],
   "tariff_text": "דקה 1-60 - ₪0.50\nדקה 61-240 - ₪0.50\nחניה יומית\n₪120\nאובדן כרטיס\n300 ₪\nשישי שבת",
   "source_url": "https://www.greenparking.co.il/parkings/חניון-האופרה/",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "green-2142",
@@ -9629,7 +9812,7 @@
   ],
   "tariff_text": "ראשון–רביעי, תעריף יום: שעה ראשונה ₪18, כל רבע שעה נוספת ₪6, מקסימום ליום ₪90.\nראשון–רביעי, תעריף ערב: שעה ראשונה ₪20, כל רבע שעה נוספת ₪7, מקסימום ₪90.\nחמישי–שבת: שעה ראשונה ₪25, כל רבע שעה נוספת ₪7, מקסימום ליום ₪100.\nחניה יומית\nאובדן כרטיס\n100 ליום ₪\nשישי שבת",
   "source_url": "https://www.greenparking.co.il/parkings/בן-יהודה-11-תל-אביב/",
-  "verified_at": "2026-12-20"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "green-1969",
@@ -9681,7 +9864,7 @@
   ],
   "tariff_text": "שעה ראשונה או חלק ממנה - ₪18\nכל רבע שעה נוספת או חלק ממנה - ₪6\nחניה יומית\n₪70\nאובדן כרטיס\n100 ליום ₪\nשישי שבת\nשישי או שבת מהשעה 6:00 ועד השעה 6:00 למחרת. 25 ש\"ח ₪\nבימי חול, כניסה משעה 19:00: מחיר קבוע 20 ש״ח",
   "source_url": "https://www.greenparking.co.il/parkings/דוד-חכמי-16-תא/",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "green-1966",
@@ -9735,7 +9918,7 @@
   ],
   "tariff_text": "שעה ראשונה או חלק ממנה - ₪18\nכל רבע שעה נוספת או חלק ממנה - ₪6\nחניה יומית\n₪64\nאובדן כרטיס\n100 ₪\nשישי שבת\nמחיר לכל יום בנפרד (שישי או שבת): 25 ₪\nהחל משעה 18:00 - 30 ₪ (עד השעה 06:00 בבוקר)",
   "source_url": "https://www.greenparking.co.il/parkings/בית-גאון/",
-  "verified_at": "2026-12-20"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "green-1594",
@@ -9781,7 +9964,7 @@
   ],
   "tariff_text": "שעה ראשונה או חלק ממנה - ₪20\nכל רבע שעה נוספת או חלק ממנה - ₪6\nחניה יומית\n₪54\nאובדן כרטיס\n100 ₪\nשישי שבת\nהחל משעה 18:00 - ₪25",
   "source_url": "https://www.greenparking.co.il/parkings/בלומפילד-משטרה/",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "green-541",
@@ -9839,7 +10022,7 @@
   ],
   "tariff_text": "שעה ראשונה או חלק ממנה - ₪16\nכל רבע שעה נוספת או חלק ממנה - ₪6\nחניה יומית\n₪85\nאובדן כרטיס\n100 ליום ₪\nשישי שבת\n- ביום שישי תשלום כמו ביום רגיל, בשבת 30 ₪\nתעריף ערב לכניסה מ־18:00: שעה ראשונה ₪24, כל רבע שעה נוספת ₪6, מקסימום ₪55.",
   "source_url": "https://www.greenparking.co.il/parkings/חניון-התלמי/",
-  "verified_at": "2026-12-20"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "green-537",
@@ -9888,7 +10071,7 @@
   ],
   "tariff_text": "שעה ראשונה או חלק ממנה - ₪28\nכל רבע שעה נוספת או חלק ממנה - ₪7\nחניה יומית\n₪93\nאובדן כרטיס\n100 ליום ₪\nשישי שבת\nכניסה משעה 19:00: שעה ראשונה 28 ש״ח, מקסימום לערב 50 ש״ח",
   "source_url": "https://www.greenparking.co.il/parkings/חניון-גינת-השרון-גן-החשמל/",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "green-440",
@@ -9942,7 +10125,7 @@
   ],
   "tariff_text": "שעה ראשונה או חלק ממנה - ₪22\nכל רבע שעה נוספת או חלק ממנה - ₪7\nחניה יומית\n₪80\nאובדן כרטיס\n300 ₪\nשישי שבת\n25 ₪\nכניסה משעה 20:00 (עד 06:00 למחרת) 30ש\"ח",
   "source_url": "https://www.greenparking.co.il/parkings/חניון-סינימטק-קרליבך/",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "green-433",
@@ -9996,7 +10179,7 @@
   ],
   "tariff_text": "שעה ראשונה או חלק ממנה: ₪20\nכל רבע שעה נוספת או חלק ממנה: ₪6\nחניה יומית\n₪70 לכניסה חד־פעמית עד 06:00 בבוקר\nאובדן כרטיס\n100 ליום ₪\nשישי שבת\n25 ₪\nכניסה משעה 20:00 (עד למחרת ב 06:00) - 32 ש\"ח",
   "source_url": "https://www.greenparking.co.il/parkings/חניון-אומנויות-הבמה-לויד-גורג/",
-  "verified_at": "2026-12-20"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "green-424",
@@ -10013,7 +10196,7 @@
   },
   "tariff_text": "חניה יומית\nאובדן כרטיס\nשישי שבת\nהמחיר משתנה לפי השילוט בכניסה * 30-80ש\"ח",
   "source_url": "https://www.greenparking.co.il/parkings/חניון-הכרמל/",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "green-421",
@@ -10065,7 +10248,7 @@
   ],
   "tariff_text": "שעה ראשונה 20 ₪\nכל רבע שעה 6 ₪\nחניה יומית\n₪50\nאובדן כרטיס\n100 ₪\nשישי שבת\nמחיר חד־פעמי לכניסה: 25 ₪\nבימי חול, כניסה משעה 18:00: מחיר חד־פעמי של 25 ש״ח",
   "source_url": "https://www.greenparking.co.il/parkings/חניון-המסגר/",
-  "verified_at": "2026-12-20"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "dizengoff-center",
@@ -10166,7 +10349,7 @@
    }
   ],
   "tariff_text": "תעריף יום (כניסה משעה 06:00)\nשעה ראשונה 24 ש\"ח שעה שניה 15 ש\"ח כל שעה נוספת 15 ש\"ח מחיר מקסימלי 85 ש\"ח\nתעריף לילה בימי א-ה (כניסה משעה 18:00 יציאה עד 9:00) שעה ראשונה 24 ש\"ח שעה שניה 15 ש\"ח מחיר מקסימלי 35 ש\"ח\nבימי שישי יחל תעריף לילה לכניסה החל בשעה 16:00\nבחישוב לפי דקות",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "sarona-gindi",
@@ -10201,7 +10384,7 @@
    }
   ],
   "tariff_text": "תעריף לדקה בין הדקות 1-30 ₪0.60\nהחל מהדקה ה-31 ₪0.50\nחנייה יומית/אובדן כרטיס ₪115",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "azrieli-center",
@@ -10254,7 +10437,7 @@
    }
   ],
   "tariff_text": "תעריף לכל דקה: 40 אגורות. תעריף מקסימום ליום שלם: 100 ₪. לנכנסים בשעות 17:00-24:00, 40 אגורות לדקה עד מקסימום 25 ₪. שישי /שבת /חג -40 אגורות לדקה עד מקסימום 25 ₪.",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "azrieli-sarona",
@@ -10307,7 +10490,7 @@
    }
   ],
   "tariff_text": "תעריף לכל דקה: 50 אגורות יום שלם 100 ₪ לנכנסים בשעות 18:00-24:00 , 50 אגורות לדקה עד מקסימום 25 ₪ שישי/שבת/חג 50 אגורות לדקה עד מקסימום 25 ₪",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "azrieli-town",
@@ -10346,7 +10529,7 @@
    }
   ],
   "tariff_text": "תעריף לכל דקה: 50 אגורות. תעריף מקסימלי ליום שלם: 100 ₪. שישי/שבת/חג עד השעה 24:00, 50 אגורות לדקה עד מקסימום 25 ₪",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "registry-1",
@@ -10362,7 +10545,7 @@
    "en": "We don't have this lot's price list: price as per the sign at the entrance."
   },
   "source_url": "https://gisn.tel-aviv.gov.il/ArcGIS/rest/services/IView2/MapServer/556",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "registry-2",
@@ -10378,7 +10561,7 @@
    "en": "We don't have this lot's price list: price as per the sign at the entrance."
   },
   "source_url": "https://gisn.tel-aviv.gov.il/ArcGIS/rest/services/IView2/MapServer/556",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "registry-3",
@@ -10394,7 +10577,7 @@
    "en": "We don't have this lot's price list: price as per the sign at the entrance."
   },
   "source_url": "https://gisn.tel-aviv.gov.il/ArcGIS/rest/services/IView2/MapServer/556",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "registry-4",
@@ -10410,7 +10593,7 @@
    "en": "We don't have this lot's price list: price as per the sign at the entrance."
   },
   "source_url": "https://gisn.tel-aviv.gov.il/ArcGIS/rest/services/IView2/MapServer/556",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "registry-7",
@@ -10426,7 +10609,7 @@
    "en": "We don't have this lot's price list: price as per the sign at the entrance."
   },
   "source_url": "https://gisn.tel-aviv.gov.il/ArcGIS/rest/services/IView2/MapServer/556",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "registry-9",
@@ -10444,7 +10627,7 @@
    "en": "We don't have this lot's price list: price as per the sign at the entrance."
   },
   "source_url": "https://gisn.tel-aviv.gov.il/ArcGIS/rest/services/IView2/MapServer/556",
-  "verified_at": "2026-11-29",
+  "verified_at": "2026-12-27",
   "subscriptions": [
    {
     "type": "night",
@@ -10469,7 +10652,7 @@
    "en": "We don't have this lot's price list: price as per the sign at the entrance."
   },
   "source_url": "https://gisn.tel-aviv.gov.il/ArcGIS/rest/services/IView2/MapServer/556",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "registry-11",
@@ -10485,7 +10668,7 @@
    "en": "We don't have this lot's price list: price as per the sign at the entrance."
   },
   "source_url": "https://gisn.tel-aviv.gov.il/ArcGIS/rest/services/IView2/MapServer/556",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "registry-12",
@@ -10501,7 +10684,25 @@
    "en": "We don't have this lot's price list: price as per the sign at the entrance."
   },
   "source_url": "https://gisn.tel-aviv.gov.il/ArcGIS/rest/services/IView2/MapServer/556",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
+ },
+ {
+  "id": "registry-16",
+  "name": "חניון הנדסה",
+  "operator": "registry",
+  "address": "אוניברסיטת ת\"א 496",
+  "lat": 32.108122,
+  "lng": 34.804159,
+  "spaces": 163,
+  "accessible": true,
+  "tariffs": null,
+  "sign": {
+   "free": false,
+   "he": "אין לנו את המחירון של החניון הזה. המחיר לפי השילוט בכניסה.",
+   "en": "We don't have this lot's price list: price as per the sign at the entrance."
+  },
+  "source_url": "https://gisn.tel-aviv.gov.il/ArcGIS/rest/services/IView2/MapServer/556",
+  "verified_at": "2026-12-27"
  },
  {
   "id": "registry-19",
@@ -10517,7 +10718,7 @@
    "en": "We don't have this lot's price list: price as per the sign at the entrance."
   },
   "source_url": "https://gisn.tel-aviv.gov.il/ArcGIS/rest/services/IView2/MapServer/556",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "registry-21",
@@ -10535,7 +10736,7 @@
    "en": "We don't have this lot's price list: price as per the sign at the entrance."
   },
   "source_url": "https://gisn.tel-aviv.gov.il/ArcGIS/rest/services/IView2/MapServer/556",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "registry-22",
@@ -10553,7 +10754,7 @@
    "en": "We don't have this lot's price list: price as per the sign at the entrance."
   },
   "source_url": "https://gisn.tel-aviv.gov.il/ArcGIS/rest/services/IView2/MapServer/556",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "registry-23",
@@ -10571,7 +10772,7 @@
    "en": "We don't have this lot's price list: price as per the sign at the entrance."
   },
   "source_url": "https://gisn.tel-aviv.gov.il/ArcGIS/rest/services/IView2/MapServer/556",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "registry-24",
@@ -10587,7 +10788,7 @@
    "en": "We don't have this lot's price list: price as per the sign at the entrance."
   },
   "source_url": "https://gisn.tel-aviv.gov.il/ArcGIS/rest/services/IView2/MapServer/556",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "registry-25",
@@ -10605,7 +10806,7 @@
    "en": "We don't have this lot's price list: price as per the sign at the entrance."
   },
   "source_url": "https://gisn.tel-aviv.gov.il/ArcGIS/rest/services/IView2/MapServer/556",
-  "verified_at": "2026-11-29",
+  "verified_at": "2026-12-27",
   "subscriptions": [
    {
     "type": "night",
@@ -10629,7 +10830,7 @@
    "en": "We don't have this lot's price list: price as per the sign at the entrance."
   },
   "source_url": "https://gisn.tel-aviv.gov.il/ArcGIS/rest/services/IView2/MapServer/556",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "registry-28",
@@ -10645,7 +10846,7 @@
    "en": "We don't have this lot's price list: price as per the sign at the entrance."
   },
   "source_url": "https://gisn.tel-aviv.gov.il/ArcGIS/rest/services/IView2/MapServer/556",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "registry-29",
@@ -10661,7 +10862,7 @@
    "en": "We don't have this lot's price list: price as per the sign at the entrance."
   },
   "source_url": "https://gisn.tel-aviv.gov.il/ArcGIS/rest/services/IView2/MapServer/556",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "registry-30",
@@ -10677,7 +10878,7 @@
    "en": "We don't have this lot's price list: price as per the sign at the entrance."
   },
   "source_url": "https://gisn.tel-aviv.gov.il/ArcGIS/rest/services/IView2/MapServer/556",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "registry-31",
@@ -10693,25 +10894,7 @@
    "en": "We don't have this lot's price list: price as per the sign at the entrance."
   },
   "source_url": "https://gisn.tel-aviv.gov.il/ArcGIS/rest/services/IView2/MapServer/556",
-  "verified_at": "2026-11-29"
- },
- {
-  "id": "registry-33",
-  "name": "חניון אשדר",
-  "operator": "registry",
-  "address": "אלון יגאל 57",
-  "lat": 32.063271,
-  "lng": 34.791886,
-  "spaces": 646,
-  "accessible": true,
-  "tariffs": null,
-  "sign": {
-   "free": false,
-   "he": "אין לנו את המחירון של החניון הזה. המחיר לפי השילוט בכניסה.",
-   "en": "We don't have this lot's price list: price as per the sign at the entrance."
-  },
-  "source_url": "https://gisn.tel-aviv.gov.il/ArcGIS/rest/services/IView2/MapServer/556",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "registry-34",
@@ -10727,7 +10910,7 @@
    "en": "We don't have this lot's price list: price as per the sign at the entrance."
   },
   "source_url": "https://gisn.tel-aviv.gov.il/ArcGIS/rest/services/IView2/MapServer/556",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "registry-35",
@@ -10745,7 +10928,7 @@
    "en": "We don't have this lot's price list: price as per the sign at the entrance."
   },
   "source_url": "https://gisn.tel-aviv.gov.il/ArcGIS/rest/services/IView2/MapServer/556",
-  "verified_at": "2026-11-29",
+  "verified_at": "2026-12-27",
   "subscriptions": [
    {
     "type": "night",
@@ -10772,7 +10955,7 @@
    "en": "We don't have this lot's price list: price as per the sign at the entrance."
   },
   "source_url": "https://gisn.tel-aviv.gov.il/ArcGIS/rest/services/IView2/MapServer/556",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "registry-39",
@@ -10790,7 +10973,7 @@
    "en": "We don't have this lot's price list: price as per the sign at the entrance."
   },
   "source_url": "https://gisn.tel-aviv.gov.il/ArcGIS/rest/services/IView2/MapServer/556",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "registry-40",
@@ -10806,7 +10989,7 @@
    "en": "We don't have this lot's price list: price as per the sign at the entrance."
   },
   "source_url": "https://gisn.tel-aviv.gov.il/ArcGIS/rest/services/IView2/MapServer/556",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "registry-41",
@@ -10822,7 +11005,7 @@
    "en": "We don't have this lot's price list: price as per the sign at the entrance."
   },
   "source_url": "https://gisn.tel-aviv.gov.il/ArcGIS/rest/services/IView2/MapServer/556",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "registry-42",
@@ -10838,7 +11021,7 @@
    "en": "We don't have this lot's price list: price as per the sign at the entrance."
   },
   "source_url": "https://gisn.tel-aviv.gov.il/ArcGIS/rest/services/IView2/MapServer/556",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "registry-43",
@@ -10854,7 +11037,7 @@
    "en": "We don't have this lot's price list: price as per the sign at the entrance."
   },
   "source_url": "https://gisn.tel-aviv.gov.il/ArcGIS/rest/services/IView2/MapServer/556",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "registry-45",
@@ -10872,7 +11055,7 @@
    "en": "We don't have this lot's price list: price as per the sign at the entrance."
   },
   "source_url": "https://gisn.tel-aviv.gov.il/ArcGIS/rest/services/IView2/MapServer/556",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "registry-46",
@@ -10890,7 +11073,7 @@
    "en": "We don't have this lot's price list: price as per the sign at the entrance."
   },
   "source_url": "https://gisn.tel-aviv.gov.il/ArcGIS/rest/services/IView2/MapServer/556",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "registry-48",
@@ -10908,7 +11091,7 @@
    "en": "We don't have this lot's price list: price as per the sign at the entrance."
   },
   "source_url": "https://gisn.tel-aviv.gov.il/ArcGIS/rest/services/IView2/MapServer/556",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "registry-55",
@@ -10924,7 +11107,7 @@
    "en": "We don't have this lot's price list: price as per the sign at the entrance."
   },
   "source_url": "https://gisn.tel-aviv.gov.il/ArcGIS/rest/services/IView2/MapServer/556",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "registry-59",
@@ -10940,7 +11123,7 @@
    "en": "We don't have this lot's price list: price as per the sign at the entrance."
   },
   "source_url": "https://gisn.tel-aviv.gov.il/ArcGIS/rest/services/IView2/MapServer/556",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "registry-60",
@@ -10958,7 +11141,7 @@
    "en": "We don't have this lot's price list: price as per the sign at the entrance."
   },
   "source_url": "https://gisn.tel-aviv.gov.il/ArcGIS/rest/services/IView2/MapServer/556",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "registry-61",
@@ -10976,7 +11159,7 @@
    "en": "We don't have this lot's price list: price as per the sign at the entrance."
   },
   "source_url": "https://gisn.tel-aviv.gov.il/ArcGIS/rest/services/IView2/MapServer/556",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "registry-62",
@@ -10992,7 +11175,7 @@
    "en": "We don't have this lot's price list: price as per the sign at the entrance."
   },
   "source_url": "https://gisn.tel-aviv.gov.il/ArcGIS/rest/services/IView2/MapServer/556",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "registry-64",
@@ -11008,7 +11191,7 @@
    "en": "We don't have this lot's price list: price as per the sign at the entrance."
   },
   "source_url": "https://gisn.tel-aviv.gov.il/ArcGIS/rest/services/IView2/MapServer/556",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "registry-65",
@@ -11024,7 +11207,7 @@
    "en": "We don't have this lot's price list: price as per the sign at the entrance."
   },
   "source_url": "https://gisn.tel-aviv.gov.il/ArcGIS/rest/services/IView2/MapServer/556",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "registry-66",
@@ -11040,7 +11223,7 @@
    "en": "We don't have this lot's price list: price as per the sign at the entrance."
   },
   "source_url": "https://gisn.tel-aviv.gov.il/ArcGIS/rest/services/IView2/MapServer/556",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "registry-70",
@@ -11056,7 +11239,7 @@
    "en": "We don't have this lot's price list: price as per the sign at the entrance."
   },
   "source_url": "https://gisn.tel-aviv.gov.il/ArcGIS/rest/services/IView2/MapServer/556",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "registry-71",
@@ -11072,7 +11255,7 @@
    "en": "We don't have this lot's price list: price as per the sign at the entrance."
   },
   "source_url": "https://gisn.tel-aviv.gov.il/ArcGIS/rest/services/IView2/MapServer/556",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "registry-72",
@@ -11090,7 +11273,7 @@
    "en": "We don't have this lot's price list: price as per the sign at the entrance."
   },
   "source_url": "https://gisn.tel-aviv.gov.il/ArcGIS/rest/services/IView2/MapServer/556",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "registry-73",
@@ -11106,7 +11289,7 @@
    "en": "We don't have this lot's price list: price as per the sign at the entrance."
   },
   "source_url": "https://gisn.tel-aviv.gov.il/ArcGIS/rest/services/IView2/MapServer/556",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "registry-76",
@@ -11122,7 +11305,7 @@
    "en": "We don't have this lot's price list: price as per the sign at the entrance."
   },
   "source_url": "https://gisn.tel-aviv.gov.il/ArcGIS/rest/services/IView2/MapServer/556",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "registry-77",
@@ -11140,7 +11323,7 @@
    "en": "We don't have this lot's price list: price as per the sign at the entrance."
   },
   "source_url": "https://gisn.tel-aviv.gov.il/ArcGIS/rest/services/IView2/MapServer/556",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "registry-78",
@@ -11156,7 +11339,7 @@
    "en": "We don't have this lot's price list: price as per the sign at the entrance."
   },
   "source_url": "https://gisn.tel-aviv.gov.il/ArcGIS/rest/services/IView2/MapServer/556",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "registry-79",
@@ -11174,7 +11357,7 @@
    "en": "We don't have this lot's price list: price as per the sign at the entrance."
   },
   "source_url": "https://gisn.tel-aviv.gov.il/ArcGIS/rest/services/IView2/MapServer/556",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "registry-80",
@@ -11190,7 +11373,7 @@
    "en": "We don't have this lot's price list: price as per the sign at the entrance."
   },
   "source_url": "https://gisn.tel-aviv.gov.il/ArcGIS/rest/services/IView2/MapServer/556",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "registry-81",
@@ -11208,7 +11391,7 @@
    "en": "We don't have this lot's price list: price as per the sign at the entrance."
   },
   "source_url": "https://gisn.tel-aviv.gov.il/ArcGIS/rest/services/IView2/MapServer/556",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "registry-82",
@@ -11224,7 +11407,7 @@
    "en": "We don't have this lot's price list: price as per the sign at the entrance."
   },
   "source_url": "https://gisn.tel-aviv.gov.il/ArcGIS/rest/services/IView2/MapServer/556",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "registry-86",
@@ -11242,7 +11425,7 @@
    "en": "We don't have this lot's price list: price as per the sign at the entrance."
   },
   "source_url": "https://gisn.tel-aviv.gov.il/ArcGIS/rest/services/IView2/MapServer/556",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "registry-87",
@@ -11260,7 +11443,7 @@
    "en": "We don't have this lot's price list: price as per the sign at the entrance."
   },
   "source_url": "https://gisn.tel-aviv.gov.il/ArcGIS/rest/services/IView2/MapServer/556",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "registry-91",
@@ -11278,7 +11461,7 @@
    "en": "We don't have this lot's price list: price as per the sign at the entrance."
   },
   "source_url": "https://gisn.tel-aviv.gov.il/ArcGIS/rest/services/IView2/MapServer/556",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "registry-92",
@@ -11294,7 +11477,7 @@
    "en": "We don't have this lot's price list: price as per the sign at the entrance."
   },
   "source_url": "https://gisn.tel-aviv.gov.il/ArcGIS/rest/services/IView2/MapServer/556",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "registry-93",
@@ -11312,7 +11495,7 @@
    "en": "We don't have this lot's price list: price as per the sign at the entrance."
   },
   "source_url": "https://gisn.tel-aviv.gov.il/ArcGIS/rest/services/IView2/MapServer/556",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "registry-103",
@@ -11330,7 +11513,7 @@
    "en": "We don't have this lot's price list: price as per the sign at the entrance."
   },
   "source_url": "https://gisn.tel-aviv.gov.il/ArcGIS/rest/services/IView2/MapServer/556",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "registry-104",
@@ -11346,7 +11529,7 @@
    "en": "We don't have this lot's price list: price as per the sign at the entrance."
   },
   "source_url": "https://gisn.tel-aviv.gov.il/ArcGIS/rest/services/IView2/MapServer/556",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "registry-105",
@@ -11362,7 +11545,7 @@
    "en": "We don't have this lot's price list: price as per the sign at the entrance."
   },
   "source_url": "https://gisn.tel-aviv.gov.il/ArcGIS/rest/services/IView2/MapServer/556",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "registry-108",
@@ -11378,7 +11561,7 @@
    "en": "We don't have this lot's price list: price as per the sign at the entrance."
   },
   "source_url": "https://gisn.tel-aviv.gov.il/ArcGIS/rest/services/IView2/MapServer/556",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "registry-109",
@@ -11394,7 +11577,7 @@
    "en": "We don't have this lot's price list: price as per the sign at the entrance."
   },
   "source_url": "https://gisn.tel-aviv.gov.il/ArcGIS/rest/services/IView2/MapServer/556",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "registry-112",
@@ -11410,7 +11593,7 @@
    "en": "We don't have this lot's price list: price as per the sign at the entrance."
   },
   "source_url": "https://gisn.tel-aviv.gov.il/ArcGIS/rest/services/IView2/MapServer/556",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "registry-113",
@@ -11426,7 +11609,7 @@
    "en": "We don't have this lot's price list: price as per the sign at the entrance."
   },
   "source_url": "https://gisn.tel-aviv.gov.il/ArcGIS/rest/services/IView2/MapServer/556",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "registry-115",
@@ -11442,7 +11625,7 @@
    "en": "We don't have this lot's price list: price as per the sign at the entrance."
   },
   "source_url": "https://gisn.tel-aviv.gov.il/ArcGIS/rest/services/IView2/MapServer/556",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "registry-116",
@@ -11458,7 +11641,7 @@
    "en": "We don't have this lot's price list: price as per the sign at the entrance."
   },
   "source_url": "https://gisn.tel-aviv.gov.il/ArcGIS/rest/services/IView2/MapServer/556",
-  "verified_at": "2026-11-29",
+  "verified_at": "2026-12-27",
   "subscriptions": [
    {
     "type": "night",
@@ -11483,7 +11666,7 @@
    "en": "We don't have this lot's price list: price as per the sign at the entrance."
   },
   "source_url": "https://gisn.tel-aviv.gov.il/ArcGIS/rest/services/IView2/MapServer/556",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "registry-118",
@@ -11499,7 +11682,7 @@
    "en": "We don't have this lot's price list: price as per the sign at the entrance."
   },
   "source_url": "https://gisn.tel-aviv.gov.il/ArcGIS/rest/services/IView2/MapServer/556",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "registry-119",
@@ -11515,7 +11698,7 @@
    "en": "We don't have this lot's price list: price as per the sign at the entrance."
   },
   "source_url": "https://gisn.tel-aviv.gov.il/ArcGIS/rest/services/IView2/MapServer/556",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "registry-120",
@@ -11533,7 +11716,7 @@
    "en": "We don't have this lot's price list: price as per the sign at the entrance."
   },
   "source_url": "https://gisn.tel-aviv.gov.il/ArcGIS/rest/services/IView2/MapServer/556",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "registry-121",
@@ -11549,7 +11732,7 @@
    "en": "We don't have this lot's price list: price as per the sign at the entrance."
   },
   "source_url": "https://gisn.tel-aviv.gov.il/ArcGIS/rest/services/IView2/MapServer/556",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "registry-124",
@@ -11565,7 +11748,7 @@
    "en": "We don't have this lot's price list: price as per the sign at the entrance."
   },
   "source_url": "https://gisn.tel-aviv.gov.il/ArcGIS/rest/services/IView2/MapServer/556",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "registry-126",
@@ -11581,7 +11764,7 @@
    "en": "We don't have this lot's price list: price as per the sign at the entrance."
   },
   "source_url": "https://gisn.tel-aviv.gov.il/ArcGIS/rest/services/IView2/MapServer/556",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "registry-132",
@@ -11597,7 +11780,7 @@
    "en": "We don't have this lot's price list: price as per the sign at the entrance."
   },
   "source_url": "https://gisn.tel-aviv.gov.il/ArcGIS/rest/services/IView2/MapServer/556",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "registry-133",
@@ -11613,7 +11796,7 @@
    "en": "We don't have this lot's price list: price as per the sign at the entrance."
   },
   "source_url": "https://gisn.tel-aviv.gov.il/ArcGIS/rest/services/IView2/MapServer/556",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "registry-134",
@@ -11631,7 +11814,7 @@
    "en": "We don't have this lot's price list: price as per the sign at the entrance."
   },
   "source_url": "https://gisn.tel-aviv.gov.il/ArcGIS/rest/services/IView2/MapServer/556",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "registry-135",
@@ -11647,7 +11830,7 @@
    "en": "We don't have this lot's price list: price as per the sign at the entrance."
   },
   "source_url": "https://gisn.tel-aviv.gov.il/ArcGIS/rest/services/IView2/MapServer/556",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "registry-136",
@@ -11663,7 +11846,7 @@
    "en": "We don't have this lot's price list: price as per the sign at the entrance."
   },
   "source_url": "https://gisn.tel-aviv.gov.il/ArcGIS/rest/services/IView2/MapServer/556",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "registry-137",
@@ -11681,7 +11864,7 @@
    "en": "We don't have this lot's price list: price as per the sign at the entrance."
   },
   "source_url": "https://gisn.tel-aviv.gov.il/ArcGIS/rest/services/IView2/MapServer/556",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "registry-138",
@@ -11697,7 +11880,7 @@
    "en": "We don't have this lot's price list: price as per the sign at the entrance."
   },
   "source_url": "https://gisn.tel-aviv.gov.il/ArcGIS/rest/services/IView2/MapServer/556",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "registry-139",
@@ -11713,7 +11896,7 @@
    "en": "We don't have this lot's price list: price as per the sign at the entrance."
   },
   "source_url": "https://gisn.tel-aviv.gov.il/ArcGIS/rest/services/IView2/MapServer/556",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "registry-140",
@@ -11729,7 +11912,7 @@
    "en": "We don't have this lot's price list: price as per the sign at the entrance."
   },
   "source_url": "https://gisn.tel-aviv.gov.il/ArcGIS/rest/services/IView2/MapServer/556",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "registry-141",
@@ -11745,7 +11928,7 @@
    "en": "We don't have this lot's price list: price as per the sign at the entrance."
   },
   "source_url": "https://gisn.tel-aviv.gov.il/ArcGIS/rest/services/IView2/MapServer/556",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "registry-142",
@@ -11761,7 +11944,7 @@
    "en": "We don't have this lot's price list: price as per the sign at the entrance."
   },
   "source_url": "https://gisn.tel-aviv.gov.il/ArcGIS/rest/services/IView2/MapServer/556",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "registry-146",
@@ -11779,7 +11962,7 @@
    "en": "We don't have this lot's price list: price as per the sign at the entrance."
   },
   "source_url": "https://gisn.tel-aviv.gov.il/ArcGIS/rest/services/IView2/MapServer/556",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "registry-148",
@@ -11795,7 +11978,7 @@
    "en": "We don't have this lot's price list: price as per the sign at the entrance."
   },
   "source_url": "https://gisn.tel-aviv.gov.il/ArcGIS/rest/services/IView2/MapServer/556",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "registry-150",
@@ -11813,7 +11996,7 @@
    "en": "We don't have this lot's price list: price as per the sign at the entrance."
   },
   "source_url": "https://gisn.tel-aviv.gov.il/ArcGIS/rest/services/IView2/MapServer/556",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "registry-152",
@@ -11831,7 +12014,7 @@
    "en": "We don't have this lot's price list: price as per the sign at the entrance."
   },
   "source_url": "https://gisn.tel-aviv.gov.il/ArcGIS/rest/services/IView2/MapServer/556",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "registry-155",
@@ -11847,7 +12030,7 @@
    "en": "We don't have this lot's price list: price as per the sign at the entrance."
   },
   "source_url": "https://gisn.tel-aviv.gov.il/ArcGIS/rest/services/IView2/MapServer/556",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "registry-156",
@@ -11863,7 +12046,7 @@
    "en": "We don't have this lot's price list: price as per the sign at the entrance."
   },
   "source_url": "https://gisn.tel-aviv.gov.il/ArcGIS/rest/services/IView2/MapServer/556",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "registry-162",
@@ -11881,7 +12064,7 @@
    "en": "We don't have this lot's price list: price as per the sign at the entrance."
   },
   "source_url": "https://gisn.tel-aviv.gov.il/ArcGIS/rest/services/IView2/MapServer/556",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "registry-163",
@@ -11899,7 +12082,7 @@
    "en": "We don't have this lot's price list: price as per the sign at the entrance."
   },
   "source_url": "https://gisn.tel-aviv.gov.il/ArcGIS/rest/services/IView2/MapServer/556",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "registry-164",
@@ -11917,7 +12100,7 @@
    "en": "We don't have this lot's price list: price as per the sign at the entrance."
   },
   "source_url": "https://gisn.tel-aviv.gov.il/ArcGIS/rest/services/IView2/MapServer/556",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "registry-169",
@@ -11933,7 +12116,7 @@
    "en": "We don't have this lot's price list: price as per the sign at the entrance."
   },
   "source_url": "https://gisn.tel-aviv.gov.il/ArcGIS/rest/services/IView2/MapServer/556",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "registry-171",
@@ -11949,7 +12132,7 @@
    "en": "We don't have this lot's price list: price as per the sign at the entrance."
   },
   "source_url": "https://gisn.tel-aviv.gov.il/ArcGIS/rest/services/IView2/MapServer/556",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "registry-173",
@@ -11965,7 +12148,7 @@
    "en": "We don't have this lot's price list: price as per the sign at the entrance."
   },
   "source_url": "https://gisn.tel-aviv.gov.il/ArcGIS/rest/services/IView2/MapServer/556",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "registry-174",
@@ -11981,7 +12164,7 @@
    "en": "We don't have this lot's price list: price as per the sign at the entrance."
   },
   "source_url": "https://gisn.tel-aviv.gov.il/ArcGIS/rest/services/IView2/MapServer/556",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "registry-176",
@@ -11997,7 +12180,7 @@
    "en": "We don't have this lot's price list: price as per the sign at the entrance."
   },
   "source_url": "https://gisn.tel-aviv.gov.il/ArcGIS/rest/services/IView2/MapServer/556",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "registry-177",
@@ -12013,7 +12196,7 @@
    "en": "We don't have this lot's price list: price as per the sign at the entrance."
   },
   "source_url": "https://gisn.tel-aviv.gov.il/ArcGIS/rest/services/IView2/MapServer/556",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "registry-178",
@@ -12031,7 +12214,7 @@
    "en": "We don't have this lot's price list: price as per the sign at the entrance."
   },
   "source_url": "https://gisn.tel-aviv.gov.il/ArcGIS/rest/services/IView2/MapServer/556",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "registry-179",
@@ -12047,7 +12230,7 @@
    "en": "We don't have this lot's price list: price as per the sign at the entrance."
   },
   "source_url": "https://gisn.tel-aviv.gov.il/ArcGIS/rest/services/IView2/MapServer/556",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "registry-183",
@@ -12063,7 +12246,7 @@
    "en": "We don't have this lot's price list: price as per the sign at the entrance."
   },
   "source_url": "https://gisn.tel-aviv.gov.il/ArcGIS/rest/services/IView2/MapServer/556",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "registry-184",
@@ -12081,7 +12264,7 @@
    "en": "We don't have this lot's price list: price as per the sign at the entrance."
   },
   "source_url": "https://gisn.tel-aviv.gov.il/ArcGIS/rest/services/IView2/MapServer/556",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "registry-186",
@@ -12097,7 +12280,7 @@
    "en": "We don't have this lot's price list: price as per the sign at the entrance."
   },
   "source_url": "https://gisn.tel-aviv.gov.il/ArcGIS/rest/services/IView2/MapServer/556",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "registry-188",
@@ -12113,7 +12296,7 @@
    "en": "We don't have this lot's price list: price as per the sign at the entrance."
   },
   "source_url": "https://gisn.tel-aviv.gov.il/ArcGIS/rest/services/IView2/MapServer/556",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "registry-189",
@@ -12129,7 +12312,7 @@
    "en": "We don't have this lot's price list: price as per the sign at the entrance."
   },
   "source_url": "https://gisn.tel-aviv.gov.il/ArcGIS/rest/services/IView2/MapServer/556",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "registry-190",
@@ -12145,7 +12328,7 @@
    "en": "We don't have this lot's price list: price as per the sign at the entrance."
   },
   "source_url": "https://gisn.tel-aviv.gov.il/ArcGIS/rest/services/IView2/MapServer/556",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "registry-192",
@@ -12161,7 +12344,7 @@
    "en": "We don't have this lot's price list: price as per the sign at the entrance."
   },
   "source_url": "https://gisn.tel-aviv.gov.il/ArcGIS/rest/services/IView2/MapServer/556",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "registry-195",
@@ -12177,7 +12360,7 @@
    "en": "We don't have this lot's price list: price as per the sign at the entrance."
   },
   "source_url": "https://gisn.tel-aviv.gov.il/ArcGIS/rest/services/IView2/MapServer/556",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "registry-196",
@@ -12193,7 +12376,7 @@
    "en": "We don't have this lot's price list: price as per the sign at the entrance."
   },
   "source_url": "https://gisn.tel-aviv.gov.il/ArcGIS/rest/services/IView2/MapServer/556",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "registry-200",
@@ -12209,7 +12392,7 @@
    "en": "We don't have this lot's price list: price as per the sign at the entrance."
   },
   "source_url": "https://gisn.tel-aviv.gov.il/ArcGIS/rest/services/IView2/MapServer/556",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "registry-204",
@@ -12225,7 +12408,7 @@
    "en": "We don't have this lot's price list: price as per the sign at the entrance."
   },
   "source_url": "https://gisn.tel-aviv.gov.il/ArcGIS/rest/services/IView2/MapServer/556",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "registry-207",
@@ -12243,7 +12426,7 @@
    "en": "We don't have this lot's price list: price as per the sign at the entrance."
   },
   "source_url": "https://gisn.tel-aviv.gov.il/ArcGIS/rest/services/IView2/MapServer/556",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "registry-208",
@@ -12261,7 +12444,7 @@
    "en": "We don't have this lot's price list: price as per the sign at the entrance."
   },
   "source_url": "https://gisn.tel-aviv.gov.il/ArcGIS/rest/services/IView2/MapServer/556",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "registry-209",
@@ -12279,7 +12462,7 @@
    "en": "We don't have this lot's price list: price as per the sign at the entrance."
   },
   "source_url": "https://gisn.tel-aviv.gov.il/ArcGIS/rest/services/IView2/MapServer/556",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "registry-212",
@@ -12297,7 +12480,7 @@
    "en": "We don't have this lot's price list: price as per the sign at the entrance."
   },
   "source_url": "https://gisn.tel-aviv.gov.il/ArcGIS/rest/services/IView2/MapServer/556",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "registry-213",
@@ -12315,7 +12498,23 @@
    "en": "We don't have this lot's price list: price as per the sign at the entrance."
   },
   "source_url": "https://gisn.tel-aviv.gov.il/ArcGIS/rest/services/IView2/MapServer/556",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
+ },
+ {
+  "id": "registry-214",
+  "name": "חניון מלון אינטרקונטיננטל",
+  "operator": "registry",
+  "address": "לוי יוסף גונדר 2",
+  "lat": 32.065728,
+  "lng": 34.763271,
+  "tariffs": null,
+  "sign": {
+   "free": false,
+   "he": "אין לנו את המחירון של החניון הזה. המחיר לפי השילוט בכניסה.",
+   "en": "We don't have this lot's price list: price as per the sign at the entrance."
+  },
+  "source_url": "https://gisn.tel-aviv.gov.il/ArcGIS/rest/services/IView2/MapServer/556",
+  "verified_at": "2026-12-27"
  },
  {
   "id": "registry-218",
@@ -12331,7 +12530,7 @@
    "en": "We don't have this lot's price list: price as per the sign at the entrance."
   },
   "source_url": "https://gisn.tel-aviv.gov.il/ArcGIS/rest/services/IView2/MapServer/556",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "registry-219",
@@ -12347,7 +12546,7 @@
    "en": "We don't have this lot's price list: price as per the sign at the entrance."
   },
   "source_url": "https://gisn.tel-aviv.gov.il/ArcGIS/rest/services/IView2/MapServer/556",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "registry-220",
@@ -12363,7 +12562,7 @@
    "en": "We don't have this lot's price list: price as per the sign at the entrance."
   },
   "source_url": "https://gisn.tel-aviv.gov.il/ArcGIS/rest/services/IView2/MapServer/556",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "registry-222",
@@ -12381,7 +12580,7 @@
    "en": "We don't have this lot's price list: price as per the sign at the entrance."
   },
   "source_url": "https://gisn.tel-aviv.gov.il/ArcGIS/rest/services/IView2/MapServer/556",
-  "verified_at": "2026-11-29",
+  "verified_at": "2026-12-27",
   "subscriptions": [
    {
     "type": "night",
@@ -12406,7 +12605,7 @@
    "en": "We don't have this lot's price list: price as per the sign at the entrance."
   },
   "source_url": "https://gisn.tel-aviv.gov.il/ArcGIS/rest/services/IView2/MapServer/556",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "registry-226",
@@ -12422,7 +12621,7 @@
    "en": "We don't have this lot's price list: price as per the sign at the entrance."
   },
   "source_url": "https://gisn.tel-aviv.gov.il/ArcGIS/rest/services/IView2/MapServer/556",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "registry-230",
@@ -12440,7 +12639,7 @@
    "en": "We don't have this lot's price list: price as per the sign at the entrance."
   },
   "source_url": "https://gisn.tel-aviv.gov.il/ArcGIS/rest/services/IView2/MapServer/556",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "registry-232",
@@ -12458,7 +12657,7 @@
    "en": "We don't have this lot's price list: price as per the sign at the entrance."
   },
   "source_url": "https://gisn.tel-aviv.gov.il/ArcGIS/rest/services/IView2/MapServer/556",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "registry-233",
@@ -12474,7 +12673,7 @@
    "en": "We don't have this lot's price list: price as per the sign at the entrance."
   },
   "source_url": "https://gisn.tel-aviv.gov.il/ArcGIS/rest/services/IView2/MapServer/556",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "registry-234",
@@ -12492,7 +12691,7 @@
    "en": "We don't have this lot's price list: price as per the sign at the entrance."
   },
   "source_url": "https://gisn.tel-aviv.gov.il/ArcGIS/rest/services/IView2/MapServer/556",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "registry-236",
@@ -12508,7 +12707,7 @@
    "en": "We don't have this lot's price list: price as per the sign at the entrance."
   },
   "source_url": "https://gisn.tel-aviv.gov.il/ArcGIS/rest/services/IView2/MapServer/556",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "registry-238",
@@ -12526,7 +12725,7 @@
    "en": "We don't have this lot's price list: price as per the sign at the entrance."
   },
   "source_url": "https://gisn.tel-aviv.gov.il/ArcGIS/rest/services/IView2/MapServer/556",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "registry-241",
@@ -12542,7 +12741,7 @@
    "en": "We don't have this lot's price list: price as per the sign at the entrance."
   },
   "source_url": "https://gisn.tel-aviv.gov.il/ArcGIS/rest/services/IView2/MapServer/556",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "registry-242",
@@ -12558,7 +12757,7 @@
    "en": "We don't have this lot's price list: price as per the sign at the entrance."
   },
   "source_url": "https://gisn.tel-aviv.gov.il/ArcGIS/rest/services/IView2/MapServer/556",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "registry-245",
@@ -12574,7 +12773,7 @@
    "en": "We don't have this lot's price list: price as per the sign at the entrance."
   },
   "source_url": "https://gisn.tel-aviv.gov.il/ArcGIS/rest/services/IView2/MapServer/556",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "registry-250",
@@ -12590,7 +12789,7 @@
    "en": "We don't have this lot's price list: price as per the sign at the entrance."
   },
   "source_url": "https://gisn.tel-aviv.gov.il/ArcGIS/rest/services/IView2/MapServer/556",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "registry-251",
@@ -12606,7 +12805,7 @@
    "en": "We don't have this lot's price list: price as per the sign at the entrance."
   },
   "source_url": "https://gisn.tel-aviv.gov.il/ArcGIS/rest/services/IView2/MapServer/556",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "registry-253",
@@ -12622,7 +12821,7 @@
    "en": "We don't have this lot's price list: price as per the sign at the entrance."
   },
   "source_url": "https://gisn.tel-aviv.gov.il/ArcGIS/rest/services/IView2/MapServer/556",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "registry-257",
@@ -12640,7 +12839,7 @@
    "en": "We don't have this lot's price list: price as per the sign at the entrance."
   },
   "source_url": "https://gisn.tel-aviv.gov.il/ArcGIS/rest/services/IView2/MapServer/556",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "registry-258",
@@ -12658,7 +12857,7 @@
    "en": "We don't have this lot's price list: price as per the sign at the entrance."
   },
   "source_url": "https://gisn.tel-aviv.gov.il/ArcGIS/rest/services/IView2/MapServer/556",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "registry-266",
@@ -12674,7 +12873,7 @@
    "en": "We don't have this lot's price list: price as per the sign at the entrance."
   },
   "source_url": "https://gisn.tel-aviv.gov.il/ArcGIS/rest/services/IView2/MapServer/556",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "registry-269",
@@ -12690,7 +12889,7 @@
    "en": "We don't have this lot's price list: price as per the sign at the entrance."
   },
   "source_url": "https://gisn.tel-aviv.gov.il/ArcGIS/rest/services/IView2/MapServer/556",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "registry-270",
@@ -12708,7 +12907,7 @@
    "en": "We don't have this lot's price list: price as per the sign at the entrance."
   },
   "source_url": "https://gisn.tel-aviv.gov.il/ArcGIS/rest/services/IView2/MapServer/556",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "registry-271",
@@ -12724,7 +12923,7 @@
    "en": "We don't have this lot's price list: price as per the sign at the entrance."
   },
   "source_url": "https://gisn.tel-aviv.gov.il/ArcGIS/rest/services/IView2/MapServer/556",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "registry-273",
@@ -12740,7 +12939,7 @@
    "en": "We don't have this lot's price list: price as per the sign at the entrance."
   },
   "source_url": "https://gisn.tel-aviv.gov.il/ArcGIS/rest/services/IView2/MapServer/556",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "registry-274",
@@ -12756,7 +12955,7 @@
    "en": "We don't have this lot's price list: price as per the sign at the entrance."
   },
   "source_url": "https://gisn.tel-aviv.gov.il/ArcGIS/rest/services/IView2/MapServer/556",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "registry-275",
@@ -12772,7 +12971,7 @@
    "en": "We don't have this lot's price list: price as per the sign at the entrance."
   },
   "source_url": "https://gisn.tel-aviv.gov.il/ArcGIS/rest/services/IView2/MapServer/556",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "registry-277",
@@ -12788,7 +12987,7 @@
    "en": "We don't have this lot's price list: price as per the sign at the entrance."
   },
   "source_url": "https://gisn.tel-aviv.gov.il/ArcGIS/rest/services/IView2/MapServer/556",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "registry-278",
@@ -12804,7 +13003,7 @@
    "en": "We don't have this lot's price list: price as per the sign at the entrance."
   },
   "source_url": "https://gisn.tel-aviv.gov.il/ArcGIS/rest/services/IView2/MapServer/556",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "registry-283",
@@ -12820,7 +13019,7 @@
    "en": "We don't have this lot's price list: price as per the sign at the entrance."
   },
   "source_url": "https://gisn.tel-aviv.gov.il/ArcGIS/rest/services/IView2/MapServer/556",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "registry-285",
@@ -12838,7 +13037,7 @@
    "en": "We don't have this lot's price list: price as per the sign at the entrance."
   },
   "source_url": "https://gisn.tel-aviv.gov.il/ArcGIS/rest/services/IView2/MapServer/556",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "registry-286",
@@ -12854,7 +13053,7 @@
    "en": "We don't have this lot's price list: price as per the sign at the entrance."
   },
   "source_url": "https://gisn.tel-aviv.gov.il/ArcGIS/rest/services/IView2/MapServer/556",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "registry-287",
@@ -12870,7 +13069,7 @@
    "en": "We don't have this lot's price list: price as per the sign at the entrance."
   },
   "source_url": "https://gisn.tel-aviv.gov.il/ArcGIS/rest/services/IView2/MapServer/556",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "registry-288",
@@ -12888,7 +13087,7 @@
    "en": "We don't have this lot's price list: price as per the sign at the entrance."
   },
   "source_url": "https://gisn.tel-aviv.gov.il/ArcGIS/rest/services/IView2/MapServer/556",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "registry-290",
@@ -12904,7 +13103,7 @@
    "en": "We don't have this lot's price list: price as per the sign at the entrance."
   },
   "source_url": "https://gisn.tel-aviv.gov.il/ArcGIS/rest/services/IView2/MapServer/556",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "registry-292",
@@ -12920,7 +13119,7 @@
    "en": "We don't have this lot's price list: price as per the sign at the entrance."
   },
   "source_url": "https://gisn.tel-aviv.gov.il/ArcGIS/rest/services/IView2/MapServer/556",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "registry-293",
@@ -12936,7 +13135,7 @@
    "en": "We don't have this lot's price list: price as per the sign at the entrance."
   },
   "source_url": "https://gisn.tel-aviv.gov.il/ArcGIS/rest/services/IView2/MapServer/556",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "registry-294",
@@ -12952,7 +13151,7 @@
    "en": "We don't have this lot's price list: price as per the sign at the entrance."
   },
   "source_url": "https://gisn.tel-aviv.gov.il/ArcGIS/rest/services/IView2/MapServer/556",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "registry-295",
@@ -12968,7 +13167,7 @@
    "en": "We don't have this lot's price list: price as per the sign at the entrance."
   },
   "source_url": "https://gisn.tel-aviv.gov.il/ArcGIS/rest/services/IView2/MapServer/556",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "registry-297",
@@ -12984,7 +13183,7 @@
    "en": "We don't have this lot's price list: price as per the sign at the entrance."
   },
   "source_url": "https://gisn.tel-aviv.gov.il/ArcGIS/rest/services/IView2/MapServer/556",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "registry-298",
@@ -13002,7 +13201,7 @@
    "en": "We don't have this lot's price list: price as per the sign at the entrance."
   },
   "source_url": "https://gisn.tel-aviv.gov.il/ArcGIS/rest/services/IView2/MapServer/556",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "registry-299",
@@ -13020,7 +13219,7 @@
    "en": "We don't have this lot's price list: price as per the sign at the entrance."
   },
   "source_url": "https://gisn.tel-aviv.gov.il/ArcGIS/rest/services/IView2/MapServer/556",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "osm-node-4166597201",
@@ -13036,7 +13235,7 @@
    "en": "We don't have this lot's price list: price as per the sign at the entrance."
   },
   "source_url": "https://www.openstreetmap.org/node/4166597201",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "osm-way-34333914",
@@ -13052,7 +13251,23 @@
    "en": "We don't have this lot's price list: price as per the sign at the entrance."
   },
   "source_url": "https://www.openstreetmap.org/way/34333914",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
+ },
+ {
+  "id": "osm-way-35472114",
+  "name": "חניון ארלוזורוב",
+  "operator": "osm",
+  "address": "",
+  "lat": 32.0848836,
+  "lng": 34.7959922,
+  "tariffs": null,
+  "sign": {
+   "free": false,
+   "he": "אין לנו את המחירון של החניון הזה. המחיר לפי השילוט בכניסה.",
+   "en": "We don't have this lot's price list: price as per the sign at the entrance."
+  },
+  "source_url": "https://www.openstreetmap.org/way/35472114",
+  "verified_at": "2026-12-27"
  },
  {
   "id": "osm-way-37573583",
@@ -13068,7 +13283,23 @@
    "en": "We don't have this lot's price list: price as per the sign at the entrance."
   },
   "source_url": "https://www.openstreetmap.org/way/37573583",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
+ },
+ {
+  "id": "osm-way-37850164",
+  "name": "1 חניון רידינג מזרח",
+  "operator": "osm",
+  "address": "",
+  "lat": 32.0993885,
+  "lng": 34.7815786,
+  "tariffs": null,
+  "sign": {
+   "free": false,
+   "he": "אין לנו את המחירון של החניון הזה. המחיר לפי השילוט בכניסה.",
+   "en": "We don't have this lot's price list: price as per the sign at the entrance."
+  },
+  "source_url": "https://www.openstreetmap.org/way/37850164",
+  "verified_at": "2026-12-27"
  },
  {
   "id": "osm-way-90503110",
@@ -13084,23 +13315,24 @@
    "en": "We don't have this lot's price list: price as per the sign at the entrance."
   },
   "source_url": "https://www.openstreetmap.org/way/90503110",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
-  "id": "osm-way-98426422",
-  "name": "חניון עבודה סוציאלית והנדסה",
+  "id": "osm-way-97730633",
+  "name": "חניון לוינסקי פתוח לקהל",
   "operator": "osm",
   "address": "",
-  "lat": 32.1081127,
-  "lng": 34.8048596,
+  "lat": 32.1353356,
+  "lng": 34.7967711,
+  "spaces": 248,
   "tariffs": null,
   "sign": {
    "free": false,
    "he": "אין לנו את המחירון של החניון הזה. המחיר לפי השילוט בכניסה.",
    "en": "We don't have this lot's price list: price as per the sign at the entrance."
   },
-  "source_url": "https://www.openstreetmap.org/way/98426422",
-  "verified_at": "2026-11-29"
+  "source_url": "https://www.openstreetmap.org/way/97730633",
+  "verified_at": "2026-12-27"
  },
  {
   "id": "osm-way-98602599",
@@ -13116,7 +13348,7 @@
    "en": "We don't have this lot's price list: price as per the sign at the entrance."
   },
   "source_url": "https://www.openstreetmap.org/way/98602599",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "osm-way-98867826",
@@ -13133,7 +13365,7 @@
    "en": "We don't have this lot's price list: price as per the sign at the entrance."
   },
   "source_url": "https://www.openstreetmap.org/way/98867826",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "osm-way-101471468",
@@ -13149,7 +13381,7 @@
    "en": "We don't have this lot's price list: price as per the sign at the entrance."
   },
   "source_url": "https://www.openstreetmap.org/way/101471468",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "osm-way-104301500",
@@ -13165,7 +13397,7 @@
    "en": "We don't have this lot's price list: price as per the sign at the entrance."
   },
   "source_url": "https://www.openstreetmap.org/way/104301500",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "osm-way-116398746",
@@ -13181,7 +13413,7 @@
    "en": "We don't have this lot's price list: price as per the sign at the entrance."
   },
   "source_url": "https://www.openstreetmap.org/way/116398746",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "osm-way-151717170",
@@ -13197,7 +13429,7 @@
    "en": "We don't have this lot's price list: price as per the sign at the entrance."
   },
   "source_url": "https://www.openstreetmap.org/way/151717170",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "osm-way-156587627",
@@ -13213,7 +13445,7 @@
    "en": "We don't have this lot's price list: price as per the sign at the entrance."
   },
   "source_url": "https://www.openstreetmap.org/way/156587627",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "osm-way-162269103",
@@ -13229,7 +13461,7 @@
    "en": "We don't have this lot's price list: price as per the sign at the entrance."
   },
   "source_url": "https://www.openstreetmap.org/way/162269103",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "osm-way-189260766",
@@ -13245,7 +13477,24 @@
    "en": "We don't have this lot's price list: price as per the sign at the entrance."
   },
   "source_url": "https://www.openstreetmap.org/way/189260766",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
+ },
+ {
+  "id": "osm-way-248740542",
+  "name": "חניון אבולעפיה פתוח לקהל",
+  "operator": "osm",
+  "address": "",
+  "lat": 32.0511971,
+  "lng": 34.7688639,
+  "spaces": 90,
+  "tariffs": null,
+  "sign": {
+   "free": false,
+   "he": "אין לנו את המחירון של החניון הזה. המחיר לפי השילוט בכניסה.",
+   "en": "We don't have this lot's price list: price as per the sign at the entrance."
+  },
+  "source_url": "https://www.openstreetmap.org/way/248740542",
+  "verified_at": "2026-12-27"
  },
  {
   "id": "osm-way-361318266",
@@ -13262,7 +13511,7 @@
    "en": "We don't have this lot's price list: price as per the sign at the entrance."
   },
   "source_url": "https://www.openstreetmap.org/way/361318266",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "osm-way-374720368",
@@ -13279,7 +13528,7 @@
    "en": "We don't have this lot's price list: price as per the sign at the entrance."
   },
   "source_url": "https://www.openstreetmap.org/way/374720368",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "osm-way-529125859",
@@ -13295,7 +13544,7 @@
    "en": "We don't have this lot's price list: price as per the sign at the entrance."
   },
   "source_url": "https://www.openstreetmap.org/way/529125859",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "osm-way-536317860",
@@ -13311,23 +13560,23 @@
    "en": "We don't have this lot's price list: price as per the sign at the entrance."
   },
   "source_url": "https://www.openstreetmap.org/way/536317860",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
-  "id": "osm-way-1085295551",
-  "name": "חניון הנדסה",
+  "id": "osm-way-1181513612",
+  "name": "2 חניון רידינג מזרח",
   "operator": "osm",
   "address": "",
-  "lat": 32.107937,
-  "lng": 34.8056461,
+  "lat": 32.0999057,
+  "lng": 34.7808341,
   "tariffs": null,
   "sign": {
    "free": false,
    "he": "אין לנו את המחירון של החניון הזה. המחיר לפי השילוט בכניסה.",
    "en": "We don't have this lot's price list: price as per the sign at the entrance."
   },
-  "source_url": "https://www.openstreetmap.org/way/1085295551",
-  "verified_at": "2026-11-29"
+  "source_url": "https://www.openstreetmap.org/way/1181513612",
+  "verified_at": "2026-12-27"
  },
  {
   "id": "night-110",
@@ -13353,7 +13602,7 @@
    }
   ],
   "source_url": "https://gisn.tel-aviv.gov.il/ArcGIS/rest/services/IView2/MapServer/488",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "night-121",
@@ -13379,7 +13628,7 @@
    }
   ],
   "source_url": "https://gisn.tel-aviv.gov.il/ArcGIS/rest/services/IView2/MapServer/488",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "night-123",
@@ -13405,7 +13654,7 @@
    }
   ],
   "source_url": "https://gisn.tel-aviv.gov.il/ArcGIS/rest/services/IView2/MapServer/488",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "night-124",
@@ -13431,7 +13680,7 @@
    }
   ],
   "source_url": "https://gisn.tel-aviv.gov.il/ArcGIS/rest/services/IView2/MapServer/488",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "night-125",
@@ -13457,7 +13706,7 @@
    }
   ],
   "source_url": "https://gisn.tel-aviv.gov.il/ArcGIS/rest/services/IView2/MapServer/488",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "night-127",
@@ -13483,7 +13732,7 @@
    }
   ],
   "source_url": "https://gisn.tel-aviv.gov.il/ArcGIS/rest/services/IView2/MapServer/488",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  },
  {
   "id": "night-129",
@@ -13508,6 +13757,6 @@
    }
   ],
   "source_url": "https://gisn.tel-aviv.gov.il/ArcGIS/rest/services/IView2/MapServer/488",
-  "verified_at": "2026-11-29"
+  "verified_at": "2026-12-27"
  }
 ]
