@@ -2,7 +2,7 @@
 # jobs hours late. This writes the same D1 table without deploying, in case a source stops answering Cloudflare.
 name: live snapshot
 on:
-  schedule: [{ cron: "17 4-20/2 * * *" }]
+  schedule: [{ cron: "*/5 * * * *" }]
   workflow_dispatch:
 permissions: { contents: read }
 concurrency: live
