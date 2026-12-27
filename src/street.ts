@@ -103,7 +103,7 @@ export function streetChance(zone: number, at: number, nearby: string[] = []) {
   if (busy.length) {
     const b = busy.reduce((s, x) => s + x, 0) / busy.length;
     pct *= 1.3 - 0.8 * b; // all nearby lots free: x1.3, all full: x0.5
-    basis.push(`${busy.length} nearby municipal lot(s) live now: ${Math.round(b * 100)}% busy.`);
+    basis.push(`${busy.length} nearby lot(s) live now: ${Math.round(b * 100)}% busy.`);
   }
   return { chance_pct: Math.min(95, Math.max(5, Math.round(pct / 5) * 5)), chance_basis: basis, live_lots: busy.length };
 }

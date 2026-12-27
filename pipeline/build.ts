@@ -1,4 +1,4 @@
-// Pipeline: TLV GIS layer 970 (coords, live key) + ahuzot.co.il lot pages (tariffs), private operators, and unpriced
+// Pipeline: TLV GIS layer 970 (coords), the city parking API (live key) + ahuzot.co.il lot pages (tariffs), private operators, and unpriced
 // public lots from the city license registry and OpenStreetMap
 // -> data/lots.json, plus data/holidays.json from hebcal. Exits non-zero when something needs a human (CI then fails loudly).
 import { readFileSync, writeFileSync } from "node:fs";
@@ -8,6 +8,7 @@ import { overrides } from "./overrides.ts";
 import { centralPark, green, single, text as clean } from "./operators.ts";
 import { registry, osm, zones, motoBays, nightSubs } from "./opendata.ts";
 import { gisQuery, geocode, UA } from "../src/places.ts";
+import { cityStatus } from "../src/live.ts";
 import type { Lot } from "../src/engine.ts";
 
 const today = new Date().toISOString().slice(0, 10);
@@ -28,10 +29,18 @@ const { quote, parseLocal, inWindow } = await import("../src/engine.ts"); // aft
 let old: any[] = [];
 try { old = JSON.parse(readFileSync("data/lots.json", "utf8")); } catch {}
 
-// 2. GIS layer 970: coordinates + live-status key
-const gis = await gisQuery(970, { where: "1=1", outFields: "code_achoza,shem_chenyon,ktovet,lat,lon" });
+// 2. GIS layer 970: coordinates
+const gis = await gisQuery(970, { where: "1=1", outFields: "shem_chenyon,ktovet,lat,lon" });
 // join key; drops vowel letters (ברזאני = ברזני)
 const key = (s: string) => s.replace(/חניון|תל[- ]אביב[- ]יפו|[^\p{L}\p{N}]|[אוי]/gu, "");
+// live-status key: the city API's own code. Not GIS code_achoza: the 2026-12-26 reload renumbered some lots there.
+// API down: keep last week's keys, occupancy is not worth failing the price refresh
+const city = await cityStatus().catch((e) => { console.warn(String(e), "- keeping last week's live keys"); return null; });
+const liveKey = (name: string, prev?: number) => {
+  if (!city) return prev;
+  const hit = city.find((c) => key(c.Name) === key(name)) ?? city.find((c) => +c.AhuzotCode === prev);
+  return hit && +hit.AhuzotCode;
+};
 
 // 3. ahuzot.co.il lot pages, politely (1 req/s)
 // 30 s timeout and 2 retries: a DNS blip or a hung socket must not stall or sink the weekly run
@@ -60,7 +69,7 @@ for (const id of ids) {
   if (!name || !tariff_text) { problems.push(`ID ${id}: page layout changed (no name/tariff)`); continue; }
 
   const g = gis.find((g) => key(g.shem_chenyon) === key(name)) ?? gis.find((g) => key(g.ktovet) === key(address));
-  // a lot we already placed keeps last week's coordinates and live key when the GIS stops matching it
+  // a lot we already placed keeps last week's coordinates when the GIS stops matching it
   // (layer 970 was reloaded 2026-12-26 and three lots lost their match)
   const prev = old.find((o) => o.id === `ahuzot-${id}`);
   const pos = g ? { lat: g.lat, lng: g.lon } : await geocode(address).then((p) => p[0] && { lat: p[0].lat, lng: p[0].lng })
@@ -77,7 +86,7 @@ for (const id of ids) {
     serves: field("מתחם, איזור אותו משמש החניון"), hours_text: field("שעות פעילות החניון").replace(/^שעות פעילות החניון:\s*/, ""),
     ...(/החניון מונגש לנכים/.test(html) && { accessible: true }),
     tariff_text, ...parsed, ...overrides[id],
-    live_key: g?.code_achoza ?? prev?.live_key, source_url, verified_at: today,
+    live_key: liveKey(name, prev?.live_key), source_url, verified_at: today,
   });
 }
 
@@ -130,8 +139,6 @@ for (const o of old) {
 
 writeFileSync("data/lots.json", JSON.stringify(lots, null, 1) + "\n");
 writeFileSync("public/moto.json", JSON.stringify(await motoBays(problems)) + "\n");
-// seed the occupancy snapshot too; a transient GIS hiccup here must not sink the weekly data build (live.yml refreshes it often)
-try { await (await import("./live.ts")).snapshotLive(); } catch (e) { console.warn("live snapshot skipped:", e); }
 const count = (f: (l: Lot) => unknown) => Object.entries(Object.groupBy(lots as Lot[], (l) => l.operator)).map(([op, ls]) => `${op} ${ls!.filter(f).length}`).join(", ");
 console.log(`lots: ${count(() => true)}\npriced: ${count((l) => l.tariffs)}\nfree per sign: ${count((l) => l.sign?.free)}`);
 if (problems.length) {

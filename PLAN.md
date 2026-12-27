@@ -87,7 +87,7 @@ GitHub repo (public)
       ├─ /mcp            MCP server (stateless createMcpHandler)
       ├─ /api/search, /api/lots/:id, /api/live         (JSON API for the site and non-MCP AIs)
       ├─ /openapi.json, /llms.txt
-      └─ live status: fetch GIS layer 970 on request, cache 120 s (Cache API)
+      └─ live status: cron every 5 min → D1 (src/live.ts)
 
 GitHub Actions: cron → run pipeline → validate → commit data (or open PR if suspicious) → wrangler deploy
 ```
@@ -109,10 +109,9 @@ GitHub Actions: cron → run pipeline → validate → commit data (or open PR i
 | Piece | Service | Free limit | Our need |
 |---|---|---|---|
 | Site, API, MCP | Cloudflare Workers Free | 100k Worker requests/day, 10 ms CPU per request; **static asset requests free and unlimited** | tiny |
-| Live-status cache | Workers Cache API | free | — |
+| Live status | Cron Trigger + one D1 table | 5 triggers per account; 100k rows written/day | 1 trigger, under 1k rows/day |
 | Scheduled scraping | GitHub Actions | free on public repos | about 5 min/day |
 | Optional user reports | D1 (5 GB, 5M rows read/day) or GitHub issue forms | free | — |
-| Optional cron inside Cloudflare | Cron Triggers | 5 per account on Free | — |
 | Domain | `*.workers.dev` | free | (own domain ≈ $10/yr, optional) |
 
 The 10 ms CPU limit is fine for ~400 lots: filter by bounding box first, then price a handful of lots. If it ever pinches, precompute weekly price tables per lot, or fall back to Vercel Hobby or Netlify (both allow non-commercial use only).
@@ -245,7 +244,7 @@ More details:
 | Validate | every run | zod schema; price-jump guard (>50% change → PR instead of auto-commit); coverage report |
 | Deploy | on data/code change | `cloudflare/wrangler-action` with an API-token secret |
 
-**Live status isn't part of the pipeline.** The Worker reads layer 970 on demand and caches it for 120 s. The GIS also allows browser CORS, so the site can fall back to calling it directly.
+**Live status isn't part of the pipeline.** A Cloudflare cron reads the city's parking API (`api.tel-aviv.gov.il/parking/StationsStatus`, refreshed every minute) every 5 minutes into D1, and searches read D1. GIS layer 970 stopped publishing a status on 2026-12-26, and it also blocks Cloudflare. ahuzot.co.il shows the same status on its lot pages, but its terms forbid republishing without written consent, so we don't read it there.
 
 **Merge and dedupe:**
 1. Ahuzot site + GIS 970: join by name and address.

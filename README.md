@@ -4,7 +4,8 @@ A map of Tel Aviv parking lots, plus an MCP server, so an AI can answer *"cheape
 
 ```
 src/engine.ts      price engine: day types (Shabbat/holidays), quote(), shared by everything
-src/search.ts      ranking used by both the API and MCP; live status (TLV GIS, cached 120 s)
+src/search.ts      ranking used by both the API and MCP
+src/live.ts        live occupancy: a Cloudflare cron reads the city's parking API every 5 min into D1; searches read D1
 src/street.ts      blue-white street parking at the searched point: zone (data/zones.json, GIS 544), price for each kind of driver, estimated chance of a spot,
                    zones along the street (GIS 527 addresses, /api/street)
 src/places.ts      place search: Google Maps links, landmarks, local business index, OpenStreetMap
