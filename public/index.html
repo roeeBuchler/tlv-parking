@@ -73,10 +73,11 @@
   .end { display: flex; align-items: center; }
   #langBtn { width: 40px; height: 40px; border: 0; border-radius: 20px; background: none; color: var(--dim); font-size: 14px; font-weight: 600; cursor: pointer; }
   #langBtn:hover { background: var(--s-hi); }
-  #opts { display: flex; gap: 8px; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; padding: 8px var(--edge) 12px; }
-  #opts > * { flex: none; }
-  #opts m3e-assist-chip { --m3e-chip-container-height: 40px; --m3e-chip-container-shape: 20px; --m3e-elevated-chip-container-color: var(--float);
-    --m3e-chip-label-text-color: var(--ink); border-radius: 20px; box-shadow: var(--shadow); }
+  /* phone: the two buttons share the width of the search bar; a long time takes what it needs and the settings give way with an ellipsis */
+  #opts { display: grid; grid-template-columns: minmax(max-content, 1fr) minmax(0, 1fr); gap: 8px; padding: 8px var(--edge) 12px; }
+  #opts m3e-icon { --m3e-icon-size: 18px; margin-inline-end: 8px; vertical-align: -4px; color: var(--md-sys-color-primary); }
+  #opts m3e-assist-chip { --m3e-chip-container-height: 44px; --m3e-chip-container-shape: 22px; --m3e-chip-padding-start: 12px; --m3e-chip-padding-end: 12px; text-align: center; --m3e-elevated-chip-container-color: var(--float);
+    --m3e-chip-label-text-color: var(--ink); border-radius: 22px; box-shadow: var(--shadow); }
   #setBtn.on { --m3e-elevated-chip-container-color: var(--md-sys-color-secondary-container); --m3e-chip-label-text-color: var(--md-sys-color-on-secondary-container); }
   #loc { position: fixed; z-index: 9; inset-inline-end: 16px; bottom: calc(min(var(--sheet-h, 84px), 62dvh) + 16px); }
 
@@ -254,7 +255,7 @@
     #map { inset: 0; }
     #bar { grid-template-columns: var(--pane) minmax(0, 1fr); align-items: center; gap: 8px; padding-inline: 16px; }
     #search { margin: 0; }
-    #opts { padding: 8px; }
+    #opts { grid-template-columns: max-content fit-content(420px); padding: 8px; }
     #loc { inset-inline-end: 24px; bottom: 32px; }
     .maplibregl-ctrl-bottom-left, .maplibregl-ctrl-bottom-right { margin-bottom: 88px; }
   }
@@ -278,8 +279,8 @@
     </m3e-search-bar>
   </form>
   <div id="opts">
-    <m3e-assist-chip variant="elevated" id="whenBtn"><m3e-icon slot="icon" name="schedule"></m3e-icon><span id="whenTxt"></span></m3e-assist-chip>
-    <m3e-assist-chip variant="elevated" id="setBtn"><m3e-icon slot="icon" name="tune"></m3e-icon><span id="setTxt"></span></m3e-assist-chip>
+    <m3e-assist-chip variant="elevated" id="whenBtn"><m3e-icon name="schedule"></m3e-icon><span id="whenTxt"></span></m3e-assist-chip>
+    <m3e-assist-chip variant="elevated" id="setBtn"><m3e-icon name="tune"></m3e-icon><span id="setTxt"></span></m3e-assist-chip>
   </div>
 </header>
 <m3e-fab id="loc" variant="surface" size="small" aria-label="המיקום שלי" data-en-aria-label="My location"><m3e-icon name="my_location"></m3e-icon></m3e-fab>
