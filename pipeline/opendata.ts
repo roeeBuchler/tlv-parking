@@ -5,10 +5,23 @@ import { distanceM, type Lot } from "../src/engine.ts";
 import { gisQuery, GIS, UA } from "../src/places.ts";
 import { AREA } from "../src/street.ts";
 
+type Pos = { lat: number; lng: number };
+// Where a city lot is: the city's GIS, else where we had it last week, else its address.
+export async function position(gis: { lat: number; lon: number } | undefined, prev: Pos | undefined, geocode: () => Promise<Pos[]>): Promise<Pos | undefined> {
+  const p = gis ? { lat: gis.lat, lng: gis.lon } : prev ?? (await geocode())[0];
+  return p && { lat: p.lat, lng: p.lng };
+}
+
 const near = (p: { lat: number; lng: number }, lots: Lot[], m: number) => lots.some((l) => distanceM(p, l) < m);
-const key = (s: string) => s.replace(/חניו(ן|ני)|parking|[^\p{L}\p{N}]/giu, "");
+// "1 חניון רידינג מזרח", "חניון הגולפיטק", "חניון אבולעפיה פתוח לקהל": OSM's part number, "the" and "open to the public" aren't the name
+const key = (s: string) => s.replace(/^\d+ (?=חניון)|פתוח לקהל/g, "").replace(/חניו(ן|ני)|parking|[^\p{L}\p{N}]/giu, "").replace(/^ה/, "");
+// The same lot under another name or a far pin, checked by hand; without this it shows twice, once with occupancy and once without.
+const SAME = new Set([
+  "osm-node-4166597201", // חניון הבימה = Ahuzot's התרבות (Huberman 1), whose page lists Habima theatre
+  "חניון גולפיטק, רוקח ישראל 80", // registry pin 600 m off; Ahuzot's גולפיטק has the same address
+]);
 // the same lot under the same name, a bit further off (sources pin different entrances)
-const named = (name: string, p: { lat: number; lng: number }, lots: Lot[]) => near(p, lots.filter((l) => key(l.name) === key(name)), 400);
+export const named = (name: string, p: { lat: number; lng: number }, lots: Lot[]) => near(p, lots.filter((l) => key(l.name) === key(name)), 400);
 const SIGN = {
   he: "אין לנו את המחירון של החניון הזה. המחיר לפי השילוט בכניסה.",
   en: "We don't have this lot's price list: price as per the sign at the entrance.",
@@ -27,7 +40,7 @@ export async function registry(have: Lot[], today: string, problems: string[]): 
     const address = /^\d+ /.test(r.address) ? "" : r.address.trim();
     const n = r.name.replace(/\s*בע["'״]+מ|\s*בע["'״]*$|חב['׳] /g, "").replace(/^חניו(ן|ני)[\s-]*/, "").trim();
     const name = `חניון ${n || address || "ציבורי"}`;
-    if (named(name, p, have)) continue;
+    if (named(name, p, have) || SAME.has(`${name}, ${address}`)) continue;
     lots.push({
       id: `registry-${r.oid}`, name, operator: "registry", address, ...p,
       spaces: r.num_vehicles || undefined, ...(r.num_disabled > 0 && { accessible: true }), tariffs: null, sign: { free: false, ...SIGN },
@@ -64,7 +77,7 @@ export async function osm(have: Lot[], today: string): Promise<Lot[] | null> {
     const t = e.tags, p = { lat: e.center?.lat ?? e.lat, lng: e.center?.lon ?? e.lon };
     if (CLOSED.test(t.access ?? "") || /street_side|lane/.test(t.parking ?? "")) continue;
     if (!/\p{Script=Hebrew}/u.test(t.name) || /אוטובוס|מרצים|עובדים|נכים/.test(t.name)) continue; // "P3", staff-only, bus depots
-    if (near(p, have, 100) || near(p, lots, 50) || named(t.name, p, have)) continue;
+    if (near(p, have, 100) || near(p, lots, 50) || named(t.name, p, have) || SAME.has(`osm-${e.type}-${e.id}`)) continue;
     lots.push({
       id: `osm-${e.type}-${e.id}`, name: /חניו|parking/i.test(t.name) ? t.name : `חניון ${t.name}`, operator: "osm",
       address: [t["addr:street"], t["addr:housenumber"]].filter(Boolean).join(" "), ...p,

@@ -109,8 +109,8 @@
   "name": "חניון ארלוזורוב - חנה וסע",
   "operator": "ahuzot",
   "address": "יעקב דורי תל-אביב יפו",
-  "lat": 32.050087,
-  "lng": 34.757488,
+  "lat": 32.085,
+  "lng": 34.7964,
   "spaces": 250,
   "serves": "תחנת רכבת מרכז / מסוף אוטובוסים ארלוזורוב",
   "hours_text": "24 שעות 7 ימים בשבוע",
@@ -151,8 +151,8 @@
   "name": "חניון ארלוזורוב 17",
   "operator": "ahuzot",
   "address": "ארלוזורוב 17 תל-אביב יפו",
-  "lat": 32.087305,
-  "lng": 34.774123,
+  "lat": 32.0875,
+  "lng": 34.7738,
   "spaces": 162,
   "serves": "באי רחוב בן יהודה, מגדל ארלוזורוב17",
   "hours_text": "24 שעות 7 ימים בשבוע",
@@ -274,8 +274,8 @@
   "name": "חניון בית האצ\"ל",
   "operator": "ahuzot",
   "address": "נחום גולדמן 2 תל-אביב יפו",
-  "lat": 32.057904,
-  "lng": 34.757979,
+  "lat": 32.0596,
+  "lng": 34.7596,
   "spaces": 260,
   "serves": "בית האצ\"ל, מתחם הדולפינריום, החוף המערבי",
   "hours_text": "24 שעות 7 ימים בשבוע",
@@ -316,8 +316,8 @@
   "name": "חניון בית הדר",
   "operator": "ahuzot",
   "address": "הרכבת 3 תל-אביב יפו",
-  "lat": 32.063693,
-  "lng": 34.777481,
+  "lat": 32.0638,
+  "lng": 34.7771,
   "spaces": 558,
   "serves": "בית הדר, באי רחוב הרכבת , יד חרוצים",
   "hours_text": "24 שעות 7 ימים בשבוע",
@@ -695,8 +695,8 @@
   "name": "חניון גולדמן",
   "operator": "ahuzot",
   "address": "גולדמן נחום 2ב תל-אביב יפו",
-  "lat": 32.056846,
-  "lng": 34.757797,
+  "lat": 32.0579,
+  "lng": 34.758,
   "spaces": 82,
   "serves": "בית האצ\"ל, מתחם הדולפינריום, החוף המערבי",
   "hours_text": "24 שעות 7 ימים בשבוע",
@@ -912,8 +912,8 @@
   "name": "חניון גן הכובשים 2 - מערב",
   "operator": "ahuzot",
   "address": "יוסף לוי 3 תל אביב - יפו",
-  "lat": 32.043135,
-  "lng": 34.781598,
+  "lat": 32.0661,
+  "lng": 34.7636,
   "spaces": 41,
   "serves": "מסגד חסן בק , מלון דיויד אינטרקונטיננטל , מלון דן פנורמה, שוק הכרמל, מגדל שלום",
   "hours_text": "24 שעות 7 ימים בשבוע",
@@ -1302,8 +1302,8 @@
   "name": "חניון המשתלה",
   "operator": "ahuzot",
   "address": "משה וילנסקי 55 תל-אביב יפו‭",
-  "lat": 32.127436,
-  "lng": 34.835996,
+  "lat": 32.1273,
+  "lng": 34.837,
   "spaces": 100,
   "serves": "בית ספר המשתלה",
   "hours_text": "בהתאם לשילוט במקום",
@@ -1682,8 +1682,8 @@
   "name": "חניון חוף תל ברוך",
   "operator": "ahuzot",
   "address": "יצחק ארצי 34, תל-אביב יפו",
-  "lat": 32.052633,
-  "lng": 34.768751,
+  "lat": 32.1231,
+  "lng": 34.7855,
   "spaces": 1495,
   "serves": "חוף תל ברוך",
   "hours_text": "24 שעות 7 ימים בשבוע",
@@ -1851,8 +1851,8 @@
   "name": "חניון כיתן",
   "operator": "ahuzot",
   "address": "קהילת סלוניקי 7 תל-אביב יפו",
-  "lat": 32.114157,
-  "lng": 34.824621,
+  "lat": 32.1146,
+  "lng": 34.8239,
   "spaces": 60,
   "serves": "מתחם גולף, מרכז טופ דן, קופת חולים מכבי",
   "hours_text": "24 שעות 7 ימים בשבוע",
@@ -2018,8 +2018,8 @@
   "name": "חניון כרמל 2",
   "operator": "ahuzot",
   "address": "סמטת הכרמל 12 תל אביב",
-  "lat": 32.06827,
-  "lng": 34.766339,
+  "lat": 32.0685,
+  "lng": 34.7659,
   "spaces": 124,
   "serves": "שוק הכרמל, מסוף כרמלית",
   "hours_text": "בהתאם לשילוט במקום",
@@ -2102,8 +2102,8 @@
   "name": "חניון ליבר",
   "operator": "ahuzot",
   "address": "פינס 41 תל-אביב יפו",
-  "lat": 32.07568,
-  "lng": 34.771401,
+  "lat": 32.0604,
+  "lng": 34.7683,
   "spaces": 50,
   "serves": "מגדל נווה צדק, מתחם בית רומנו, דרך יפו, רחוב אילת, מגדל ליבר, שוק לוינסקי",
   "hours_text": "24 שעות 7 ימים בשבוע",
@@ -2839,8 +2839,8 @@
   "name": "חניון סוללים",
   "operator": "ahuzot",
   "address": "הסוללים 3 תל-אביב יפו",
-  "lat": 32.070674,
-  "lng": 34.796037,
+  "lat": 32.0707,
+  "lng": 34.796,
   "spaces": 240,
   "serves": "רכבת תל-אביב השלום, קניון עזריאלי, מרכז רפואי אסותא השלום, קופ\"ח מכבי השלום, שדרות ההשכלה, מגדלי אלון.",
   "hours_text": "",
@@ -3274,8 +3274,8 @@
   "name": "חניון פנחס רוזן",
   "operator": "ahuzot",
   "address": "פנחס רוזן 51 תל-אביב יפו",
-  "lat": 32.112448,
-  "lng": 34.824866,
+  "lat": 32.1124,
+  "lng": 34.825,
   "spaces": 143,
   "serves": "מרכז מסחרי קהילת סלוניקי, מתחם כיתן",
   "hours_text": "24 שעות 7 ימים בשבוע",
@@ -3359,8 +3359,8 @@
   "name": "חניון צמרות",
   "operator": "ahuzot",
   "address": "רחוב אלכסנדר בוסקוביץ 1 תל-אביב יפו",
-  "lat": 32.087234,
-  "lng": 34.796198,
+  "lat": 32.0869,
+  "lng": 34.7962,
   "spaces": 168,
   "serves": "באי מתחם צמרות, איזור מתחם G, רכבת סבידור מרכז",
   "hours_text": "24 שעות 7 ימים בשבוע",
@@ -3401,8 +3401,8 @@
   "name": "חניון קצה השדרה (רוטשילד 1)",
   "operator": "ahuzot",
   "address": "שדרות רוטשילד 1 תל-אביב יפו",
-  "lat": 32.048403,
-  "lng": 34.752364,
+  "lat": 32.0628,
+  "lng": 34.7696,
   "spaces": 390,
   "serves": "מגדל שלום מאיר, רחוב הרצל, שדרות רוטשילד,",
   "hours_text": "24 שעות 7 ימים בשבוע",
@@ -3613,8 +3613,8 @@
   "name": "חניון רמז-ארלוזורוב",
   "operator": "ahuzot",
   "address": "רמז 1 תל-אביב יפו",
-  "lat": 32.08506,
-  "lng": 34.785639,
+  "lat": 32.0856,
+  "lng": 34.7857,
   "spaces": 185,
   "serves": "קאנטרי רמז ארלוזורוב, כיכר המדינה, בית ההסתדרות, בית הוועד הפועל, שגרירות מולדובה, מגדלי שקל, גמנסייה הרצליה, רחוב ארלוזורוב,",
   "hours_text": "24 שעות 7 ימים בשבוע",
@@ -12978,22 +12978,6 @@
   "verified_at": "2026-12-27"
  },
  {
-  "id": "registry-283",
-  "name": "חניון גולפיטק",
-  "operator": "registry",
-  "address": "רוקח ישראל 80",
-  "lat": 32.10063,
-  "lng": 34.801651,
-  "tariffs": null,
-  "sign": {
-   "free": false,
-   "he": "אין לנו את המחירון של החניון הזה. המחיר לפי השילוט בכניסה.",
-   "en": "We don't have this lot's price list: price as per the sign at the entrance."
-  },
-  "source_url": "https://gisn.tel-aviv.gov.il/ArcGIS/rest/services/IView2/MapServer/556",
-  "verified_at": "2026-12-27"
- },
- {
   "id": "registry-285",
   "name": "חניון פתרונות חניה ירוקים",
   "operator": "registry",
@@ -13194,22 +13178,6 @@
   "verified_at": "2026-12-27"
  },
  {
-  "id": "osm-node-4166597201",
-  "name": "חניון הבימה",
-  "operator": "osm",
-  "address": "",
-  "lat": 32.0733066,
-  "lng": 34.778817,
-  "tariffs": null,
-  "sign": {
-   "free": false,
-   "he": "אין לנו את המחירון של החניון הזה. המחיר לפי השילוט בכניסה.",
-   "en": "We don't have this lot's price list: price as per the sign at the entrance."
-  },
-  "source_url": "https://www.openstreetmap.org/node/4166597201",
-  "verified_at": "2026-12-27"
- },
- {
   "id": "osm-way-34333914",
   "name": "חניון הספורטק",
   "operator": "osm",
@@ -13226,22 +13194,6 @@
   "verified_at": "2026-12-27"
  },
  {
-  "id": "osm-way-35472114",
-  "name": "חניון ארלוזורוב",
-  "operator": "osm",
-  "address": "",
-  "lat": 32.0848836,
-  "lng": 34.7959922,
-  "tariffs": null,
-  "sign": {
-   "free": false,
-   "he": "אין לנו את המחירון של החניון הזה. המחיר לפי השילוט בכניסה.",
-   "en": "We don't have this lot's price list: price as per the sign at the entrance."
-  },
-  "source_url": "https://www.openstreetmap.org/way/35472114",
-  "verified_at": "2026-12-27"
- },
- {
   "id": "osm-way-37573583",
   "name": "חניון נמל תל אביב",
   "operator": "osm",
@@ -13255,22 +13207,6 @@
    "en": "We don't have this lot's price list: price as per the sign at the entrance."
   },
   "source_url": "https://www.openstreetmap.org/way/37573583",
-  "verified_at": "2026-12-27"
- },
- {
-  "id": "osm-way-37850164",
-  "name": "1 חניון רידינג מזרח",
-  "operator": "osm",
-  "address": "",
-  "lat": 32.0993885,
-  "lng": 34.7815786,
-  "tariffs": null,
-  "sign": {
-   "free": false,
-   "he": "אין לנו את המחירון של החניון הזה. המחיר לפי השילוט בכניסה.",
-   "en": "We don't have this lot's price list: price as per the sign at the entrance."
-  },
-  "source_url": "https://www.openstreetmap.org/way/37850164",
   "verified_at": "2026-12-27"
  },
  {
@@ -13304,22 +13240,6 @@
    "en": "We don't have this lot's price list: price as per the sign at the entrance."
   },
   "source_url": "https://www.openstreetmap.org/way/97730633",
-  "verified_at": "2026-12-27"
- },
- {
-  "id": "osm-way-98602599",
-  "name": "חניון הגולפיטק",
-  "operator": "osm",
-  "address": "",
-  "lat": 32.1002662,
-  "lng": 34.796969,
-  "tariffs": null,
-  "sign": {
-   "free": false,
-   "he": "אין לנו את המחירון של החניון הזה. המחיר לפי השילוט בכניסה.",
-   "en": "We don't have this lot's price list: price as per the sign at the entrance."
-  },
-  "source_url": "https://www.openstreetmap.org/way/98602599",
   "verified_at": "2026-12-27"
  },
  {
@@ -13452,23 +13372,6 @@
   "verified_at": "2026-12-27"
  },
  {
-  "id": "osm-way-248740542",
-  "name": "חניון אבולעפיה פתוח לקהל",
-  "operator": "osm",
-  "address": "",
-  "lat": 32.0511971,
-  "lng": 34.7688639,
-  "spaces": 90,
-  "tariffs": null,
-  "sign": {
-   "free": false,
-   "he": "אין לנו את המחירון של החניון הזה. המחיר לפי השילוט בכניסה.",
-   "en": "We don't have this lot's price list: price as per the sign at the entrance."
-  },
-  "source_url": "https://www.openstreetmap.org/way/248740542",
-  "verified_at": "2026-12-27"
- },
- {
   "id": "osm-way-361318266",
   "name": "חניון קרן הקריה",
   "operator": "osm",
@@ -13532,22 +13435,6 @@
    "en": "We don't have this lot's price list: price as per the sign at the entrance."
   },
   "source_url": "https://www.openstreetmap.org/way/536317860",
-  "verified_at": "2026-12-27"
- },
- {
-  "id": "osm-way-1181513612",
-  "name": "2 חניון רידינג מזרח",
-  "operator": "osm",
-  "address": "",
-  "lat": 32.0999057,
-  "lng": 34.7808341,
-  "tariffs": null,
-  "sign": {
-   "free": false,
-   "he": "אין לנו את המחירון של החניון הזה. המחיר לפי השילוט בכניסה.",
-   "en": "We don't have this lot's price list: price as per the sign at the entrance."
-  },
-  "source_url": "https://www.openstreetmap.org/way/1181513612",
   "verified_at": "2026-12-27"
  },
  {

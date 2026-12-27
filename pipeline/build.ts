@@ -6,7 +6,7 @@ import { setTimeout as sleep } from "node:timers/promises";
 import { parseTariff, ALL_DAYS } from "./parse.ts";
 import { overrides } from "./overrides.ts";
 import { centralPark, green, single, text as clean } from "./operators.ts";
-import { registry, osm, zones, motoBays, nightSubs } from "./opendata.ts";
+import { registry, osm, zones, motoBays, nightSubs, position } from "./opendata.ts";
 import { gisQuery, geocode, UA } from "../src/places.ts";
 import type { Lot } from "../src/engine.ts";
 
@@ -63,11 +63,10 @@ for (const id of ids) {
   if (!name || !tariff_text) { problems.push(`ID ${id}: page layout changed (no name/tariff)`); continue; }
 
   const g = gis.find((g) => key(g.shem_chenyon) === key(name)) ?? gis.find((g) => key(g.ktovet) === key(address));
-  // a lot we already placed keeps last week's coordinates when the GIS stops matching it
-  // (layer 970 was reloaded 2026-12-26 and three lots lost their match)
+  // a lot the GIS stops matching keeps last week's coordinates (layer 970 was reloaded 2026-12-26). The address search is only for
+  // a lot we never placed: it takes the first street with a similar name, and on 2026-12-27 it moved Arlozorov 5 km to Jaffa.
   const prev = old.find((o) => o.id === `ahuzot-${id}`);
-  const pos = g ? { lat: g.lat, lng: g.lon } : await geocode(address).then((p) => p[0] && { lat: p[0].lat, lng: p[0].lng })
-    ?? (prev && { lat: prev.lat, lng: prev.lng });
+  const pos = await position(g, prev, () => geocode(address));
   if (!pos) { problems.push(`ID ${id} ${name}: no coordinates for "${address}"`); continue; }
   if (!g && prev) console.warn(`ID ${id} ${name}: no GIS match, keeping last week's coordinates`);
 
