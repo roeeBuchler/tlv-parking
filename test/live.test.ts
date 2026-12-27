@@ -19,25 +19,28 @@ test("fresh drops anything older than 30 minutes", () => {
   assert.deepEqual(Object.keys(fresh({ a: at(2), b: at(29), c: at(31), d: { status: "open", updated: "2023-03-09T15:46" }, e: { status: "free", updated: "" } }, now)), ["a", "b"]);
 });
 
-test("cityStatus retries the API's short 500s, then gives up", async (t) => {
-  const f = t.mock.method(globalThis, "fetch", async () => (f.mock.callCount() < 1 ? down() : ok([row("10", "פנוי")])));
-  assert.equal((await cityStatus(3, 0)).length, 1);
-  assert.equal(f.mock.callCount(), 2);
-  f.mock.mockImplementation(async () => down());
-  await assert.rejects(cityStatus(2, 0), /HTTP 500/);
+test("cityStatus asks once: a failed read is not retried", async (t) => {
+  const f = t.mock.method(globalThis, "fetch", async () => down());
+  await assert.rejects(cityStatus(), /HTTP 500/);
+  f.mock.mockImplementation(async () => ok([]));
+  await assert.rejects(cityStatus(), /no lots/);
+  f.mock.mockImplementation(async () => ok([row("10", "פנוי")]));
+  assert.equal((await cityStatus()).length, 1);
+  assert.equal(f.mock.callCount(), 3);
 });
 
 // fake D1 with the one table
 const d1 = () => {
   const rows = new Map<string, string>();
-  return { rows, prepare: (sql: string) => ({ bind: (source: string, data: string) => ({ source, data }), all: async () => ({ results: [...rows.values()].map((data) => ({ data })) }) }),
-    batch: async (xs: { source: string; data: string }[]) => void xs.forEach((x) => rows.set(x.source, x.data)) };
+  return { rows, prepare: () => ({ bind: (source: string, data: string) => ({ run: async () => void rows.set(source, data) }), all: async () => ({ results: [...rows.values()].map((data) => ({ data })) }) }) };
 };
 
-test("cron -> D1 -> search: a lot shows the status the city published", async (t) => {
+test("D1 -> search: a lot shows the status the city published, and the Worker's cron never calls the city or drops its row", async (t) => {
   const lot = lots.find((l) => l.live_key === 10)!, db = d1();
-  t.mock.method(globalThis, "fetch", async (u: string) => (u === CITY ? ok([row("10", "מעט")]) : new Response("", { status: 503 }))); // one source down doesn't stop the other
+  db.rows.set("city", JSON.stringify(cityLive([row("10", "מעט")])));
+  const f = t.mock.method(globalThis, "fetch", async () => new Response("", { status: 503 }));
   await refreshLive(db);
+  assert.ok(f.mock.calls.length && f.mock.calls.every((c) => String(c.arguments[0]) !== CITY));
   const r = await search({ lat: lot.lat, lng: lot.lng, start: localNow(), minutes: 60, origin: "https://x.test", db });
   assert.equal(r.results.find((x) => x.id === lot.id)!.live!.status, "few");
 });

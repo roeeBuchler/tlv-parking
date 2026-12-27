@@ -87,7 +87,7 @@ GitHub repo (public)
       ├─ /mcp            MCP server (stateless createMcpHandler)
       ├─ /api/search, /api/lots/:id, /api/live         (JSON API for the site and non-MCP AIs)
       ├─ /openapi.json, /llms.txt
-      └─ live status: cron every 5 min → D1 (src/live.ts)
+      └─ live status: Cloudflare cron (Central Park) + GitHub Actions (city) → D1 (src/live.ts)
 
 GitHub Actions: cron → run pipeline → validate → commit data (or open PR if suspicious) → wrangler deploy
 ```
@@ -242,7 +242,7 @@ More details:
 | Validate | every run | zod schema; price-jump guard (>50% change → PR instead of auto-commit); coverage report |
 | Deploy | on data/code change | `cloudflare/wrangler-action` with an API-token secret |
 
-**Live status isn't part of the pipeline.** A Cloudflare cron reads the city's parking API (`api.tel-aviv.gov.il/parking/StationsStatus`, refreshed every minute) every 5 minutes into D1, and searches read D1. GIS layer 970 stopped publishing a status on 2026-12-26, and it also blocks Cloudflare. ahuzot.co.il shows the same status on its lot pages, but its terms forbid republishing without written consent, so we don't read it there.
+**Live status isn't part of the pipeline.** GitHub Actions (`live.yml`) reads the city's parking API (`api.tel-aviv.gov.il/parking/StationsStatus`), at most once every 10 minutes in total as agreed with the city, and a Cloudflare cron reads Central Park every 5 minutes. Both write D1, and searches read D1. GIS layer 970 stopped publishing a status on 2026-12-26, and it also blocks Cloudflare. ahuzot.co.il shows the same status on its lot pages, but its terms forbid republishing without written consent, so we don't read it there.
 
 **Merge and dedupe:**
 1. Ahuzot site + GIS 970: join by name and address.
