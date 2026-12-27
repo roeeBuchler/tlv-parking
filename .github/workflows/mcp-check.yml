@@ -1,0 +1,12 @@
+# Runs one real MCP client against the live site. Reads only; no secrets.
+name: mcp check
+on: { push: { branches: [design-preview] } }
+permissions: {}
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          mkdir check && cd check && npm init -y >/dev/null && npm i --ignore-scripts --no-audit --no-fund @modelcontextprotocol/sdk
+          curl -fsS "https://raw.githubusercontent.com/${{ github.repository }}/${{ github.sha }}/mcp-check.mjs" -o mcp-check.mjs
+          node mcp-check.mjs
