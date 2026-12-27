@@ -1,0 +1,12 @@
+# Temporary: read-only check of occupancy sources. Not for merging.
+name: live probe
+on: { push: { branches: [claude/live-probe] } }
+permissions: { contents: read }
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 22 }
+      - run: node probe/probe.mjs
