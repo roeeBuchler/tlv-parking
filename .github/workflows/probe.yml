@@ -1,4 +1,4 @@
-# Temporary: read-only check of occupancy sources. Not for merging.
+# Temporary: read-only check of the live page in a real Chrome. Not for merging.
 name: live probe
 on: { push: { branches: [claude/live-probe] } }
 permissions: { contents: read }
@@ -6,19 +6,9 @@ jobs:
   run:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-node@v5
-        with: { node-version: 22 }
-      - run: npm ci
-      - run: npm test
-      - run: npx wrangler deploy --dry-run
-      - name: end to end in workerd (local D1, real sources)
-        run: |
-          npx wrangler d1 migrations apply tlv-parking --local
-          npx wrangler dev --test-scheduled --port 8787 > dev.log 2>&1 &
-          for i in $(seq 30); do curl -sf localhost:8787/ >/dev/null && break; sleep 1; done
-          echo "E2E before: $(curl -s localhost:8787/api/lots/centralpark-26 | node -p 'JSON.stringify(JSON.parse(require("fs").readFileSync(0)).live)')"
-          curl -s "localhost:8787/__scheduled?cron=*/5+*+*+*+*"; echo; sleep 62
-          for l in centralpark-26 centralpark-83 ahuzot-3 ahuzot-126 green-433; do echo "E2E $l: $(curl -s localhost:8787/api/lots/$l | node -p 'JSON.stringify(JSON.parse(require("fs").readFileSync(0)).live)')"; done
-          echo "E2E search: $(curl -s 'localhost:8787/api/search?lat=32.0771&lng=34.7675' | node -p 'const r=JSON.parse(require("fs").readFileSync(0));r.results.filter(x=>x.live).length+" of "+r.results.length+" lots nearby with live; street "+r.street?.live_lots')"
-          grep -i "live" dev.log
+      - run: |
+          for l in centralpark-24 centralpark-83 ahuzot-3 ahuzot-126; do
+            timeout 60 google-chrome --headless=new --no-sandbox --use-angle=swiftshader --enable-unsafe-swiftshader --window-size=1300,900 --virtual-time-budget=20000 --dump-dom "https://tlv-parking.roee-agents.workers.dev/?lot=$l" > $l.html 2> err.txt
+            echo "PAGE $l: $(grep -oP '<h2>[^<]*</h2>|<p><span class="status \w+"[^>]*>.*?</p>' $l.html | sed 's/<[^>]*>//g' | tr '\n' '|') pins:$(grep -o 'class="plate' $l.html | wc -l) dots:$(grep -o '<i class="live' $l.html | wc -l)"
+          done
+          grep -i "uncaught\|webgl" err.txt | head -3
