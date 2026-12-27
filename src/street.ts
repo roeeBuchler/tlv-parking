@@ -85,7 +85,7 @@ export async function streetZones(p: { lat: number; lng: number }) {
 }
 
 // ponytail: hand-set guesses by day type and hour, nudged by live occupancy of nearby municipal lots.
-// Tune BASE here; replace with user reports ("found a spot in N min") once there are some.
+// Tune BASE here.
 const BASE: Record<"weekday" | "friday" | "shabbat", [number, number][]> = { // [from hour, % chance]
   weekday: [[0, 25], [6, 35], [9, 40], [16, 30], [19, 20]],
   friday: [[0, 25], [8, 30], [14, 20]],

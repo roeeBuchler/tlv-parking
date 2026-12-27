@@ -111,7 +111,6 @@ GitHub Actions: cron → run pipeline → validate → commit data (or open PR i
 | Site, API, MCP | Cloudflare Workers Free | 100k Worker requests/day, 10 ms CPU per request; **static asset requests free and unlimited** | tiny |
 | Live status | Cron Trigger + one D1 table | 5 triggers per account; 100k rows written/day | 1 trigger, under 1k rows/day |
 | Scheduled scraping | GitHub Actions | free on public repos | about 5 min/day |
-| Optional user reports | D1 (5 GB, 5M rows read/day) or GitHub issue forms | free | — |
 | Domain | `*.workers.dev` | free | (own domain ≈ $10/yr, optional) |
 
 The 10 ms CPU limit is fine for ~400 lots: filter by bounding box first, then price a handful of lots. If it ever pinches, precompute weekly price tables per lot, or fall back to Vercel Hobby or Netlify (both allow non-commercial use only).
@@ -224,7 +223,6 @@ More details:
 - Offers, payment methods, accessibility.
 - Waze and Google Maps buttons.
 - Source link and "last verified" date.
-- "Report a wrong price" link (prefilled GitHub issue form).
 
 **Also**
 - List view sorted by price (same ranking as the MCP), for accessibility.
@@ -263,7 +261,7 @@ More details:
 | **M2** Price engine | 2–3 days | tariff parser (5 templates + overrides), hebcal day types, quote(), golden tests |
 | **M3** MCP | 1–2 days | 4 tools on Workers; tested with Inspector, Claude connector, Claude Code |
 | **M4** Website | 2–3 days | map, filters, details panel, deep links, Hebrew/English |
-| **M5** Coverage | ongoing | license-registry grey dots; ~20 hand-curated private lots at hotspots (Dizengoff Center, Azrieli, Sarona, Port, Rothschild, Carmel Market, Jaffa); email other operators for permission (Central Park already agreed); "report a price" flow |
+| **M5** Coverage | ongoing | license-registry grey dots; ~20 hand-curated private lots at hotspots (Dizengoff Center, Azrieli, Sarona, Port, Rothschild, Carmel Market, Jaffa); email other operators for permission (Central Park already agreed) |
 | **M6** Extras | later | ~~street (blue-and-white) parking rules~~ done 2026-10-11 (`src/street.ts`: zone price + estimated chance of a spot); EV charging, motorcycles |
 
 ---
