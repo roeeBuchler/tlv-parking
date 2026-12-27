@@ -60,7 +60,7 @@ test("Central Park: gate vs app price, opening hours", () => {
   const gate = qq("centralpark-22", `${SUN}T10:00`, 120), app = qq("centralpark-22", `${SUN}T10:00`, 120, { apps: ["centralpark"] });
   assert.deepEqual([gate.price_ils, gate.gate_price_ils, gate.app_price_ils], [30, 30, 20]); // 15/h gate, 10/h app
   assert.equal(app.price_ils, 20);
-  assert.equal(qq("centralpark-22", `${SUN}T18:00`, 180).price_ils, 15); // evening single entry
+  assert.equal(qq("centralpark-22", `${TUE}T18:00`, 180).price_ils, 15); // evening single entry (Mon-Thu; Sunday evening became 40 on 2026-12-27)
   assert.equal(qq("centralpark-8", `${SAT}T10:00`, 120).open_whole_stay, false); // closed Fri-Sat
 });
 
