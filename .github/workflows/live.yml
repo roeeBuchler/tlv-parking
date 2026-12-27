@@ -1,11 +1,10 @@
-# Occupancy snapshot only. The city GIS blocks Cloudflare (HTTP 571) but serves Actions, so this
-# snapshots live lot status to public/live.json and deploys just that asset. No commit (would spam history);
-# the weekly deploy.yml keeps a committed baseline. The Worker falls back to this when its live read fails.
-# ponytail: every 30 min in daytime ~= 34 runs/day. Tighten the cron if you want fresher, loosen to save Actions minutes.
+# Backup only. The Worker refreshes occupancy itself every 5 minutes (wrangler.jsonc cron, src/live.ts); GitHub runs scheduled
+# jobs hours late. This writes the same D1 table without deploying, in case a source stops answering Cloudflare.
 name: live snapshot
 on:
-  schedule: [{ cron: "*/30 5-21 * * *" }] # every 30 min, ~07:00-23:00 Israel
+  schedule: [{ cron: "17 4-20/2 * * *" }]
   workflow_dispatch:
+permissions: { contents: read }
 concurrency: live
 jobs:
   run:
@@ -13,11 +12,10 @@ jobs:
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
-        with: { node-version: 22, cache: npm }
-      - run: npm ci
+        with: { node-version: 22 }
       - run: npm run live
       - uses: cloudflare/wrangler-action@v3
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          command: deploy
+          command: d1 execute tlv-parking --remote --yes --file=live.sql

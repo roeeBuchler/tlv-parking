@@ -32,7 +32,7 @@ export type Lot = {
   payment?: string[];
   // features: absent = unknown, never "no". covered is inferred from height_m (a structure) where no source says it.
   ev_chargers?: number; height_m?: number; accessible?: boolean; covered?: boolean;
-  live_key?: number; // TLV GIS layer 970 code_achoza
+  live_key?: number; // the city parking API's AhuzotCode (src/live.ts)
   source_url: string; verified_at: string;
 };
 export type Offer = {
