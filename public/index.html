@@ -8,308 +8,291 @@
   try { l ??= localStorage.lang; } catch {}
   if (l === "en") { document.documentElement.lang = "en"; document.documentElement.dir = "ltr"; }
 </script>
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f4f3f1">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1d2229">
 <title>חניונים בתל אביב</title>
 <meta name="description" content="מפת חניונים בתל אביב-יפו (אחוזות החוף, סנטרל פארק, גרין פרקינג) עם מחיר משוער לשעה וליום שבחרתם, תפוסה בזמן אמת והטבות.">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@6.12.0/dist/maplibre-gl.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..24,400,0..1,0&icon_names=accessible,account_circle,add,badge,block,calendar_today,check_circle,chevron_left,chevron_right,close,delete,directions,directions_bus,directions_walk,edit,ev_station,format_list_bulleted,garage,height,home,info,link,local_offer,local_parking,logout,map,place,recommend,schedule,search,smartphone,star,timer,tune,two_wheeler,warning&display=block">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght,ROND@6..144,400..800,0..100&family=Noto+Sans+Hebrew:wght@400..800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0..1,0&icon_names=accessible,account_circle,add,arrow_back,arrow_forward,badge,block,calendar_month,check_circle,chevron_left,chevron_right,close,cloud_off,delete,directions_bus,directions_walk,edit,ev_station,garage,height,home,info,link,local_offer,local_parking,logout,map,my_location,navigation,place,recommend,remove,schedule,search,smartphone,timer,tune,two_wheeler,warning&display=block">
+<!-- Material 3 Expressive web components, the same build as the discounts site: https://github.com/matraic/m3e -->
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/@m3e/web@2.14.1/dist/all.min.js">
 <style>
-  /* Google Maps feel: floating white cards over a colourful map; Google's four colours carry meaning (price band, status, chip). */
+  /* Google's Material 3 Expressive. The components generate the --md-sys-color-* roles; the main ones are set here to the
+     blue and greys of Google's own apps. What is ours is the price: four tonal bands (t1 cheap … t4 dear), shared by
+     map pins, list rows and the lot's big number. */
   :root {
-    --blue: #1a73e8; --red: #d93025; --yellow: #fbbc04; --green: #188038; --orange: #fa7b17;
-    --ink: #202124; --muted: #5f6368; --line: #dadce0; --paper: #fff; --hover: #f1f3f4;
-    --blue-bg: #e8f0fe; --blue-fg: #1967d2; --green-bg: #e6f4ea; --green-fg: #137333;
-    --red-bg: #fce8e6; --red-fg: #c5221f; --yellow-bg: #fef7e0; --yellow-fg: #b06000;
-    --shadow: 0 1px 2px rgba(60, 64, 67, .3), 0 2px 6px 2px rgba(60, 64, 67, .15);
-    --font: "Heebo", system-ui, sans-serif;
+    color-scheme: light dark;
+    --md-sys-color-primary: light-dark(#0b57d0, #a8c7fa); --md-sys-color-on-primary: light-dark(#fff, #062e6f);
+    --md-sys-color-primary-container: light-dark(#d3e3fd, #0842a0); --md-sys-color-on-primary-container: light-dark(#041e49, #d3e3fd);
+    --md-sys-color-secondary: light-dark(#00639b, #7fcfff); --md-sys-color-secondary-container: light-dark(#c2e7ff, #004a77); --md-sys-color-on-secondary-container: light-dark(#001d35, #c2e7ff);
+    --md-sys-color-surface: light-dark(#fff, #131314); --md-sys-color-on-surface: light-dark(#1f1f1f, #e3e3e3); --md-sys-color-on-surface-variant: light-dark(#444746, #c4c7c5);
+    --md-sys-color-surface-container-lowest: light-dark(#fff, #0e0e0e); --md-sys-color-surface-container-low: light-dark(#f0f4f9, #1b1b1b); --md-sys-color-surface-container: light-dark(#f0f4f9, #1e1f20);
+    --md-sys-color-surface-container-high: light-dark(#e9eef6, #282a2c); --md-sys-color-surface-container-highest: light-dark(#dde3ea, #333537);
+    --md-sys-color-outline: light-dark(#747775, #8e918f); --md-sys-color-outline-variant: light-dark(#c4c7c5, #444746);
+    --font: "Google Sans Flex", "Noto Sans Hebrew", Roboto, system-ui, sans-serif;
+    --t1: light-dark(#c4eed0, #0f5223); --t1-on: light-dark(#072711, #c4eed0); --t1-pin: #146c2e;
+    --t2: light-dark(#ffe08a, #5b4300); --t2-on: light-dark(#241a00, #ffe08a); --t2-pin: #ffcb47;
+    --t3: light-dark(#ffd0ae, #6f3500); --t3-on: light-dark(#2f1400, #ffdcc4); --t3-pin: #ff9d5c;
+    --t4: light-dark(#ffc9c3, #8c1d18); --t4-on: light-dark(#410e0b, #f9dedc); --t4-pin: #b3261e;
+    --sign: light-dark(#d3e3fd, #0842a0); --sign-on: light-dark(#041e49, #d3e3fd); --sign-pin: #0b57d0;
+    --good: light-dark(#146c2e, #6dd58c); --warn: light-dark(#8a5100, #ffb95c); --bad: light-dark(#b3261e, #f2b8b5);
+    --s: var(--md-sys-color-surface-container-low); --s-hi: var(--md-sys-color-surface-container-high); --card: light-dark(#fff, #282a2c); --float: light-dark(#fff, #1e1f20);
+    --ink: var(--md-sys-color-on-surface); --dim: var(--md-sys-color-on-surface-variant); --line: var(--md-sys-color-outline-variant); --blue: var(--md-sys-color-primary);
+    --shadow: 0 1px 2px rgb(0 0 0 / .3), 0 2px 6px 2px rgb(0 0 0 / .15);
+    --edge: 12px; --pane: 412px; --peek: 84px;
   }
+  @media (prefers-color-scheme: dark) { :root { --shadow: 0 1px 3px rgb(0 0 0 / .5), 0 4px 8px 3px rgb(0 0 0 / .3); } }
   * { box-sizing: border-box; }
-  html, body { margin: 0; height: 100%; font: 15px/1.5 var(--font); color: var(--ink); background: #e8eaed; }
-  button, input, select { font: inherit; color: inherit; }
-  :focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
-  a { color: var(--blue-fg); }
-  .ms { font-family: "Material Symbols Rounded"; font-weight: normal; font-style: normal; font-size: 20px; line-height: 1; letter-spacing: normal;
-    text-transform: none; white-space: nowrap; direction: ltr; font-feature-settings: "liga"; -webkit-font-smoothing: antialiased; display: inline-block; }
+  [hidden] { display: none !important; }
+  html, body { margin: 0; height: 100%; overflow: hidden; }
+  body { font-family: var(--font) !important; -webkit-font-smoothing: antialiased; }
+  button, input { font: inherit; color: inherit; }
+  :focus-visible { outline: 3px solid var(--md-sys-color-secondary, #0b57d0); outline-offset: 2px; }
+  a { color: var(--blue); }
+  h1, h2, h3, p { margin: 0; }
+  /* a component that has not loaded yet would show as loose text */
+  :not(:defined):not(m3e-theme) { visibility: hidden; }
 
-  /* floating search + chips; the bar itself lets the map through */
-  #bar { position: fixed; inset: 0 0 auto; z-index: 3; display: flex; align-items: center; gap: 8px 12px; padding: 12px 12px 4px; pointer-events: none; }
+  #map { position: fixed; inset: 0 0 calc(var(--peek) - 28px); background: light-dark(#f4f3f1, #1d2229); }
+  #map .nomap { display: grid; place-content: center; justify-items: center; gap: 8px; height: 100%; padding: 0 40px 20vh; text-align: center; color: var(--dim); }
+
+  /* search and chips float over the map, which stays draggable between them */
+  #bar { position: fixed; inset: 0 0 auto; z-index: 12; display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; padding: calc(env(safe-area-inset-top) + var(--edge)) 0 0; pointer-events: none; }
   #bar > * { pointer-events: auto; }
-  #search { flex: 0 1 400px; display: flex; align-items: center; gap: 2px; height: 48px; padding: 0 8px 0 4px;
-    background: var(--paper); border-radius: 24px; box-shadow: var(--shadow); }
-  #search:focus-within { box-shadow: 0 1px 3px rgba(60, 64, 67, .3), 0 4px 8px 3px rgba(60, 64, 67, .15); }
-  .logo { flex: none; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 8px; background: var(--blue); color: #fff;
-    font: 700 20px/1 var(--font); text-decoration: none; }
-  #q { flex: 1; min-width: 0; height: 100%; font-size: 16px; padding: 0 10px; border: 0; background: none; }
-  #q:focus { outline: none; }
-  .icon-btn { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border: 0; border-radius: 50%; background: none; color: var(--muted); cursor: pointer; }
-  .icon-btn:hover { background: var(--hover); }
-  .icon-btn .ms { font-size: 24px; }
-  .icon-btn.go { color: var(--blue); }
-  #listBtn[aria-pressed=true] { background: var(--blue-bg); color: var(--blue-fg); }
-  #meBtn.on { color: var(--blue); }
-  #meBtn.on .ms { font-variation-settings: "FILL" 1; }
+  #search { margin: 0 var(--edge); border-radius: 28px; box-shadow: var(--shadow); }
+  #q-bar { --m3e-search-bar-container-color: var(--float); --m3e-search-bar-trailing-space: 4px; --m3e-search-bar-leading-space: 8px; }
+  #q { font: inherit; outline: none; }
+  #search:focus-within { outline: 2px solid var(--blue); }
+  #q::-webkit-search-cancel-button { display: none; }
+  .logo { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; background: #0b57d0; color: #fff; font: 800 24px/1 var(--font); font-variation-settings: "ROND" 100; text-decoration: none; }
+  .end { display: flex; align-items: center; }
+  #langBtn { width: 40px; height: 40px; border: 0; border-radius: 20px; background: none; color: var(--dim); font-size: 14px; font-weight: 600; cursor: pointer; }
+  #langBtn:hover { background: var(--s-hi); }
+  /* phone: the two buttons share the width of the search bar; a long time takes what it needs and the settings give way with an ellipsis */
+  #opts { display: grid; grid-template-columns: minmax(max-content, 1fr) minmax(0, 1fr); gap: 8px; padding: 8px var(--edge) 12px; }
+  #opts m3e-icon { --m3e-icon-size: 18px; margin-inline-end: 8px; vertical-align: -4px; color: var(--md-sys-color-primary); }
+  #opts m3e-assist-chip { --m3e-chip-container-height: 44px; --m3e-chip-container-shape: 22px; --m3e-chip-padding-start: 12px; --m3e-chip-padding-end: 12px; text-align: center; --m3e-elevated-chip-container-color: var(--float);
+    --m3e-chip-label-text-color: var(--ink); border-radius: 22px; box-shadow: var(--shadow); }
+  #setBtn.on { --m3e-elevated-chip-container-color: var(--md-sys-color-secondary-container); --m3e-chip-label-text-color: var(--md-sys-color-on-secondary-container); }
+  #loc { position: fixed; z-index: 9; inset-inline-end: 16px; bottom: calc(min(var(--sheet-h, 84px), 62dvh) + 16px); }
 
-  #opts { flex: 1 1 0; min-width: 0; display: flex; align-items: center; gap: 8px; overflow-x: auto; scrollbar-width: none; padding: 4px 4px 8px; }
-  .chip { flex: none; display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 12px; border: 0; border-radius: 16px; background: var(--paper);
-    box-shadow: var(--shadow); font-size: 14px; font-weight: 500; color: var(--ink); white-space: nowrap; cursor: pointer; }
-  .chip:hover { background: var(--hover); }
-  .chip .ms { font-size: 18px; color: var(--k, var(--blue)); }
-  .chip input, .chip select { border: 0; background: none; padding: 0; font-weight: 500; font-size: 14px; cursor: pointer; }
-  .chip input:focus, .chip select:focus { outline: none; }
-  .chip:has(:focus-visible) { outline: 2px solid var(--blue); outline-offset: 2px; }
-  .tog input { position: absolute; opacity: 0; width: 1px; height: 1px; }
-  .chip[aria-pressed=true], .tog:has(input:checked) { background: var(--kb, var(--blue-bg)); color: var(--kf, var(--blue-fg)); }
-  .tog:has(input:checked) .ms { font-variation-settings: "FILL" 1; }
-  /* when: "now / enter at" chip, then time and date chips with step arrows (after Google Maps) */
-  #at { display: contents; }
-  #at[hidden], .chip[hidden] { display: none; }
-  .step { gap: 2px; padding: 0 4px; cursor: default; }
-  .step:hover { background: var(--paper); }
-  .step button { display: flex; align-items: center; gap: 6px; height: 28px; min-width: 28px; justify-content: center; padding: 0 4px; border: 0; border-radius: 14px; background: none; cursor: pointer; }
-  .step button:hover { background: var(--hover); }
-  .step .arr .ms { color: var(--muted); }
-  html[dir=ltr] .step .arr .ms { transform: scaleX(-1); } /* markup draws RTL: first button = previous = chevron_right */
-  /* the time and date chips open these, like Google Maps' "leave at": a half-hour list and a month calendar.
-     popover = top layer, so the scrolling chip row can't clip them, and click-outside / Esc close them for free */
-  .pop { inset: auto; margin: 0; padding: 8px; border: 0; border-radius: 8px; background: var(--paper); color: var(--ink); box-shadow: var(--shadow); }
-  .pop button { border: 0; background: none; color: inherit; cursor: pointer; }
-  .pop button:hover { background: var(--hover); }
-  .pop button[aria-pressed=true] { background: var(--blue-bg); color: var(--blue-fg); }
-  html[dir=ltr] .pop .arr .ms { transform: scaleX(-1); }
-  #timePop { max-height: 240px; overflow-y: auto; padding: 6px 0; }
-  #timePop button { display: block; width: 100%; padding: 6px 28px; }
-  .cal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 4px; font-weight: 500; }
-  .cal-head button { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 16px; }
-  .cal { display: grid; grid-template-columns: repeat(7, 34px); gap: 2px; text-align: center; }
-  .cal span { padding: 4px 0; font-size: 11px; color: var(--muted); }
-  .cal button { height: 34px; border-radius: 17px; font-size: 13px; }
-  .cal .out { color: var(--muted); }
-  .cal .today { color: var(--blue-fg); font-weight: 700; }
-  .cal button[aria-pressed=true] { background: var(--blue); color: #fff; }
-  .sep { flex: none; width: 1px; height: 20px; background: rgba(60, 64, 67, .25); }
+  /* one view (list, lot, time, settings, account) shows in a bottom sheet on a phone and a side pane on a computer */
+  #sheet { left: 50%; right: auto; --m3e-bottom-sheet-compact-top-space: 136px; --m3e-bottom-sheet-top-space: 136px; --m3e-bottom-sheet-peek-height: 0px;
+    --m3e-bottom-sheet-container-color: var(--s); --m3e-bottom-sheet-padding-inline: 0; --m3e-bottom-sheet-padding-block: 0; box-shadow: var(--shadow); font-family: var(--font); }
+  #pane { position: fixed; z-index: 10; top: 84px; bottom: 16px; inset-inline-start: 16px; width: var(--pane); display: flex; flex-direction: column; overflow: hidden; border-radius: 28px; background: var(--s); color: var(--ink); box-shadow: var(--shadow); }
+  #pane #vh { padding-top: 20px; }
+  #pane #vb { flex: 1; overflow-y: auto; scrollbar-width: thin; }
+  #vh { padding: 0 20px 12px; }
+  #vb { padding: 0 12px calc(env(safe-area-inset-bottom) + 24px); font-size: 14px; line-height: 20px; color: var(--ink); }
+  .head { display: flex; align-items: flex-start; gap: 8px; }
+  .head > div { flex: 1; min-width: 0; }
+  h1 { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; font-size: 22px; line-height: 28px; font-weight: 500; }
+  .sub { color: var(--dim); font-size: 14px; line-height: 20px; }
+  .head .sub { margin-top: 2px; }
+  .head m3e-icon-button { flex: none; margin-block: -6px; margin-inline-end: -8px; }
+  h2 { margin: 24px 8px 8px; font-size: 16px; line-height: 24px; font-weight: 500; }
+  .pad { padding-inline: 8px; }
+  .row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .link { padding: 0; border: 0; background: none; color: var(--blue); font-weight: 500; text-align: start; cursor: pointer; }
+  .wait { display: grid; place-items: center; min-height: 160px; }
+  .card { margin-bottom: 8px; padding: 16px; border-radius: 20px; background: var(--card); }
 
-  /* price pill: map pins and list rows; the board is its big sibling. Colour = price band, dashed = unverified, blue P = per the sign */
-  .plate, .board { --c: var(--blue); --on: #fff; }
-  .plate { position: relative; display: inline-grid; place-items: center; min-width: 40px; height: 28px; padding: 0 10px;
-    border: 2px solid #fff; border-radius: 14px; background: var(--c); color: var(--on); font: 700 14px/1 var(--font); white-space: nowrap; box-shadow: var(--shadow); }
-  .t1 { --c: var(--green); --on: #fff; } .t2 { --c: var(--yellow); --on: var(--ink); } .t3 { --c: var(--orange); --on: var(--ink); } .t4 { --c: var(--red); --on: #fff; }
-  .unv { --on: var(--green-fg); background: var(--paper); border: 2px dashed var(--green); }
+  /* price plate */
+  .t1 { --c: var(--t1); --on: var(--t1-on); --pin: var(--t1-pin); --pin-on: #fff; }
+  .t2 { --c: var(--t2); --on: var(--t2-on); --pin: var(--t2-pin); --pin-on: #241a00; }
+  .t3 { --c: var(--t3); --on: var(--t3-on); --pin: var(--t3-pin); --pin-on: #2f1400; }
+  .t4 { --c: var(--t4); --on: var(--t4-on); --pin: var(--t4-pin); --pin-on: #fff; }
+  .sign { --c: var(--sign); --on: var(--sign-on); --pin: var(--sign-pin); --pin-on: #fff; }
+  .plate, .price { font-family: var(--font); font-variation-settings: "ROND" 100; font-variant-numeric: tabular-nums; }
+  .plate { position: relative; display: grid; place-items: center; flex: none; width: 64px; height: 48px; border-radius: 16px; background: var(--c); color: var(--on); font-size: 17px; line-height: 1; font-weight: 700; white-space: nowrap; }
+  .plate.sign { font-size: 24px; font-weight: 800; }
+  .plate.unv { outline: 2px dashed var(--good); outline-offset: -2px; background: none; color: var(--good); }
+
+  /* map pins: the same plate, solid so it reads over any street */
   .pin { padding-bottom: 7px; cursor: pointer; }
   .pin:hover, .pin:has(.sel) { z-index: 5; }
-  .pin .plate::before { content: ""; position: absolute; z-index: -1; top: calc(100% - 4px); left: 50%; width: 9px; height: 9px; margin-left: -4.5px;
-    background: var(--c); border: 2px solid #fff; border-top: 0; border-left: 0; transform: rotate(45deg); }
-  .pin .plate.unv::before { background: var(--paper); border-color: var(--green); border-style: dashed; }
-  .plate.off { opacity: .45; }
-  .pin .plate.sign { min-width: 26px; height: 26px; padding: 0; border-radius: 8px; font-size: 15px; }
-  .plate.sel { box-shadow: 0 0 0 3px var(--ink), var(--shadow); }
-  .plate .live { position: absolute; top: -5px; inset-inline-end: -5px; width: 12px; height: 12px; border-radius: 50%; border: 2px solid #fff; }
-  .live.free { background: #34a853; } .live.few { background: var(--yellow); } .live.full { background: #ea4335; } .live.closed { background: var(--muted); }
-  @media (prefers-reduced-motion: no-preference) { .pin .plate { transition: transform .15s; transform-origin: 50% 100%; } }
-  .pin .plate.sel, .pin:hover .plate { transform: scale(1.15); }
-  /* zoomed out: pills shrink to coloured dots */
-  .far .pin { padding-bottom: 0; }
-  .far .pin .plate { top: 7px; min-width: 0; width: 14px; height: 14px; padding: 0; font-size: 0; border-radius: 50%; }
-  .far .pin .plate::before, .far .plate .live { display: none; }
-  .far .pin .plate.sign { top: 9px; width: 10px; height: 10px; border-width: 1.5px; border-radius: 3px; opacity: .7; }
+  .pin .plate { width: auto; min-width: 42px; height: 30px; padding: 0 10px; border-radius: 15px; background: var(--pin); color: var(--pin-on); font-size: 14px; box-shadow: 0 0 0 2px #fff, 0 2px 6px 1px rgb(0 0 0 / .35); transition: transform .2s cubic-bezier(.2, 1.4, .4, 1); transform-origin: 50% 120%; }
+  .pin .plate::before { content: ""; position: absolute; z-index: -1; top: calc(100% - 5px); left: calc(50% - 5px); width: 10px; height: 10px; border-radius: 0 0 3px; background: var(--pin); box-shadow: 2px 2px 0 #fff; transform: rotate(45deg); }
+  .pin .plate.unv { background: #fff; color: #146c2e; outline: 2px dashed #146c2e; }
+  .pin .plate.unv::before { background: #fff; }
+  .pin .plate.sign { min-width: 28px; width: 28px; height: 28px; padding: 0; border-radius: 9px; font-size: 16px; }
+  .pin .plate.off:not(.sel) { opacity: .5; }
+  .pin:hover .plate { transform: scale(1.12); }
+  .pin .plate.sel { transform: scale(1.35); }
+  .plate .live { position: absolute; top: -5px; inset-inline-end: -5px; width: 13px; height: 13px; border-radius: 50%; border: 2px solid #fff; }
+  .live.free { background: #1e8e3e; } .live.few { background: #f9ab00; } .live.full { background: #d93025; } .live.closed { background: #5f6368; }
+  /* zoomed out: pills shrink to dots */
+  .far .pin { padding: 0; }
+  .far .pin .plate:not(.sel) { width: 14px; min-width: 0; height: 14px; padding: 0; border-radius: 50%; font-size: 0; }
+  .far .pin .plate.sign:not(.sel) { width: 10px; height: 10px; border-radius: 3px; opacity: .7; }
+  .far .pin .plate:not(.sel)::before, .far .pin .plate:not(.sel) .live { display: none; }
+  .dest { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 22px 22px 22px 4px; transform: rotate(-45deg); background: #041e49; color: #fff; box-shadow: 0 0 0 2px #fff, var(--shadow); }
+  .dest m3e-icon { transform: rotate(45deg); }
+  .maplibregl-ctrl-group { border-radius: 16px !important; overflow: hidden; background: var(--float) !important; box-shadow: var(--shadow) !important; }
+  .maplibregl-ctrl-group button { width: 40px !important; height: 40px !important; }
+  .maplibregl-ctrl-geolocate { display: none !important; } /* the round button above the sheet drives it */
+  .maplibregl-popup-content { padding: 12px 16px !important; border-radius: 16px !important; background: var(--card) !important; color: var(--ink); font: 14px/20px var(--font); }
+  .maplibregl-popup-close-button, .maplibregl-popup-tip { display: none; }
 
-  #map { position: fixed; inset: 0; }
-  .maplibregl-ctrl-group { border-radius: 8px !important; box-shadow: var(--shadow) !important; }
-
-  /* side card: list and lot details share the start side (right, in Hebrew) */
-  #panel, #list { position: fixed; z-index: 2; top: var(--bar-h, 64px); bottom: 12px; inset-inline-start: 12px; width: min(400px, calc(100% - 24px));
-    overflow: auto; background: var(--paper); border-radius: 16px; box-shadow: var(--shadow); }
-  #panel { padding: 20px 24px 24px; }
-  #list ol { list-style: none; margin: 0; padding: 0 0 8px; }
-  #list .head { padding: 16px 20px 12px; color: var(--muted); font-size: 14px; border-bottom: 1px solid var(--line); }
-  #list li > button { all: unset; box-sizing: border-box; cursor: pointer; display: grid; grid-template-columns: 64px 1fr auto; align-items: center; gap: 12px;
-    width: 100%; padding: 12px 20px; border-bottom: 1px solid var(--line); }
-  #list li > button:hover, #list li > button:focus-visible { background: var(--hover); }
-  #list .plate { justify-self: start; box-shadow: none; }
-  .row-name { display: block; font-weight: 500; }
-  .row-sub, .row-end { font-size: 13px; color: var(--muted); }
-  .row-end { text-align: end; white-space: nowrap; }
-  .status { display: block; font-weight: 500; }
-  .status.free { color: var(--green-fg); } .status.few { color: var(--yellow-fg); } .status.full, .status.closed { color: var(--red-fg); }
-  /* blue-white street parking: the curb's stripes under the price */
-  #list .street { display: grid; grid-template-columns: 64px 1fr auto; align-items: center; gap: 4px 12px; padding: 12px 20px; border-bottom: 1px solid var(--line); background: var(--blue-bg); }
-  #list .street details { grid-column: 1 / -1; margin: 0; font-size: 13px; }
-  #list .street details p { margin: 4px 0; }
-  #list .street .mine { color: var(--green-fg); font-weight: 600; }
-  #list .street .row-sub { display: block; }
-  #list .street .more { display: grid; gap: 12px; margin-top: 6px; padding: 12px 14px; background: var(--paper); border-radius: 12px; }
-  #list .street .more p { margin: 0; }
-  #list .best { padding: 12px 20px; border-bottom: 1px solid var(--line); background: var(--green-bg); }
-  #list .best > button, #list .best > div { all: unset; box-sizing: border-box; display: grid; gap: 2px; width: 100%; }
-  #list .best > button { cursor: pointer; }
-  #list .best .row-name { display: flex; align-items: center; gap: 6px; color: var(--green-fg); }
-  #list .best b { color: var(--ink); font-weight: 500; }
-  #list .best .link { justify-self: start; font-size: 13px; }
-  .sec h4 { display: flex; align-items: center; gap: 6px; margin: 0 0 6px; font-size: 14px; font-weight: 600; color: var(--blue-fg); }
-  .sec h4 .ms { font-size: 18px; }
-  .sec .muted { margin-top: 4px; color: var(--muted); }
-  .hrs { border-collapse: collapse; width: 100%; }
-  .hrs th, .hrs td { padding: 3px 0; text-align: start; font-weight: 400; }
-  .hrs td:last-child { text-align: end; }
-  .pill { display: inline-block; padding: 1px 8px; border-radius: 10px; font-size: 12px; font-weight: 600; white-space: nowrap; }
-  .pill.paid { background: var(--yellow-bg); color: var(--yellow-fg); }
-  .pill.free { background: var(--green-bg); color: var(--green-fg); }
+  /* list */
+  #items { overflow: visible; --m3e-segmented-list-item-container-color: var(--card); --m3e-segmented-list-container-shape: 20px; --m3e-list-item-leading-space: 12px; }
+  #items .nm { font-weight: 500; }
+  .status { font-weight: 600; }
+  .free-c { color: var(--good); } .few-c { color: var(--warn); } .full-c, .closed-c { color: var(--bad); }
+  .tail { display: grid; justify-items: end; font-size: 13px; line-height: 18px; color: var(--dim); white-space: nowrap; }
+  /* the one recommendation: the only filled, shaped card in the list */
+  .best { display: grid; grid-template-columns: auto 1fr; gap: 4px 16px; align-items: center; width: 100%; border: 0; background: var(--md-sys-color-primary-container); color: var(--md-sys-color-on-primary-container); text-align: start; }
+  button.best { cursor: pointer; }
+  .best m3e-shape { grid-row: span 2; --m3e-shape-size: 56px; --m3e-shape-container-color: var(--blue); color: var(--md-sys-color-on-primary); }
+  .best m3e-shape m3e-icon { position: absolute; inset: 0; margin: auto; }
+  .best b { display: block; font-size: 18px; line-height: 24px; font-weight: 600; }
+  .best .link { grid-column: 2; color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+  /* street parking wears the kerb: blue-white stones along its foot */
+  .street { position: relative; overflow: hidden; padding-bottom: 24px; }
+  .street::after { content: ""; position: absolute; inset: auto 0 0; height: 10px; background: repeating-linear-gradient(90deg, #0b57d0 0 28px, #fff 28px 56px); border-top: 1px solid var(--line); }
+  .street .top { display: grid; grid-template-columns: auto 1fr auto; gap: 12px; align-items: center; }
+  .street .top b { display: block; font-size: 16px; line-height: 22px; font-weight: 500; }
+  .mine { color: var(--good); font-weight: 600; }
+  details { margin-top: 8px; }
+  summary { display: inline-flex; align-items: center; min-height: 36px; color: var(--blue); font-weight: 500; cursor: pointer; list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: ""; width: 7px; height: 7px; margin: -3px 8px 0; border: solid; border-width: 0 2px 2px 0; transform: rotate(45deg); transition: transform .2s; }
+  details[open] > summary::after { transform: translateY(3px) rotate(225deg); }
+  .sec { margin-top: 12px; }
+  .sec h3 { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; font-size: 14px; line-height: 20px; font-weight: 600; }
+  .sec m3e-icon { --m3e-icon-size: 20px; color: var(--blue); }
+  .muted { margin-top: 4px; color: var(--dim); }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { padding: 4px 0; text-align: start; font-weight: 400; vertical-align: baseline; }
+  td:last-child { text-align: end; }
+  .pill { display: inline-block; padding: 2px 10px; border-radius: 12px; font-size: 12px; line-height: 18px; font-weight: 600; white-space: nowrap; background: var(--c); color: var(--on); }
   .side { display: flex; gap: 8px; align-items: baseline; margin-top: 6px; }
-  .side > span:first-child { flex: none; width: 72px; color: var(--muted); }
-  .zcs { display: flex; flex-wrap: wrap; gap: 4px; }
-  .zc { padding: 1px 8px; border-radius: 10px; background: var(--blue-bg); color: var(--blue-fg); font-size: 12px; font-weight: 500; white-space: nowrap; }
-  .zc.me { background: var(--green-bg); color: var(--green-fg); font-weight: 700; }
-  .note.warn { --b: var(--yellow-bg); --f: var(--yellow-fg); --i: "warning"; }
-  .link { all: unset; color: var(--blue-fg); font-weight: 500; cursor: pointer; }
-  .link:focus-visible { outline: 2px solid var(--blue); }
-  #setBtn.on { background: var(--blue-bg); color: var(--blue-fg); }
-  /* my settings */
-  .prefs fieldset { border: 0; padding: 0; margin: 18px 0 0; }
-  .prefs legend { font-weight: 600; padding: 0; margin-bottom: 4px; }
-  .prefs label { display: flex; align-items: center; gap: 10px; min-height: 48px; cursor: pointer; }
-  .prefs label > .ms { color: var(--blue); font-size: 20px; }
-  .prefs small { display: block; color: var(--muted); font-size: 13px; }
-  .prefs select { margin-inline-start: auto; height: 36px; padding: 0 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--paper); color: var(--ink); font-size: 15px; }
-  .prefs input[type=checkbox] { order: 1; flex: none; width: 18px; height: 18px; margin: 0; margin-inline-start: auto; accent-color: var(--blue); }
-  .prefs label:has(input:disabled) { opacity: .6; cursor: default; }
-  .plate.bw { --c: var(--paper); --on: var(--blue-fg); border-color: var(--blue); padding-bottom: 3px;
-    background: linear-gradient(90deg, var(--blue) 50%, #fff 0) bottom / 12px 4px repeat-x, var(--paper); }
+  .side > span:first-child { flex: none; width: 76px; color: var(--dim); }
 
-  /* lot details */
-  #langBtn { font: 700 13px/1 var(--font); }
-  #close { float: inline-end; margin-block-start: -8px; margin-inline-start: -12px; }
-  h2 { margin: 0; font-size: 22px; font-weight: 500; line-height: 1.3; }
-  .sub { margin: 4px 0 0; color: var(--muted); font-size: 14px; }
-  .board { margin: 18px 0 14px; padding: 18px 20px 16px; border-radius: 16px; background: var(--c); color: var(--on); }
-  .board-price { font: 700 52px/1 var(--font); letter-spacing: -1px; }
-  .board-price.small { font-size: 32px; letter-spacing: 0; }
-  .board-when { margin-top: 6px; font-size: 14px; opacity: .92; }
-  .split { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 0 0 14px; }
-  .split div { padding: 10px 14px; font-size: 13px; color: var(--muted); border: 1px solid var(--line); border-radius: 12px; }
-  .split b { display: block; font: 700 22px/1.2 var(--font); color: var(--ink); }
-  .split .on { background: var(--blue-bg); border-color: transparent; color: var(--blue-fg); }
-  .split .on b { color: var(--blue-fg); }
-  .facts { margin: 0 0 12px; font-size: 14px; }
-  .facts p { margin: 2px 0; }
-  /* tonal callouts: blue = info, green = a deal that applies, yellow = a deal you could get, red = a restriction */
-  .note { --b: var(--blue-bg); --f: var(--blue-fg); --i: "info"; display: flex; gap: 10px; align-items: flex-start; margin: 8px 0; padding: 10px 14px;
-    border-radius: 12px; background: var(--b); color: var(--f); font-size: 14px; }
-  .note::before { content: var(--i); flex: none; font: 20px/1 "Material Symbols Rounded"; font-feature-settings: "liga"; margin-top: 1px; }
-  .note[hidden], .chip[hidden] { display: none; }
-  .note.green { --b: var(--green-bg); --f: var(--green-fg); --i: "local_offer"; }
-  .note.yellow { --b: var(--yellow-bg); --f: var(--yellow-fg); --i: "local_offer"; }
-  .note.red { --b: var(--red-bg); --f: var(--red-fg); --i: "block"; }
-  .actions { display: flex; gap: 16px; margin: 18px 0; padding: 14px 0; border-block: 1px solid var(--line); }
-  .act { all: unset; display: flex; flex-direction: column; align-items: center; gap: 6px; min-width: 64px; font-size: 12px; font-weight: 500; color: var(--blue-fg); cursor: pointer; text-align: center; }
-  .act .ms { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--blue-bg); font-size: 22px; }
-  .act.primary .ms { background: var(--blue); color: #fff; }
-  .act:hover .ms { filter: brightness(.94); }
-  .act:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; border-radius: 8px; }
-  h3 { margin: 18px 0 6px; font-size: 15px; font-weight: 500; }
-  .tariff { width: 100%; border-collapse: collapse; margin: 0 0 12px; font-size: 14px; background: var(--hover); border-radius: 12px; overflow: hidden; }
-  .tariff caption { text-align: start; font-weight: 700; padding: 0 0 4px; }
-  .tariff th, .tariff td { padding: 6px 12px; text-align: start; }
-  .tariff thead th { white-space: nowrap; font-weight: 400; color: var(--muted); font-size: 13px; }
-  .tariff td + td { white-space: nowrap; width: 1%; }
-  .tariff tbody th { text-align: start; font-weight: 500; padding-top: 10px; }
-  .tariff tbody + tbody th { border-top: 1px solid var(--line); }
-  .tariff .app { color: var(--green-fg); font-weight: 700; }
-  .tariff-note { margin: 0 0 6px; font-size: 14px; }
-  details { margin: 12px 0 0; font-size: 14px; }
-  summary { cursor: pointer; color: var(--blue-fg); margin-bottom: 6px; }
-  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
-  pre { margin: 0; white-space: pre-wrap; font: 14px/1.6 var(--font); background: var(--hover); padding: 12px 14px; border-radius: 12px; }
-  .fine { margin-top: 18px; font-size: 12px; color: var(--muted); }
+  /* lot */
+  .hero { margin-bottom: 12px; padding: 20px; border-radius: 28px; background: var(--c); color: var(--on); }
+  .hero.unv { background: var(--card); color: var(--good); outline: 2px dashed var(--good); outline-offset: -2px; }
+  .hero .up { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap-reverse; gap: 8px 12px; }
+  .price { font-size: 72px; line-height: 68px; font-weight: 700; letter-spacing: -2px; }
+  .price.words { font-size: 40px; line-height: 48px; letter-spacing: 0; }
+  .hero .now { padding: 4px 12px; border-radius: 16px; background: var(--card); font-size: 13px; font-weight: 600; white-space: nowrap; }
+  .hero .per { margin-top: 4px; font-size: 14px; }
+  /* the stay itself, entry to exit; a gap marks where the tariff changes */
+  .stay { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; width: 100%; margin-top: 16px; padding: 0; border: 0; background: none; color: inherit; text-align: start; cursor: pointer; }
+  .stay .rail { grid-column: 1 / -1; display: flex; gap: 4px; }
+  .stay .rail i { height: 8px; border-radius: 4px; background: currentcolor; min-width: 8px; }
+  .stay .rail i:nth-child(even) { opacity: .55; }
+  .stay b { display: block; font-size: 18px; line-height: 24px; font-weight: 600; }
+  .stay span:last-child { text-align: end; }
+  .stay span { font-size: 13px; line-height: 18px; }
+  .go { display: grid; grid-template-columns: 1fr auto auto; gap: 8px; margin-bottom: 12px; }
+  .go m3e-button { width: 100%; }
+  .split { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; margin-bottom: 12px; border-radius: 20px; overflow: hidden; }
+  .split div { padding: 12px 16px; background: var(--card); color: var(--dim); }
+  .split div.on { background: var(--t1); color: var(--t1-on); }
+  .split b { display: block; font-size: 22px; line-height: 28px; font-weight: 600; color: var(--ink); }
+  .split .on b { color: inherit; }
+  .facts { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 4px 8px 12px; }
+  .facts span { display: inline-flex; align-items: center; gap: 8px; }
+  .facts m3e-icon { --m3e-icon-size: 20px; color: var(--dim); }
+  .note { display: flex; gap: 12px; margin-bottom: 8px; padding: 12px 16px; border-radius: 16px; background: var(--sign); color: var(--sign-on); }
+  .note m3e-icon { flex: none; --m3e-icon-size: 20px; }
+  .note.t1, .note.t2, .note.t4 { background: var(--c); color: var(--on); }
+  .rates { margin-bottom: 2px; padding: 12px 16px; border-radius: 4px; background: var(--card); }
+  .rates:first-child, :not(.rates) + .rates { border-start-start-radius: 20px; border-start-end-radius: 20px; }
+  .rates:last-child, .rates:has(+ :not(.rates)) { border-end-start-radius: 20px; border-end-end-radius: 20px; }
+  .rates caption { padding-bottom: 4px; text-align: start; font-weight: 600; }
+  .rates thead th { color: var(--dim); font-size: 13px; }
+  .rates td + td, .rates thead th + th { padding-inline-start: 12px; text-align: end; white-space: nowrap; font-weight: 600; }
+  .rates tbody th { padding-top: 8px; color: var(--dim); font-size: 13px; }
+  .rates .app { color: var(--good); }
+  pre { margin: 0; padding: 12px 16px; border-radius: 16px; background: var(--card); white-space: pre-wrap; font: 14px/22px var(--font); }
+  .fine { margin: 20px 8px 0; color: var(--dim); font-size: 12px; line-height: 18px; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 
-  /* account: sign-in form, favorite places (נקודות ציון) each with its lots */
-  .form label { display: block; margin: 14px 0; font-size: 14px; color: var(--muted); }
-  .form input, .add input { display: block; width: 100%; height: 44px; margin-top: 4px; padding: 0 12px; border: 1px solid var(--line); border-radius: 8px; font-size: 16px; color: var(--ink); }
-  .form input:focus, .add input:focus { outline: 2px solid var(--blue); border-color: transparent; }
-  .btns { display: flex; gap: 8px; margin-top: 18px; }
-  .btn { display: inline-flex; align-items: center; gap: 6px; height: 40px; padding: 0 20px; border: 1px solid var(--line); border-radius: 20px;
-    background: var(--paper); color: var(--blue-fg); font-weight: 500; cursor: pointer; white-space: nowrap; }
-  .btn:hover { background: var(--hover); }
-  .btn.primary { background: var(--blue); border-color: var(--blue); color: #fff; }
-  .btn.primary:hover { filter: brightness(.94); }
-  .favs { list-style: none; margin: 0; padding: 0; }
-  .favs > li { padding: 4px 0 8px; border-bottom: 1px solid var(--line); }
-  .favs .row, .favs .lot { display: flex; align-items: center; }
-  .favs .go { all: unset; box-sizing: border-box; flex: 1; display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 4px; border-radius: 8px; cursor: pointer; }
-  .favs .go:hover, .favs .go:focus-visible { background: var(--hover); }
-  .favs .row .go { font-weight: 500; }
-  .favs .row .go .ms { color: var(--red); font-variation-settings: "FILL" 1; }
-  .favs .lots { list-style: none; margin: 0; padding: 0 0 0; padding-inline-start: 30px; }
-  .favs .lot .go { min-height: 36px; font-size: 14px; }
-  .favs .lot .go .ms { color: var(--blue); font-size: 18px; }
-  .favs .lot .icon-btn { width: 32px; height: 32px; }
-  .favs .lot .icon-btn .ms { font-size: 18px; }
-  .favs .hint { padding-inline-start: 34px; font-size: 13px; color: var(--muted); }
-  .add { display: flex; gap: 8px; align-items: center; margin: 16px 0 0; }
-  .add input { margin: 0; }
-  .save { all: unset; display: inline-flex; align-items: center; gap: 4px; margin-top: 4px; color: var(--blue-fg); font-weight: 500; cursor: pointer; }
-  .save .ms { font-size: 18px; }
-  .save:focus-visible { outline: 2px solid var(--blue); border-radius: 4px; }
-  .attach { display: flex; flex-wrap: wrap; gap: 8px; }
-  .attach .chip { box-shadow: none; border: 1px solid var(--line); }
-  .attach .ms { color: var(--red); }
-  #report details { margin-top: 10px; }
-  #report summary { cursor: pointer; font-weight: 500; color: var(--blue-fg); }
-  #report .attach .chip[data-kind=space] .ms { color: var(--green-fg); }
+  /* time */
+  m3e-segmented-button { display: flex; width: 100%; }
+  .clock { display: flex; align-items: center; justify-content: space-between; }
+  .clock output { font-size: 45px; line-height: 52px; font-weight: 600; letter-spacing: -1px; font-variant-numeric: tabular-nums; }
+  .slots { display: flex; gap: 6px; overflow-x: auto; margin: 12px -16px 0; padding: 0 16px 4px; scrollbar-width: none; }
+  .tok { flex: none; min-width: 60px; height: 40px; padding: 0 12px; border: 0; border-radius: 12px; background: var(--md-sys-color-surface-container-highest); font-variant-numeric: tabular-nums; cursor: pointer; }
+  .tok[aria-pressed=true], .cal button[aria-pressed=true] { background: var(--blue); color: var(--md-sys-color-on-primary); border-radius: 20px; }
+  .cal-head { display: flex; align-items: center; justify-content: space-between; font-size: 16px; font-weight: 500; }
+  .cal { display: grid; grid-template-columns: repeat(7, 1fr); justify-items: center; row-gap: 2px; text-align: center; }
+  .cal span { padding: 8px 0; font-size: 12px; color: var(--dim); }
+  .cal button { width: 40px; height: 40px; border: 0; border-radius: 20px; background: none; cursor: pointer; }
+  .cal button:hover { background: var(--s-hi); }
+  .cal .out { color: var(--dim); opacity: .7; }
+  .cal .today { box-shadow: inset 0 0 0 1px var(--blue); color: var(--blue); }
 
-  @media (max-width: 700px) {
-    #bar { flex-wrap: wrap; padding: 8px 8px 0; }
-    #search { flex: 1 1 100%; }
-    #opts { flex-basis: 100%; margin: 0 -8px; padding: 2px 8px 8px; }
-    #panel, #list { top: auto; bottom: 0; inset-inline: 0; width: 100%; max-height: 62vh; border-radius: 28px 28px 0 0;
-      box-shadow: 0 -2px 10px rgba(60, 64, 67, .2); }
-    #panel::before, #list::before { content: ""; display: block; width: 32px; height: 4px; margin: -8px auto 12px; border-radius: 2px; background: var(--line); }
-    #list::before { margin: 10px auto 0; }
+  /* settings, account */
+  .set { display: flex; align-items: center; gap: 16px; min-height: 64px; box-sizing: border-box; padding: 9px 0; }
+  .set + .set { border-top: 1px solid var(--line); }
+  .set > span { flex: 1; font-size: 16px; line-height: 22px; }
+  .set small { display: block; font-size: 14px; line-height: 20px; color: var(--dim); }
+  .set > m3e-icon { flex: none; color: var(--dim); }
+  .set.tall { flex-wrap: wrap; padding: 12px 0; }
+  .set.tall > :last-child { flex: 1 1 100%; }
+  .group { padding-block: 4px; }
+  form m3e-form-field { display: flex; width: 100%; margin-bottom: 12px; }
+  .fav { display: flex; align-items: center; }
+  .fav .link { flex: 1; display: flex; align-items: center; gap: 12px; min-height: 48px; color: inherit; font-size: 16px; }
+  .fav .link m3e-icon { color: var(--blue); }
+  .fav.lot { padding-inline-start: 36px; }
+  .fav.lot .link { min-height: 40px; font-size: 14px; font-weight: 400; }
+  #ask input { width: 100%; height: 56px; margin-top: 8px; padding: 0 16px; border: 1px solid var(--md-sys-color-outline); border-radius: 8px; background: none; font-size: 16px; }
+  #toast { position: fixed; z-index: 40; left: 50%; bottom: calc(env(safe-area-inset-bottom) + 24px); translate: -50% 16px; max-width: min(90vw, 480px); padding: 14px 20px; border-radius: 16px; background: var(--md-sys-color-inverse-surface); color: var(--md-sys-color-inverse-on-surface); font-size: 14px; line-height: 20px; opacity: 0; pointer-events: none; transition: opacity .2s, translate .2s; }
+  #toast.on { opacity: 1; translate: -50% 0; }
+
+  @media (min-width: 840px) {
+    :root { --edge: 16px; }
+    #sheet { display: none; }
+    #map { inset: 0; }
+    #bar { grid-template-columns: var(--pane) minmax(0, 1fr); align-items: center; gap: 8px; padding-inline: 16px; }
+    #search { margin: 0; }
+    #opts { grid-template-columns: max-content fit-content(420px); padding: 8px; }
+    #loc { inset-inline-end: 24px; bottom: 32px; }
+    .maplibregl-ctrl-bottom-left, .maplibregl-ctrl-bottom-right { margin-bottom: 88px; }
   }
+  @media (max-width: 839.98px) { .maplibregl-ctrl-group, #goBtn { display: none; } } /* pinch to zoom; the keyboard has its own search key */
+  @media (prefers-reduced-motion: reduce) { *, ::before, ::after { transition: none !important; } }
 </style>
 </head>
 <body>
+<m3e-theme id="theme" color="#0B57D0" scheme="auto" motion="expressive">
+<main id="map" aria-label="מפת חניונים" data-en-aria-label="Parking map"></main>
 <header id="bar">
   <form id="search" role="search">
-    <a class="logo" href="/" aria-label="חניונים בתל אביב, לדף הראשי" data-en-aria-label="Tel Aviv parking, home">P</a>
-    <input id="q" type="search" placeholder="לאן נוסעים? למשל דיזנגוף 50" data-en-placeholder="Where to? e.g. Dizengoff 50" aria-label="חיפוש מקום או כתובת" data-en-aria-label="Search for a place or address">
-    <button type="submit" class="icon-btn go" aria-label="חיפוש" data-en-aria-label="Search"><span class="ms">search</span></button>
-    <button type="button" class="icon-btn" id="listBtn" aria-pressed="false" aria-controls="list" aria-label="רשימת חניונים" data-en-aria-label="List of lots" title="רשימה" data-en-title="List"><span class="ms">format_list_bulleted</span></button>
-    <button type="button" class="icon-btn" id="meBtn" aria-controls="panel" aria-label="החשבון והמקומות השמורים שלי" data-en-aria-label="My account and saved places" title="המקומות שלי" data-en-title="My places"><span class="ms">account_circle</span></button>
-    <button type="button" class="icon-btn" id="langBtn" lang="en" aria-label="English" data-en-aria-label="עברית" title="English" data-en-title="עברית" data-en="עב">EN</button>
+    <m3e-search-bar id="q-bar" clearable clear-label="ניקוי" data-en-clear-label="Clear">
+      <a slot="leading" class="logo" href="/" aria-label="חניונים בתל אביב, לדף הראשי" data-en-aria-label="Tel Aviv parking, home">P</a>
+      <input slot="input" id="q" type="search" enterkeyhint="search" autocomplete="off" placeholder="לאן נוסעים?" data-en-placeholder="Where to?" aria-label="חיפוש מקום או כתובת" data-en-aria-label="Search for a place or address">
+      <span slot="trailing" class="end">
+        <m3e-icon-button id="goBtn" type="submit" aria-label="חיפוש" data-en-aria-label="Search"><m3e-icon name="search"></m3e-icon></m3e-icon-button>
+        <m3e-icon-button id="meBtn" aria-label="החשבון והמקומות השמורים שלי" data-en-aria-label="My account and saved places"><m3e-icon name="account_circle"></m3e-icon></m3e-icon-button>
+        <button type="button" id="langBtn" lang="en" aria-label="English" data-en-aria-label="עברית" data-en="עב">EN</button>
+      </span>
+    </m3e-search-bar>
   </form>
   <div id="opts">
-    <label class="chip"><span class="ms">schedule</span><select id="mode" aria-label="מתי" data-en-aria-label="When"><option value="now" data-en="Now">עכשיו</option><option value="at" data-en="Enter at">כניסה ב-</option></select></label>
-    <div id="at" hidden>
-      <span class="chip step">
-        <button type="button" class="arr" data-step="-1" data-unit="time" aria-label="רבע שעה קודם" data-en-aria-label="15 minutes earlier"><span class="ms">chevron_right</span></button>
-        <button type="button" id="timeBtn" popovertarget="timePop" aria-label="שעת כניסה" data-en-aria-label="Entry time"><span id="timeTxt"></span></button>
-        <button type="button" class="arr" data-step="1" data-unit="time" aria-label="רבע שעה אחרי" data-en-aria-label="15 minutes later"><span class="ms">chevron_left</span></button>
-      </span>
-      <span class="chip step">
-        <button type="button" class="arr" data-step="-1" data-unit="date" aria-label="יום קודם" data-en-aria-label="Previous day"><span class="ms">chevron_right</span></button>
-        <button type="button" id="dateBtn" popovertarget="datePop" aria-label="בחירת תאריך" data-en-aria-label="Pick a date"><span class="ms">calendar_today</span><span id="dateTxt"></span></button>
-        <button type="button" class="arr" data-step="1" data-unit="date" aria-label="יום אחרי" data-en-aria-label="Next day"><span class="ms">chevron_left</span></button>
-      </span>
-    </div>
-    <label class="chip"><span class="ms">timer</span><select id="dur" aria-label="משך החניה" data-en-aria-label="Parking duration">
-      <option value="60" data-en="1 hour">שעה</option><option value="120" selected data-en="2 hours">שעתיים</option><option value="180" data-en="3 hours">3 שעות</option>
-      <option value="240" data-en="4 hours">4 שעות</option><option value="480" data-en="8 hours">8 שעות</option><option value="720" data-en="12 hours">12 שעות</option><option value="1440" data-en="24 hours">יממה</option>
-      <optgroup label="מנוי חודשי (לא לחניה חד-פעמית)" data-en-label="Monthly subscription (not a one-off stay)"><option value="night" data-en="Night subscription">מנוי לילה</option><option value="full" data-en="24/7 subscription">מנוי 24/7</option></optgroup>
-    </select></label>
-    <span class="sep" aria-hidden="true"></span>
-    <button type="button" class="chip" id="setBtn" aria-controls="panel" title="הנחות ופרטי הרכב: המחירים והמסננים לפיהם" data-en-title="Discounts and car details: prices and filters follow them"><span class="ms">tune</span><span id="setTxt"></span></button>
-    <span class="sep" aria-hidden="true"></span>
-    <label class="chip tog" title="רק חניונים עם עמדות טעינה ידועות" data-en-title="Only lots known to have EV chargers"><input type="checkbox" id="ev"><span class="ms">ev_station</span><span data-en="EV charging">טעינה</span></label>
-    <label class="chip tog" title="רק חניונים שידוע שהם מקורים (נגזר מהגבלת גובה)" data-en-title="Only lots known to be covered (inferred from a height limit)"><input type="checkbox" id="cov"><span class="ms">garage</span><span data-en="Covered">מקורה</span></label>
+    <m3e-assist-chip variant="elevated" id="whenBtn"><m3e-icon name="schedule"></m3e-icon><span id="whenTxt"></span></m3e-assist-chip>
+    <m3e-assist-chip variant="elevated" id="setBtn"><m3e-icon name="tune"></m3e-icon><span id="setTxt"></span></m3e-assist-chip>
   </div>
 </header>
-<main id="map" aria-label="מפת חניונים" data-en-aria-label="Parking map"></main>
-<aside id="panel" hidden aria-live="polite"></aside>
-<section id="list" hidden aria-label="חניונים לפי מחיר" data-en-aria-label="Lots by price"><ol></ol></section>
-<div id="timePop" class="pop" popover aria-label="שעת כניסה" data-en-aria-label="Entry time"></div>
-<div id="datePop" class="pop" popover aria-label="תאריך כניסה" data-en-aria-label="Entry date"></div>
+<m3e-fab id="loc" variant="surface" size="small" aria-label="המיקום שלי" data-en-aria-label="My location"><m3e-icon name="my_location"></m3e-icon></m3e-fab>
+<aside id="pane" hidden></aside>
+<m3e-bottom-sheet id="sheet" handle detents="collapsed 58% full" handle-label="שינוי גובה החלונית" data-en-handle-label="Resize the panel">
+  <div slot="header" id="vh" aria-live="polite"></div>
+  <div id="vb"></div>
+</m3e-bottom-sheet>
+<m3e-dialog id="ask"><span slot="header" id="askT"></span><div id="askB"></div>
+  <div slot="actions" end><m3e-button variant="text" id="askNo" data-en="Cancel">ביטול</m3e-button><m3e-button variant="filled" id="askOk"></m3e-button></div></m3e-dialog>
+<div id="toast" role="status"></div>
+</m3e-theme>
 <script type="module" src="app.js"></script>
 </body>
 </html>

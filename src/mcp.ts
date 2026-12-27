@@ -2,7 +2,6 @@
 import { McpServer } from "@modelcontextprotocol/server";
 import * as z from "zod/v4";
 import { search, lotDetails, resolveStart, placeOut, CAVEATS } from "./search.ts";
-import { crowdLive, crowdPrices } from "./reports.ts";
 import { resolvePlace, type LoadPois } from "./places.ts";
 import { SUB_TYPES } from "./engine.ts";
 import { streetZones } from "./street.ts";
@@ -74,7 +73,7 @@ export function createServer(origin: string, pois?: LoadPois, db?: unknown) {
     const along = streetZones(at).catch(() => null);
     const r = await search({
       lat: at.lat, lng: at.lng, start, minutes: a.duration_minutes, max_walk_m: a.max_walk_m, sort_by: a.sort_by, limit: a.limit,
-      resident: a.tlv_resident, apps: a.apps, transit: a.will_ride_public_transport, zone: a.permit_zone, origin, db, crowd: await crowdLive(db),
+      resident: a.tlv_resident, apps: a.apps, transit: a.will_ride_public_transport, zone: a.permit_zone, origin, db,
       ev: a.ev_charging, covered: a.covered, accessible: a.accessible, height_m: a.vehicle_height_m, sub: a.subscription, walk: a.walk,
     });
     const street = r.street && { ...r.street, along: await along };
@@ -97,9 +96,9 @@ export function createServer(origin: string, pois?: LoadPois, db?: unknown) {
   }, async (a) => {
     let start;
     try { start = resolveStart(a.start, a.weekday, a.time); } catch (e) { return fail(String(e)); }
-    const d = await lotDetails(a.id, { start, minutes: a.duration_minutes, resident: a.tlv_resident, apps: a.apps, transit: a.will_ride_public_transport, origin, db, crowd: await crowdLive(db) });
+    const d = await lotDetails(a.id, { start, minutes: a.duration_minutes, resident: a.tlv_resident, apps: a.apps, transit: a.will_ride_public_transport, origin, db });
     if (!d) return fail(`No lot "${a.id}". Use ids from search_parking.`);
-    return out({ ...d, crowd_prices: await crowdPrices(db, d.id) },`${d.name}, ${d.address}: ${priceText(d.quote)} for ${a.duration_minutes} min from ${d.quote.start}`);
+    return out(d, `${d.name}, ${d.address}: ${priceText(d.quote)} for ${a.duration_minutes} min from ${d.quote.start}`);
   });
 
   return server;
