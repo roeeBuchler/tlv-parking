@@ -21,6 +21,7 @@ export const CAVEATS = [
   "price_ils null = the lot publishes no tariff ('as per the sign at the lot'); see notes.",
   "price_basis 'municipal_data_unverified' = an open municipal lot the city lists as free (price_ils 0); say it is unverified and to check the traffic sign.",
   "subscriptions (monthly/weekly passes) are not part of price_ils. With subscription=night|full|weekdays the results are ranked by that plan's monthly price. source 'operator' = the operator's own site; 'city' = the city's open data, possibly out of date: confirm with the lot before buying.",
+  "live = occupancy now: free / few / full / closed, `updated` = when it was read (Jerusalem time); null = the lot publishes none. live.free = approximate free spaces, Central Park only.",
   "live.source 'crowd' = reported by app users in the last 30 minutes (unverified); crowd_prices = what drivers say they paid (unverified, never used in price_ils).",
   "Central Park lots: price_ils is the gate price unless apps includes 'centralpark'; gate_price_ils and app_price_ils give both.",
   `Coverage, Tel Aviv-Yafo: ${n("ahuzot")} Ahuzot HaHof (municipal), ${n("centralpark")} Central Park, ${n("green")} Green Parking and ` +
