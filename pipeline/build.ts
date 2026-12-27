@@ -72,10 +72,21 @@ for (const id of ids) {
   });
 }
 
-// 4. private operators
-lots.push(...await centralPark(get, today, problems), ...await green(get, today, problems), ...await single(get, today, problems));
 let old: any[] = [];
 try { old = JSON.parse(readFileSync("data/lots.json", "utf8")); } catch {}
+
+// 4. private operators. A site that is down or answers with a web page instead of its data (greenparking.co.il's
+// price API did, 2026-12-27) keeps last week's lots for that operator, so one site can't sink the whole refresh.
+const keep = async (op: string, run: () => Promise<any[]>) => {
+  try { return await run(); } catch (e) {
+    const prev = old.filter((o) => o.operator === op);
+    if (!prev.length) throw e;
+    console.warn(`${op} unreachable (${String((e as Error).message).slice(0, 120)}): keeping last week's ${prev.length} lots`);
+    return prev;
+  }
+};
+lots.push(...await keep("centralpark", () => centralPark(get, today, problems)), ...await keep("green", () => green(get, today, problems)),
+  ...await single(get, today, problems));
 
 // 5. lots without a published price (open data); OSM is best effort, last week's copy if Overpass is down
 lots.push(...await registry(lots, today, problems));
