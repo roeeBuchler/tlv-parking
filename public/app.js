@@ -1,3 +1,4 @@
+import "https://cdn.jsdelivr.net/npm/@m3e/web@2.14.1/dist/all.min.js"; // Material 3 Expressive components (<m3e-*>)
 import { Map, Marker, Popup, NavigationControl, GeolocateControl } from "https://cdn.jsdelivr.net/npm/maplibre-gl@6.12.0/dist/maplibre-gl.mjs";
 
 const $ = (s) => document.querySelector(s);
@@ -9,16 +10,15 @@ if (EN) {
   document.title = "Tel Aviv parking";
   $("meta[name=description]").content = "Map of Tel Aviv-Yafo parking lots (Ahuzot HaHof, Central Park, Green Parking) with an estimated price for your day and time, live availability and offers.";
   document.querySelectorAll("[data-en]").forEach((e) => (e.textContent = e.dataset.en));
-  for (const a of ["aria-label", "title", "placeholder", "label"]) document.querySelectorAll(`[data-en-${a}]`).forEach((e) => e.setAttribute(a, e.getAttribute(`data-en-${a}`)));
+  for (const a of ["aria-label", "title", "placeholder", "clear-label", "handle-label"]) document.querySelectorAll(`[data-en-${a}]`).forEach((e) => e.setAttribute(a, e.getAttribute(`data-en-${a}`)));
 }
-const panel = $("#panel"), list = $("#list");
 const P = new URL(location.href).searchParams;
 // "my settings" (discounts: resident, permit zone, Central Park app, Pango/Cello + bus; my car: height, disabled badge, motorcycle)
 // belong to the user, not the search: saved in this browser; a link's res/zone/... override them for that visit only
 const SAVED = (() => { try { return JSON.parse(localStorage.settings ?? "{}"); } catch { return {}; } })();
 const mine = (k) => (P.has(k) ? P.get(k) : SAVED[k] ?? "");
 const state = { lot: P.get("lot"), when: P.get("when") ?? "", dur: P.get("dur") ?? "120", res: mine("res") === "1" || !!mine("zone"), bus: mine("bus") === "1", cp: mine("cp") === "1", zone: mine("zone"),
-  ev: P.get("ev") === "1", cov: P.get("cov") === "1", acc: mine("acc") === "1", h: mine("h"), moto: mine("moto") === "1", walk: mine("walk"), center: null, results: [], street: null, best: null, alts: [] };
+  ev: P.get("ev") === "1", cov: P.get("cov") === "1", acc: mine("acc") === "1", h: mine("h"), moto: mine("moto") === "1", walk: mine("walk"), center: null, view: "list", shown: 0, results: [], street: null, best: null, alts: [] };
 
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`); // scraped text: never raw HTML
 const LIVE = { free: L("פנוי", "Free"), few: L("מעט מקומות", "Few spaces"), full: L("מלא", "Full"), closed: L("סגור", "Closed") }; // "open" / "unknown" carry no occupancy
@@ -51,7 +51,14 @@ function jlmNow() {
 }
 const fmt = (ms) => new Date(ms).toISOString().slice(0, 16);
 const whenText = (s) => { const d = new Date(Date.parse(s + ":00Z")); return `${L("יום ", "")}${DAYS[d.getUTCDay()]} ${d.getUTCDate()}/${d.getUTCMonth() + 1}`; };
-const endOf = (s, mins) => fmt(Date.parse(s + ":00Z") + mins * 6e4).slice(11);
+const endDay = (s, mins) => fmt(Date.parse(s + ":00Z") + mins * 6e4);
+const DUR = L({ 60: "שעה", 120: "שעתיים", 180: "3 שעות", 240: "4 שעות", 480: "8 שעות", 720: "12 שעות", 1440: "יממה" },
+  { 60: "1 hour", 120: "2 hours", 180: "3 hours", 240: "4 hours", 480: "8 hours", 720: "12 hours", 1440: "24 hours" });
+const durText = (d) => DUR[d] ?? `${d} ${L("דק׳", "min")}`;
+const forTime = (d) => { const t = durText(d); return /^\d/.test(t) ? `ל-${t}` : `ל${t}`; };
+const icon = (name, attrs = "") => `<m3e-icon name="${name}"${attrs}></m3e-icon>`;
+const iconBtn = (name, label, attrs) => `<m3e-icon-button aria-label="${esc(label)}" title="${esc(label)}" ${attrs}>${icon(name)}</m3e-icon-button>`;
+const note = (cls, ic, text) => `<p class="note ${cls}">${icon(ic)}<span>${text}</span></p>`;
 
 function qs(extra = {}) {
   const o = { duration: subOf() ? "120" : state.dur, ...(subOf() && { sub: subOf() }), ...extra };
@@ -74,27 +81,124 @@ function sync() {
   history.replaceState(null, "", u.size ? `?${u}` : location.pathname);
 }
 
-// --- map
-// flat, Google-like: liberty's colours, but no tilt/rotate, no 3D buildings and no shop/café icons
-const map = new Map({ container: "map", style: "https://tiles.openfreemap.org/styles/liberty", center: [34.78, 32.075], zoom: 13, maxPitch: 0, dragRotate: false, pitchWithRotate: false, touchPitch: false, attributionControl: { compact: true } });
-map.touchZoomRotate.disableRotation();
-map.on("style.load", () => {
-  for (const id of ["building-3d", "poi_r1", "poi_r7", "poi_r20"]) if (map.getLayer(id)) map.removeLayer(id);
-  for (const [id, prop, v] of [["park", "fill-color", "#c8e6c0"], ["park", "fill-opacity", 1], ["water", "fill-color", "#9ccbf2"]]) map.setPaintProperty(id, prop, v);
+// --- the view: one header and one body, shown in the bottom sheet (phone) or the side pane (computer)
+const sheet = $("#sheet"), pane = $("#pane"), vh = $("#vh"), vb = $("#vb"), wide = matchMedia("(min-width: 840px)");
+const PEEK = 0, HALF = 1, FULL = 2; // the sheet's detents, see index.html
+let level = PEEK;
+function dock() {
+  pane.hidden = !wide.matches;
+  (wide.matches ? pane : sheet).append(vh, vb);
+  wide.matches ? sheet.hide() : sheet.show(level);
+}
+wide.addEventListener("change", dock);
+new ResizeObserver(() => document.documentElement.style.setProperty("--sheet-h", `${sheet.offsetHeight}px`)).observe(sheet);
+// at: how far to raise the sheet; leave out for a redraw in place
+function view(name, title, sub, body, at) {
+  const fresh = at != null || state.view !== name;
+  state.view = name;
+  vh.innerHTML = `<div class="head"><div><h1>${title}</h1>${sub ? `<p class="sub">${sub}</p>` : ""}</div>${name === "list" ? "" : iconBtn("close", L("סגירה", "Close"), 'id="close"')}</div>`;
+  vb.innerHTML = body;
+  if (!fresh) return;
+  vb.scrollTop = 0;
+  const inner = sheet.shadowRoot?.querySelector(".body"); // the sheet scrolls inside its shadow root
+  if (inner) inner.scrollTop = 0;
+  level = at ?? level;
+  if (!wide.matches) sheet.show(level);
+}
+vh.addEventListener("click", (e) => {
+  if (e.target.closest("#close")) return closeView();
+  if (!wide.matches && sheet.offsetHeight < 160) sheet.show((level = HALF)); // a tap on the peeking header opens it
 });
-const corner = EN ? "bottom-right" : "bottom-left"; // opposite the side card
-map.addControl(new NavigationControl({ showCompass: false }), corner);
-const geo = new GeolocateControl({ positionOptions: { enableHighAccuracy: true } });
-map.addControl(geo, corner);
-geo.on("geolocate", (e) => { state.center = { lat: e.coords.latitude, lng: e.coords.longitude, label: L("המיקום שלי", "My location") }; state.alts = []; load().then(showList); });
+function closeView() {
+  state.lot = null; sync(); select(null);
+  showList(state.center ? HALF : PEEK);
+}
+let toastT;
+function toast(text) {
+  $("#toast").textContent = text;
+  $("#toast").classList.add("on");
+  clearTimeout(toastT);
+  toastT = setTimeout(() => $("#toast").classList.remove("on"), 4000);
+}
+// a small question: resolves to true, to the typed text when `value` is given, or to null when cancelled
+function ask(title, { text = "", value, ok }) {
+  const box = $("#ask");
+  $("#askT").textContent = title;
+  $("#askB").innerHTML = value == null ? `<p>${esc(text)}</p>` : `<input id="askI" maxlength="100" aria-label="${esc(title)}" value="${esc(value)}">`;
+  $("#askOk").textContent = ok;
+  return new Promise((done) => {
+    let answer = null;
+    const yes = () => { answer = value == null ? true : $("#askI").value.trim() || null; box.hide(); };
+    $("#askOk").onclick = yes;
+    $("#askNo").onclick = () => box.hide();
+    if (value != null) $("#askI").onkeydown = (e) => e.key === "Enter" && yes();
+    box.addEventListener("closed", () => done(answer), { once: true });
+    box.show();
+  });
+}
+
+// --- map
+// liberty (OpenStreetMap data) recoloured after today's Google Maps: pale land, blue-grey streets, no shop icons, labels in the page's language
+const dark = matchMedia("(prefers-color-scheme: dark)");
+const MAPS = {
+  light: { land: "#f4f3f1", block: "#efedea", green: "#cfeed8", sand: "#f7ecd0", water: "#96d9ec", house: "#e6e4e0", minor: "#dbe1e8", mid: "#c6d1dc", major: "#b3c2d1", fast: "#93a8bd", rail: "#cfcdca", text: "#4a5563", sea: "#1c6a80", halo: "#ffffff" },
+  dark: { land: "#1d2229", block: "#20262e", green: "#1e3a2b", sand: "#2f2c24", water: "#0f3a4a", house: "#282f38", minor: "#36404b", mid: "#435060", major: "#506072", fast: "#667a91", rail: "#39424c", text: "#b4c0cd", sea: "#7cc3d8", halo: "#1d2229" },
+};
+const MAP_NAME = ["coalesce", ["get", EN ? "name:en" : "name:he"], ...(EN ? [["get", "name_en"], ["get", "name:latin"]] : []), ["get", "name"]];
+function paint(style, c) {
+  const road = (id) => (/rail/.test(id) ? c.rail : /motorway/.test(id) ? c.fast : /trunk_primary/.test(id) ? c.major : /secondary|link/.test(id) ? c.mid : c.minor);
+  const layers = style.layers.filter((l) => !/building-3d|poi_r|natural_earth|pattern|wetland|casing|hatching|park_outline|shield/.test(l.id)).map((l) => {
+    const p = { ...l.paint }, src = l["source-layer"];
+    if (l.type === "background") p["background-color"] = c.land;
+    else if (l.type === "symbol") {
+      const water = /water/.test(src ?? "");
+      Object.assign(p, { "text-color": water ? c.sea : c.text, "text-halo-color": water ? c.water : c.halo, "text-halo-width": 1.5, "text-halo-blur": 0 });
+      return { ...l, paint: p, layout: { ...l.layout, ...(l.layout?.["text-field"] && { "text-field": MAP_NAME, "text-transform": "none", "text-letter-spacing": 0 }) } };
+    } else if (l.type === "line") {
+      if (src === "waterway") p["line-color"] = c.water;
+      if (src === "transportation") p["line-color"] = road(l.id);
+      if (src === "boundary") p["line-color"] = c.rail;
+    } else if (l.type === "fill") {
+      delete p["fill-outline-color"];
+      p["fill-color"] = src === "water" ? c.water : src === "building" ? c.house : /sand/.test(l.id) ? c.sand : /residential|school|hospital|aeroway/.test(l.id) ? c.block : c.green;
+      if (/park|landcover/.test(src)) p["fill-opacity"] = 1;
+    }
+    return { ...l, paint: p };
+  });
+  return { ...style, layers };
+}
+let styled = false;
+const drawMap = () => ((styled = false), map.setStyle("https://tiles.openfreemap.org/styles/liberty", { diff: false, transformStyle: (_, next) => paint(next, MAPS[dark.matches ? "dark" : "light"]) }));
+// no WebGL (an old phone, a locked-down browser): the list, prices and search still work
+const map = (() => {
+  try { return new Map({ container: "map", center: [34.78, 32.075], zoom: 13, maxPitch: 0, dragRotate: false, pitchWithRotate: false, touchPitch: false, attributionControl: { compact: true } }); }
+  catch { $("#map").innerHTML = `<div class="nomap">${icon("map")}<p>${L("הדפדפן הזה לא מציג את המפה. הרשימה והחיפוש עובדים כרגיל.", "This browser can't show the map. The list and search work as usual.")}</p></div>`; return null; }
+})();
+const corner = EN ? "bottom-right" : "bottom-left"; // opposite the side pane
+let geo;
+if (map) {
+  drawMap();
+  dark.addEventListener("change", drawMap);
+  map.on("style.load", () => { styled = true; drawMoto(); });
+  map.touchZoomRotate.disableRotation();
+  map.addControl(new NavigationControl({ showCompass: false }), corner);
+  geo = new GeolocateControl({ positionOptions: { enableHighAccuracy: true } });
+  map.addControl(geo, corner);
+  geo.on("geolocate", (e) => atMe(e.coords));
+  geo.on("error", noFix);
+  const far = () => map.getContainer().classList.toggle("far", map.getZoom() < 14);
+  map.on("zoom", far);
+  far();
+}
+function atMe(c) { state.center = { lat: c.latitude, lng: c.longitude, label: L("המיקום שלי", "My location") }; state.alts = []; state.shown = 0; load().then(() => showList(HALF)); }
+function noFix() { toast(L("לא קיבלנו את המיקום. אשרו גישה למיקום בדפדפן, או חפשו כתובת.", "No location. Allow location access in the browser, or search an address.")); }
+$("#loc").addEventListener("click", () => (geo ? geo.trigger() : navigator.geolocation?.getCurrentPosition((e) => atMe(e.coords), noFix)));
 let pin, pins = [];
-const far = () => map.getContainer().classList.toggle("far", map.getZoom() < 14);
-map.on("zoom", far);
-far();
 
 // plates are decorative for assistive tech: the list is the accessible way to the same lots
-const plateHtml = (l, extra = "") => `<span class="plate ${tier(l)}${extra}" dir="ltr">${esc(face(l))}${liveOf(l) ? `<i class="live ${liveOf(l)}"></i>` : ""}</span>`;
+const plateHtml = (l, extra = "", attrs = "") => `<span class="plate ${tier(l)}${extra}" dir="ltr"${attrs}>${esc(face(l))}${liveOf(l) ? `<i class="live ${liveOf(l)}"></i>` : ""}</span>`;
 function drawPins() {
+  if (!map) return;
   pins.forEach((m) => m.remove());
   pins = [...state.results].reverse().map((l) => { // cheapest added last, so drawn on top
     const el = document.createElement("div");
@@ -108,36 +212,57 @@ function drawPins() {
 }
 const select = (id) => document.querySelectorAll(".pin").forEach((p) => p.firstElementChild.classList.toggle("sel", p.dataset.id === id));
 
-let loads = 0;
+let loads = 0, failed = false;
 async function load() {
-  const n = ++loads; // arrow clicks fire fast: only the latest answer may draw
+  const n = ++loads; // quick taps on the time fire fast: only the latest answer may draw
   const extra = state.center ? { lat: state.center.lat, lng: state.center.lng, max_walk: 100000 } : {};
-  const r = await (await fetch(`/api/search?${qs(extra)}`)).json();
+  const r = await fetch(`/api/search?${qs(extra)}`).then((x) => (x.ok ? x.json() : null)).catch(() => null);
   if (n !== loads) return;
-  // in pass mode the result's "price" is the pass, so plates, colours and the list need no second code path
-  state.results = (r.results ?? []).map((x) => (x.subscription ? { ...x, price_ils: monthly(x.subscription), price_basis: "tariff", open_whole_stay: true } : x));
-  state.street = r.street ?? null;
-  state.best = r.best ?? null;
-  drawPins();
-  if (state.street && state.center) loadZones(state.center);
-  if (!list.hidden) showList();
-  if (state.lot && !panel.hidden) openLot(state.lot, false);
+  failed = !r;
+  if (r) {
+    // in pass mode the result's "price" is the pass, so plates, colours and the list need no second code path
+    state.results = (r.results ?? []).map((x) => (x.subscription ? { ...x, price_ils: monthly(x.subscription), price_basis: "tariff", open_whole_stay: true } : x));
+    state.street = r.street ?? null;
+    state.best = r.best ?? null;
+    drawPins();
+    if (state.street && state.center) loadZones(state.center);
+  }
+  if (state.view === "list") showList();
+  if (state.view === "lot") openLot(state.lot, false);
 }
 
-function showList() {
-  const near = state.center ? state.results.filter((l) => l.distance_m != null && l.distance_m <= 1000) : state.results;
-  const head = state.center
-    ? `<li class="head">${L(`חניונים עד 1 ק״מ מ${esc(state.center.label)}, מהזול ליקר.`, `Lots within 1 km of ${esc(state.center.label)}, cheapest first.`)}<br>${savedPlace(state.center)
-      ? `<span class="save"><span class="ms">place</span>${L("שמור בנקודות הציון שלך", "Saved to your places")}</span>` : `<button class="save" id="savePlace"><span class="ms">add</span>${L("שמירה כנקודת ציון", "Save as a place")}</button>`}${state.alts.length ? `<br>${L("התכוונתם ל", "Did you mean ")}${state.alts.map((a, i) => `<a href="#" data-alt="${i}">${esc(a.label)}</a>`).join(L(" או ", " or "))}?` : ""}</li>`
-    : `<li class="head">${L("כל החניונים, מהזול ליקר. חפשו כתובת כדי לראות מה קרוב אליה.", "All lots, cheapest first. Search an address to see what is near it.")}</li>`;
-  list.querySelector("ol").innerHTML = head + (state.center && state.best ? bestRow(state.best) : "") + (state.center && state.street ? streetRow(state.street) : "") + (near.map((l) => `<li><button data-id="${esc(l.id)}" aria-label="${esc(`${l.name}, ${price(l)}`)}">
-    ${plateHtml(l)}
-    <span><span class="row-name">${esc(l.name)}</span><span class="row-sub">${esc(OPERATOR[l.operator] ?? l.operator)}</span></span>
-    <span class="row-end">${l.distance_m != null ? `${l.distance_m} ${L("מ׳", "m")}` : ""}${liveOf(l) ? `<span class="status ${liveOf(l)}">${LIVE[liveOf(l)]}</span>` : ""}</span>
-  </button></li>`).join("") || `<li class="head">${L("אין חניונים ידועים עד 1 ק״מ מכאן. הקטינו את המפה או חפשו כתובת אחרת.", "No known lots within 1 km. Zoom out or search another address.")}</li>`);
-  list.hidden = false; panel.hidden = true;
-  $("#listBtn").setAttribute("aria-pressed", "true");
+const PAGE = 40; // rows added at a time: 324 components at once stall a phone
+const near = () => (state.center ? state.results.filter((l) => l.distance_m != null && l.distance_m <= 1000) : state.results);
+const meters = (l) => `${l.distance_m} ${L("מ׳", "m")}`;
+const rowHtml = (l) => `<m3e-list-action data-id="${esc(l.id)}">${plateHtml(l, "", ' slot="leading"')}<span class="nm"><bdi>${esc(l.name)}</bdi></span>
+  <span slot="supporting-text">${esc(OPERATOR[l.operator] ?? l.operator)}</span>
+  <span slot="trailing" class="tail">${l.distance_m != null ? `<span>${meters(l)}</span>` : ""}${liveOf(l) ? `<span class="status ${liveOf(l)}-c">${LIVE[liveOf(l)]}</span>` : ""}</span></m3e-list-action>`;
+function showList(at) {
+  const c = state.center, rows = near();
+  if (!loads || (!rows.length && !failed && !state.results.length)) return view("list", L("חניונים בתל אביב", "Tel Aviv parking"), L("טוען מחירים", "Loading prices"), `<div class="wait"><m3e-loading-indicator></m3e-loading-indicator></div>`, at);
+  if (failed && !state.results.length) {
+    view("list", L("המחירים לא נטענו", "Prices didn't load"), "", `<div class="card"><p>${L("בדקו את החיבור לאינטרנט ונסו שוב.", "Check your internet connection and try again.")}</p><p class="row" style="margin-top:12px"><m3e-button variant="tonal" id="retry">${L("ניסיון נוסף", "Try again")}</m3e-button></p></div>`, at ?? HALF);
+    return;
+  }
+  const title = c ? `${L("חניה ליד", "Parking near")} <bdi>${esc(c.label)}</bdi>` : L(`${rows.length} חניונים`, `${rows.length} parking lots`);
+  const sub = c ? L(`${rows.length} חניונים עד קילומטר, מהזול ליקר`, `${rows.length} lots within 1 km, cheapest first`) : L("מהזול ליקר, לפי הזמן שבחרתם", "Cheapest first, for the time you chose");
+  const tools = c ? `<div class="row pad" style="margin-bottom:12px">${savedPlace(c) ? `<m3e-chip>${icon("check_circle", ' slot="icon"')}${L("שמור במקומות שלך", "Saved to your places")}</m3e-chip>`
+    : `<m3e-assist-chip id="savePlace">${icon("add", ' slot="icon"')}${L("שמירת המקום", "Save this place")}</m3e-assist-chip>`}
+    ${state.alts.length ? `<span class="sub">${L("או אולי:", "Or maybe:")}</span>${state.alts.map((a, i) => `<m3e-assist-chip data-alt="${i}">${esc(a.label)}</m3e-assist-chip>`).join("")}` : ""}</div>` : "";
+  state.shown = Math.max(state.shown, PAGE);
+  view("list", title, sub, tools + (c && state.best ? bestCard(state.best) : "") + (c && state.street ? streetCard(state.street) : "")
+    + (rows.length ? `<m3e-action-list id="items" variant="segmented">${rows.slice(0, state.shown).map(rowHtml).join("")}</m3e-action-list><div id="more" style="height:1px"></div>`
+      : `<div class="card">${c ? L("אין חניונים ידועים עד קילומטר מכאן. חפשו כתובת אחרת, או הסירו מסנן.", "No known lots within 1 km. Search another address, or remove a filter.") : L("אף חניון לא מתאים למסננים. הסירו מסנן כדי לראות עוד.", "No lot matches the filters. Remove one to see more.")}</div>`), at);
+  if (rows.length > state.shown) moreSeen.observe($("#more"));
 }
+const moreSeen = new IntersectionObserver((es) => {
+  if (!es.some((e) => e.isIntersecting)) return;
+  moreSeen.disconnect();
+  const rows = near(), from = state.shown;
+  $("#items")?.insertAdjacentHTML("beforeend", rows.slice(from, (state.shown += PAGE)).map(rowHtml).join(""));
+  if ($("#more") && rows.length > state.shown) moreSeen.observe($("#more"));
+});
+
 // blue-white parking at the searched point (src/street.ts): price for the stay and a rough chance of finding a spot
 const PAID_TO = { center: "21:00", city: "19:00" }; // Sun–Thu, by area (src/street.ts)
 // the zones along the searched street, by side (GET /api/street); fetched after the search, once per place
@@ -148,25 +273,25 @@ async function loadZones(c) {
   const r = await fetch(`/api/street?lat=${c.lat}&lng=${c.lng}`).catch(() => null);
   if (zonesFor !== c || !r?.ok) return;
   state.zones = await r.json();
-  if (!list.hidden) showList();
+  if (state.view === "list") showList();
 }
 const nums = (r) => `<bdi dir="ltr">${r.from === r.to ? r.from : `${r.from}–${r.to}`}</bdi>`;
 // "details" of the street card: short sections with an icon each, coloured pills instead of sentences
-const sec = (icon, title, body) => `<section class="sec"><h4><span class="ms">${icon}</span>${title}</h4>${body}</section>`;
+const sec = (ic, title, body) => `<section class="sec"><h3>${icon(ic)}${title}</h3>${body}</section>`;
 const pill = (cls, text) => `<span class="pill ${cls}">${text}</span>`;
 function hoursBlock(s) {
-  const free = pill("free", L("חינם", "Free"));
+  const free = pill("t1", L("חינם", "Free"));
   if (s.permit === "own_zone") return `<p>${free} ${L("עם התו שלך, בכל יום ובכל שעה", "with your permit, every day, at any hour")}</p>`;
-  const paid = pill("paid", L(`₪${s.rate_ils_per_hour.toFixed(2)} לשעה`, `₪${s.rate_ils_per_hour.toFixed(2)} / hour`));
+  const paid = pill("t2", L(`₪${s.rate_ils_per_hour.toFixed(2)} לשעה`, `₪${s.rate_ils_per_hour.toFixed(2)} / hour`));
   const rows = [[L("א׳–ה׳", "Sun–Thu"), `08:00–${PAID_TO[s.area]}`, paid], [L("ו׳ וערבי חג", "Fri, holiday eves"), "08:00–17:00", paid], [L("שבת וחג", "Shabbat, holidays"), L("כל היום", "all day"), free]];
-  return `<table class="hrs">${rows.map(([d, t, p]) => `<tr><th scope="row">${d}</th><td><bdi dir="ltr">${t}</bdi></td><td>${p}</td></tr>`).join("")}</table>
+  return `<table>${rows.map(([d, t, p]) => `<tr><th scope="row">${d}</th><td><bdi dir="ltr">${t}</bdi></td><td>${p}</td></tr>`).join("")}</table>
     <p class="muted">${s.permit === "other_zone" ? L("עם תו לאזור אחר: שעתיים ביום חינם, ואז המחיר הזה. ", "With a permit for another zone: 2 free hours a day, then this price. ") : ""}${L("מחוץ לשעות האלה החניה חינם.", "Outside these hours parking is free.")}</p>`;
 }
 function zonesBlock(z) {
   const all = new Set([...z.odd, ...z.even].map((r) => r.zone)), name = esc(L(z.street, z.street_en));
-  const chip = (r) => `<span class="zc${r.zone === +state.zone ? " me" : ""}">${L("אזור", "Zone")} ${r.zone}${all.size > 1 ? ` · ${nums(r)}` : ""}</span>`;
+  const chip = (r) => `<span class="pill ${r.zone === +state.zone ? "t1" : "sign"}">${L("אזור", "Zone")} ${r.zone}${all.size > 1 ? `, ${nums(r)}` : ""}</span>`;
   if (all.size === 1) return `<p>${L(`כל רחוב ${name} נמצא ב`, `All of ${name} is in `)}${chip((z.odd[0] ?? z.even[0]))}</p>`;
-  const side = (rs, label) => (rs.length ? `<div class="side"><span>${label}</span><span class="zcs">${rs.map(chip).join("")}</span></div>` : "");
+  const side = (rs, label) => (rs.length ? `<div class="side"><span>${label}</span><span class="row" style="gap:4px">${rs.map(chip).join("")}</span></div>` : "");
   return `<p class="muted">${L(`רחוב ${name} עובר בכמה אזורים:`, `${name} crosses several zones:`)}</p>${side(z.odd, L("צד אי-זוגי", "Odd side"))}${side(z.even, L("צד זוגי", "Even side"))}
     ${state.zone && all.has(+state.zone) ? `<p class="muted">${L("בירוק: אזור התו שלך, שם החניה חינם עבורך.", "Green: your permit zone, where parking is free for you.")}</p>` : ""}`;
 }
@@ -178,130 +303,110 @@ function myStretch(z) {
   return parts.length ? L(`חינם עבורך ברחוב הזה: ${parts.join(", ")}`, `Free for you on this street: ${parts.join(", ")}`) : "";
 }
 // the one recommendation (src/search.ts bestPick): a lot, or "try the street first, else this lot"
-const lotLine = (l) => `${ils(l.price_ils)} · ${l.distance_m} ${L("מ׳ הליכה", "m walk")}`;
-function bestRow(b) {
-  const why = L("לפי מחיר והליכה", "By price and walk");
-  const head = `<span class="row-name"><span class="ms">recommend</span>${L("הכי משתלם לך", "Best for you")}</span>`;
-  if (b.kind === "lot") return `<li class="best"><button data-id="${esc(b.lot.id)}">${head}<span class="row-sub"><b><bdi>${esc(b.lot.name)}</bdi></b> · ${lotLine(b.lot)}</span><span class="row-sub">${why}</span></button></li>`;
-  return `<li class="best"><div>${head}<span class="row-sub"><b>${L("קודם לנסות ברחוב (כחול-לבן)", "Try the street first (blue-white)")}</b> · ${ils(state.street.price_ils)} · ${L("סיכוי", "chance")} ~${esc(state.street.chance_pct)}%</span>
-    ${b.lot ? `<button class="link" data-id="${esc(b.lot.id)}">${L("אין מקום? ", "No spot? ")}<bdi>${esc(b.lot.name)}</bdi> · ${lotLine(b.lot)}</button>` : ""}<span class="row-sub">${why}</span></div></li>`;
+const lotLine = (l) => `${ils(l.price_ils)}, ${l.distance_m} ${L("מ׳ הליכה", "m walk")}`;
+function bestCard(b) {
+  const badge = `<m3e-shape name="12-sided-cookie">${icon("recommend")}</m3e-shape>`, head = L("הכי משתלם לך, לפי מחיר והליכה", "Best for you, by price and walk");
+  if (b.kind === "lot") return `<button class="card best" data-id="${esc(b.lot.id)}">${badge}<span>${head}</span><span><b><bdi>${esc(b.lot.name)}</bdi></b>${lotLine(b.lot)}</span></button>`;
+  return `<div class="card best">${badge}<span>${head}</span><span><b>${L("קודם לנסות ברחוב", "Try the street first")}</b>${L("כחול-לבן", "Blue-white")}, ${ils(state.street.price_ils)}, ${L("סיכוי", "chance")} ~${esc(state.street.chance_pct)}%</span>
+    ${b.lot ? `<button class="link" data-id="${esc(b.lot.id)}">${L("אין מקום? ", "No spot? ")}<bdi>${esc(b.lot.name)}</bdi>, ${lotLine(b.lot)}</button>` : ""}</div>`;
 }
 const setUp = () => `<button class="link" data-settings>${state.res ? L("מה אזור התו שלך?", "What's your permit zone?") : L("יש לך תו חניה?", "Have a parking permit?")}</button>`;
 // one line: what this stay costs the user, per "my discounts"
 function streetLine(s) {
   if (s.permit === "own_zone") return L("חינם עם התו שלך, בכל שעה", "Free with your permit, at any hour");
   if (!s.paid_minutes) return L("ללא תשלום בשעות האלה", "No charge at these hours");
-  if (s.permit === "other_zone") return L(`שעתיים ביום חינם, אחר כך ₪${s.rate_ils_per_hour.toFixed(2)} לשעה`, `2 free hours a day, then ₪${s.rate_ils_per_hour.toFixed(2)} per hour`) + (state.zone ? "" : ` · ${setUp()}`);
-  return L(`₪${s.rate_ils_per_hour.toFixed(2)} לשעה`, `₪${s.rate_ils_per_hour.toFixed(2)} per hour`) + ` · ${setUp()}`;
+  if (s.permit === "other_zone") return L(`שעתיים ביום חינם, אחר כך ₪${s.rate_ils_per_hour.toFixed(2)} לשעה`, `2 free hours a day, then ₪${s.rate_ils_per_hour.toFixed(2)} per hour`) + (state.zone ? "" : `<br>${setUp()}`);
+  return L(`₪${s.rate_ils_per_hour.toFixed(2)} לשעה`, `₪${s.rate_ils_per_hour.toFixed(2)} per hour`) + `<br>${setUp()}`;
 }
-const streetRow = (s) => `<li class="street">
-  <span class="plate bw" dir="ltr">${esc(ils(s.price_ils))}</span>
-  <span><span class="row-name">${L("חניה ברחוב, כחול-לבן", "Street parking, blue-white")} · ${L("אזור", "zone")} ${esc(s.zone)}</span><span class="row-sub">${streetLine(s)}</span>
-    ${state.zones && myStretch(state.zones) ? `<span class="row-sub mine">${myStretch(state.zones)}</span>` : ""}</span>
-  <span class="row-end"><span class="status ${s.chance_pct >= 50 ? "free" : s.chance_pct >= 25 ? "few" : "full"}">${L("סיכוי", "Chance")} ~${esc(s.chance_pct)}%</span>${L("הערכה", "estimate")}</span>
-  <details><summary>${L("פרטים", "Details")}</summary><div class="more">
+const streetCard = (s) => `<div class="card street"><div class="top">
+  <span class="plate sign" style="font-size:17px" dir="ltr">${esc(ils(s.price_ils))}</span>
+  <span><b>${L("ברחוב, כחול-לבן", "Street, blue-white")}</b><span class="sub">${L("אזור", "Zone")} ${esc(s.zone)}. ${streetLine(s)}</span></span>
+  <span class="tail"><span class="status ${s.chance_pct >= 50 ? "free" : s.chance_pct >= 25 ? "few" : "full"}-c">${L("סיכוי", "Chance")} ~${esc(s.chance_pct)}%</span><span>${L("הערכה", "estimate")}</span></span></div>
+  ${state.zones && myStretch(state.zones) ? `<p class="mine" style="margin-top:8px">${myStretch(state.zones)}</p>` : ""}
+  <details><summary>${L("מתי, איפה ואיך משלמים", "When, where and how to pay")}</summary>
     ${sec("schedule", L("מתי משלמים", "When you pay"), hoursBlock(s))}
     ${state.zones ? sec("place", L("אזורים לאורך הרחוב", "Zones along the street"), zonesBlock(state.zones)) : ""}
     ${s.permit === "own_zone" ? "" : sec("smartphone", L("איך משלמים", "How to pay"), `<p>${L("בפנגו או בסלו, לפי דקה, מהדקה הראשונה.", "With Pango or Cello, per minute, from the first minute.")}${s.permit === "other_zone" ? L(" גם בשעתיים החינמיות צריך להפעיל חניה.", " Start a parking session even in your 2 free hours.") : ""}</p>`)}
     ${sec("info", L("הסיכוי למצוא מקום", "Chance of a spot"), `<p>${L(`הערכה לפי היום והשעה${s.live_lots ? `, ולפי התפוסה עכשיו ב-${esc(s.live_lots)} חניונים קרובים` : ""}. לא נתון חי מהרחוב.`,
       `An estimate from the day and time${s.live_lots ? `, and from how full ${esc(s.live_lots)} nearby lots are right now` : ""}. Not live street data.`)}</p>`)}
-    <p class="note warn">${L("התמרור בתחילת הרחוב קובע: חלק מהרחובות מיועדים לבעלי תו האזור בלבד, ובחלק השעות שונות.", "The sign at the start of the street decides: some streets are for zone permit holders only, and some have other hours.")}</p>
-  </div>
-  </details>
-</li>`;
-list.addEventListener("click", (e) => {
-  const b = e.target.closest("[data-id]"), a = e.target.closest("[data-alt]");
-  if (b) openLot(b.dataset.id);
-  if (e.target.closest("[data-settings]")) showSettings();
-  if (e.target.closest("#savePlace")) addPlace(state.center).then(() => me && showList());
-  if (a) { e.preventDefault(); const pick = state.alts[+a.dataset.alt]; state.alts = [state.center, ...state.alts.filter((x) => x !== pick)]; goTo(pick); }
-});
+    <div style="height:12px"></div>${note("t2", "warning", L("התמרור בתחילת הרחוב קובע: חלק מהרחובות מיועדים לבעלי תו האזור בלבד, ובחלק השעות שונות.", "The sign at the start of the street decides: some streets are for zone permit holders only, and some have other hours."))}
+  </details></div>`;
 
 // published facts only; a missing field means unknown, so nothing is said about it
 function features(d) {
-  const f = [d.ev_chargers && `${L("עמדות טעינה לרכב חשמלי: ", "EV charging stations: ")}${d.ev_chargers}`, d.height_m && `${L("הגבלת גובה: ", "Height limit: ")}${d.height_m} ${L("מ׳", "m")}`,
-    d.covered && L("חניון מקורה", "Covered lot"), d.accessible && L("מונגש לנכים", "Wheelchair accessible")].filter(Boolean);
-  return f.length ? `<div class="facts">${f.map((x) => `<p>${esc(x)}</p>`).join("")}</div>` : "";
+  const f = [d.spaces && ["local_parking", `${d.spaces} ${L("מקומות", "spaces")}`], d.ev_chargers && ["ev_station", `${L("עמדות טעינה:", "EV chargers:")} ${d.ev_chargers}`],
+    d.height_m && ["height", `${L("עד גובה", "Up to")} ${d.height_m} ${L("מ׳", "m high")}`], d.covered && ["garage", L("מקורה", "Covered")], d.accessible && ["accessible", L("מונגש לנכים", "Wheelchair accessible")]].filter(Boolean);
+  return f.length ? `<div class="facts">${f.map(([ic, t]) => `<span>${icon(ic)}${esc(t)}</span>`).join("")}</div>` : "";
 }
 
-// street motorcycle bays (city GIS layer 951, public/moto.json): a map layer, not lots
-let moto;
+// street motorcycle bays (city GIS layer 951, public/moto.json): a map layer, not lots. Runs again after every style load
+let moto, motoWired = false;
 async function drawMoto() {
-  if (state.moto && !moto) moto = await (await fetch("/moto.json")).json().catch(() => ((state.moto = false), undefined));
-  const on = () => {
-    if (map.getLayer("moto")) return map.setLayoutProperty("moto", "visibility", state.moto ? "visible" : "none");
-    if (!state.moto || !moto) return;
-    map.addSource("moto", { type: "geojson", data: { type: "FeatureCollection", features: moto.map((b) => ({ type: "Feature", properties: b, geometry: { type: "Point", coordinates: [b.lng, b.lat] } })) } });
-    map.addLayer({ id: "moto", type: "circle", source: "moto", paint: { "circle-color": "#7b1fa2", "circle-stroke-color": "#fff", "circle-stroke-width": 1.5,
-      "circle-radius": ["interpolate", ["linear"], ["zoom"], 12, 3, 17, 9] } });
-    map.on("click", "moto", (e) => {
-      const p = e.features[0].properties;
-      new Popup().setLngLat(e.lngLat).setHTML(`<b>${L("חניית אופנועים", "Motorcycle parking")}</b><br>${esc(p.address)}${p.spaces ? `<br>${esc(p.spaces)} ${L("מקומות", "spaces")}` : ""}<br>${L("חינם, ברחוב", "Free, on the street")}`).addTo(map);
-    });
-    map.on("mouseenter", "moto", () => (map.getCanvas().style.cursor = "pointer"));
-    map.on("mouseleave", "moto", () => (map.getCanvas().style.cursor = ""));
-  };
-  map.isStyleLoaded() ? on() : map.once("load", on);
+  if (state.moto && !moto) moto = await fetch("/moto.json").then((r) => r.json()).catch(() => ((state.moto = false), undefined));
+  if (!styled) return;
+  if (map.getLayer("moto")) return map.setLayoutProperty("moto", "visibility", state.moto ? "visible" : "none");
+  if (!state.moto || !moto) return;
+  map.addSource("moto", { type: "geojson", data: { type: "FeatureCollection", features: moto.map((b) => ({ type: "Feature", properties: b, geometry: { type: "Point", coordinates: [b.lng, b.lat] } })) } });
+  map.addLayer({ id: "moto", type: "circle", source: "moto", paint: { "circle-color": "#7b1fa2", "circle-stroke-color": "#fff", "circle-stroke-width": 1.5,
+    "circle-radius": ["interpolate", ["linear"], ["zoom"], 12, 3, 17, 9] } });
+  if (motoWired) return;
+  motoWired = true;
+  map.on("click", "moto", (e) => {
+    const p = e.features[0].properties;
+    new Popup().setLngLat(e.lngLat).setHTML(`<b>${L("חניית אופנועים", "Motorcycle parking")}</b><br>${esc(p.address)}${p.spaces ? `<br>${esc(p.spaces)} ${L("מקומות", "spaces")}` : ""}<br>${L("חינם, ברחוב", "Free, on the street")}`).addTo(map);
+  });
+  map.on("mouseenter", "moto", () => (map.getCanvas().style.cursor = "pointer"));
+  map.on("mouseleave", "moto", () => (map.getCanvas().style.cursor = ""));
 }
 
 async function openLot(id, fly = true) {
   state.lot = id; sync(); select(id);
-  const r = await fetch(`/api/lots/${encodeURIComponent(id)}?${qs()}`);
-  if (!r.ok) return;
+  const r = await fetch(`/api/lots/${encodeURIComponent(id)}?${qs()}`).catch(() => null);
+  if (state.lot !== id) return; // another lot was opened meanwhile
+  if (!r?.ok) { if (fly) toast(L("פרטי החניון לא נטענו. נסו שוב.", "The lot's details didn't load. Try again.")); return; }
   const d = await r.json(), q = d.quote;
-  const offer = (o) => q.applied_offers.includes(o.id) ? `<p class="note green">${L("ההטבה חלה עליכם: ", "This offer applies to you: ")}${esc(o.title[LANG])}</p>`
-    : q.potential_offers.includes(o.id) ? `<p class="note yellow">${L("אפשר לחסוך: ", "You could save: ")}${esc(o.title[LANG])}</p>` : "";
+  const offer = (o) => q.applied_offers.includes(o.id) ? note("t1", "local_offer", `${L("ההטבה חלה עליכם: ", "This offer applies to you: ")}${esc(o.title[LANG])}`)
+    : q.potential_offers.includes(o.id) ? note("t2", "local_offer", `${L("אפשר לחסוך: ", "You could save: ")}${esc(o.title[LANG])}`) : "";
   const restricted = d.sign && !d.sign.free && d.operator === "ahuzot", op = OPERATOR[d.operator] ?? d.operator;
-  const dur = $("#dur").selectedOptions[0]?.text ?? `${q.duration_minutes} ${L("דק׳", "min")}`;
   const ms = subOf() && d.subscriptions?.filter((s) => s.type === subOf()).sort((a, b) => monthly(a) - monthly(b))[0]; // pass mode: the pass is the headline
-  const subBoard = ms && `<div class="board ${subTier(monthly(ms))}"><div class="board-price" dir="ltr">${ils(monthly(ms))}</div>
-      <div class="board-when">${SUBNAME[ms.type]}, ${L("לחודש", "per month")}${ms.hours ? `, <span dir="ltr">${esc(ms.hours)}</span>` : ""}</div></div>`;
+  const live = liveOf(d) ? `<span class="now ${liveOf(d)}-c" title="${L("עודכן ב-", "Updated at ")}${esc(d.live.updated.slice(11))}">${LIVE[liveOf(d)]}${d.live.free ? L(` (כ-${esc(d.live.free)})`, ` (about ${esc(d.live.free)})`) : ""}, ${esc(d.live.updated.slice(11))}</span>` : "";
+  const end = endDay(q.start, q.duration_minutes), mins = (b) => (Date.parse(b.to + ":00Z") - Date.parse(b.from + ":00Z")) / 6e4;
+  const hero = ms ? `<div class="hero ${subTier(monthly(ms))}"><div class="up"><div class="price" dir="ltr">${ils(monthly(ms))}</div>${live}</div>
+      <p class="per">${SUBNAME[ms.type]}, ${L("לחודש", "per month")}${ms.hours ? `, <span dir="ltr">${esc(ms.hours)}</span>` : ""}</p></div>`
+    : `<div class="hero ${tier(q)}"><div class="up"><div class="price${q.price_ils > 0 && q.price_basis !== "municipal_data_unverified" ? "" : " words"}"${q.price_ils > 0 ? ' dir="ltr"' : ""}>${esc(price(q))}</div>${live}</div>
+      ${q.price_ils == null ? "" : `<p class="per">${L(`מחיר משוער ${forTime(q.duration_minutes)}`, `Estimated price for ${durText(q.duration_minutes)}`)}${state.res && (d.resident_discount_pct || d.resident_tariffs) ? L(", כולל הנחת תושב/ת תל אביב", ", with the Tel Aviv resident discount") : ""}</p>`}
+      <button class="stay" data-when aria-label="${L("שינוי הזמן", "Change the time")}: ${whenText(q.start)}, ${q.start.slice(11)}–${end.slice(11)}"><span class="rail">${(q.breakdown.length ? q.breakdown : [0]).map((b) => `<i style="flex:${b ? mins(b) : 1}"></i>`).join("")}</span>
+        <span><b>${q.start.slice(11)}</b>${whenText(q.start)}</span><span><b>${end.slice(11)}</b>${end.slice(0, 10) === q.start.slice(0, 10) ? "" : whenText(end)}</span></button></div>
+    ${q.app_price_ils != null && state.cp ? `<div class="split"><div>${L("בקופה", "At the gate")}<b dir="ltr">${ils(q.gate_price_ils)}</b></div><div class="on">${L(`באפליקציית ${esc(op)}`, `In the ${esc(op)} app`)}<b dir="ltr">${ils(q.app_price_ils)}</b></div></div>` : ""}
+    ${q.breakdown.length > 1 ? `<div class="card"><table>${q.breakdown.map((b) => `<tr><th scope="row"><bdi dir="ltr">${b.from.slice(11)}–${b.to.slice(11)}</bdi></th><td>${KIND[b.kind]}</td><td>₪${b.price}</td></tr>`).join("")}</table></div>` : ""}`;
   const subRows = (d.subscriptions ?? []).map((s) => `<tr><td>${SUBNAME[s.type]}${s.hours ? ` <span dir="ltr">${esc(s.hours)}</span>` : ""}${s.text ? `<br><small>${esc(s.text)}</small>` : ""}</td>
       <td>${ils(s.price_ils)} ${s.period === "week" ? L("לשבוע", "per week") : L("לחודש", "per month")}</td></tr>`).join("");
-  const subsHtml = subRows ? `<h3>${L("מנויים", "Subscriptions")}</h3><table class="tariff"><tbody>${subRows}</tbody></table>
-      <p class="tariff-note">${d.subscriptions.some((s) => s.source === "city") ? L("המחיר לפי נתוני העירייה וייתכן שאינו עדכני: כדאי לוודא מול החניון.", "Price from city data; it may be out of date: confirm with the lot.") : L("המחיר לפי אתר המפעיל, כולל מע״מ.", "Price from the operator's site, including VAT.")}</p>`
-    : d.operator === "ahuzot" ? `<h3>${L("מנויים", "Subscriptions")}</h3><p class="tariff-note">${L("אחוזות החוף מציעה הסדר מנוי חודשי בחניוניה (על בסיס מקום פנוי). המחיר אינו מפורסם באתר. ", "Ahuzot HaHof offers a monthly subscription at its lots (subject to free space). The price isn't published online. ")}<a href="https://www.ahuzot.co.il/Parking/?ID=7" target="_blank" rel="noopener">${L("לפרטים", "Details")}</a></p>` : "";
-  panel.innerHTML = `
-    <button id="close" class="icon-btn" aria-label="${L("סגירה", "Close")}"><span class="ms">close</span></button>
-    <h2>${esc(d.name)}</h2>
-    <p class="sub">${esc(d.address)}<br>${esc(op)}${d.spaces ? `, ${d.spaces} ${L("מקומות", "spaces")}` : ""}</p>
-    ${subBoard || `<div class="board ${tier(q)}">
-      ${q.price_ils == null ? `<div class="board-price small">${L("לפי השילוט", "Per the sign")}</div>` : `<div class="board-price" dir="ltr">${esc(price(q))}</div>`}
-      <div class="board-when">${whenText(q.start)}, <span dir="ltr">${q.start.slice(11)}–${endOf(q.start, q.duration_minutes)}</span> (${esc(dur)})${state.res && (d.resident_discount_pct || d.resident_tariffs) ? `<br>${L("כולל הנחת תושב/ת ת״א", "Includes Tel Aviv resident discount")}` : ""}</div>
-    </div>
-    ${q.app_price_ils != null && state.cp ? `<div class="split"><div class="${state.cp ? "" : "on"}">${L("בקופה", "At the gate")}<b dir="ltr">${ils(q.gate_price_ils)}</b></div><div class="${state.cp ? "on" : ""}">${L(`באפליקציית ${esc(op)}`, `In the ${esc(op)} app`)}<b dir="ltr">${ils(q.app_price_ils)}</b></div></div>` : ""}
-    <div class="facts">
-      ${liveOf(d) ? `<p><span class="status ${liveOf(d)}" style="display:inline">${LIVE[liveOf(d)]}</span>${d.live.free ? L(` (כ-${d.live.free} מקומות)`, ` (about ${d.live.free} spaces)`) : ""} ${L("עכשיו, עודכן ב-", "now, updated at ")}${esc(d.live.updated.slice(11))}</p>` : ""}
-      ${q.breakdown.length > 1 ? q.breakdown.map((b) => `<p>${b.from.slice(11)}–${b.to.slice(11)}: ${KIND[b.kind]}, ₪${b.price}</p>`).join("") : q.breakdown.map((b) => `<p>${L("תשלום ", "Billing: ")}${KIND[b.kind]}</p>`).join("")}
-    </div>
-    `}
-    ${features(d)}
-    ${d.sign ? `<p class="note${restricted ? " red" : ""}">${esc(d.sign[LANG])}</p>` : ""}
-    ${!q.can_enter ? `<p class="note red">${L("אין כניסה לחניון בשעה הזו.", "No entry to the lot at this time.")}</p>` : !q.open_whole_stay ? `<p class="note red">${L("החניון סגור בחלק מזמן החניה, וייתכן שלא תוכלו לצאת.", "The lot is closed for part of your stay, and you may not be able to leave.")}</p>` : ""}
+  const subsHtml = subRows ? `<h2>${L("מנויים", "Subscriptions")}</h2><div class="rates"><table><tbody>${subRows}</tbody></table></div>
+      <p class="pad muted">${d.subscriptions.some((s) => s.source === "city") ? L("המחיר לפי נתוני העירייה וייתכן שאינו עדכני: כדאי לוודא מול החניון.", "Price from city data; it may be out of date: confirm with the lot.") : L("המחיר לפי אתר המפעיל, כולל מע״מ.", "Price from the operator's site, including VAT.")}</p>`
+    : d.operator === "ahuzot" ? `<h2>${L("מנויים", "Subscriptions")}</h2><p class="pad muted">${L("אחוזות החוף מציעה הסדר מנוי חודשי בחניוניה (על בסיס מקום פנוי). המחיר אינו מפורסם באתר. ", "Ahuzot HaHof offers a monthly subscription at its lots (subject to free space). The price isn't published online. ")}<a href="https://www.ahuzot.co.il/Parking/?ID=7" target="_blank" rel="noopener">${L("לפרטים", "Details")}</a></p>` : "";
+  view("lot", `<bdi>${esc(d.name)}</bdi>`, `${esc(d.address)}<br>${esc(op)}`, `${hero}
+    <div class="go"><m3e-button variant="filled" size="medium" href="${esc(d.links.waze)}" target="_blank" rel="noopener">${icon("navigation", ' slot="icon"')}${L("ניווט ב-Waze", "Navigate with Waze")}</m3e-button>
+      <m3e-icon-button variant="tonal" size="medium" href="${esc(d.links.google_maps)}" target="_blank" rel="noopener" aria-label="${L("ניווט ב-Google Maps", "Navigate with Google Maps")}" title="Google Maps">${icon("map")}</m3e-icon-button>
+      <m3e-icon-button variant="tonal" size="medium" id="share" aria-label="${L("העתקת קישור", "Copy link")}" title="${L("העתקת קישור", "Copy link")}">${icon("link")}</m3e-icon-button></div>
+    ${!q.can_enter ? note("t4", "block", L("אין כניסה לחניון בשעה הזו.", "No entry to the lot at this time.")) : !q.open_whole_stay ? note("t4", "block", L("החניון סגור בחלק מזמן החניה, וייתכן שלא תוכלו לצאת.", "The lot is closed for part of your stay, and you may not be able to leave.")) : ""}
+    ${d.sign ? note(restricted ? "t4" : "", restricted ? "block" : "info", esc(d.sign[LANG])) : ""}
     ${d.offers.map(offer).join("")}
-    <div class="actions">
-      <a class="act primary" href="${esc(d.links.waze)}" target="_blank" rel="noopener"><span class="ms">directions</span>${L("ניווט ב-Waze", "Navigate with Waze")}</a>
-      <a class="act" href="${esc(d.links.google_maps)}" target="_blank" rel="noopener"><span class="ms">map</span>Google Maps</a>
-      <button class="act" id="share"><span class="ms">link</span><span>${L("העתקת קישור", "Copy link")}</span></button>
-    </div>
-    <div id="attach"></div>
+    ${features(d)}
+    ${d.tariffs ? `<h2>${L("תעריף", "Tariff")}</h2><div>${tariffTable(d.tariffs, state.cp && d.app_tariffs)}</div>
+      ${d.grace_minutes ? `<p class="pad muted">${L(`עד ${d.grace_minutes} דקות בחניון: חינם`, `Free for up to ${d.grace_minutes} minutes`)}</p>` : ""}
+      ${d.resident_discount_pct && state.res ? `<p class="pad muted">${d.resident_discount_pct}% ${L("הנחה לתושבי תל אביב-יפו", "discount for Tel Aviv-Yafo residents")}</p>` : ""}
+      ${d.resident_tariffs && state.res ? `<h2>${L("לתושבי תל אביב-יפו", "For Tel Aviv-Yafo residents")}</h2><div>${tariffTable(d.resident_tariffs)}</div>` : ""}
+      ${d.tariff_text ? `<details class="pad"><summary>${L("הנוסח המפורסם", "Published text (Hebrew)")}</summary><pre dir="rtl">${esc(d.tariff_text)}</pre></details>` : ""}`
+    : d.tariff_text ? `<h2>${L("התעריף המפורסם", "Published tariff (Hebrew)")}</h2><pre dir="rtl">${esc(d.tariff_text)}</pre>` : ""}
     ${subsHtml}
-    ${d.tariffs ? `<h3>${L("תעריף", "Tariff")}</h3>${tariffTable(d.tariffs, state.cp && d.app_tariffs)}
-      ${d.grace_minutes ? `<p class="tariff-note">${L(`עד ${d.grace_minutes} דקות בחניון: חינם`, `Free for up to ${d.grace_minutes} minutes`)}</p>` : ""}
-      ${d.resident_discount_pct && state.res ? `<p class="tariff-note">${d.resident_discount_pct}% ${L("הנחה לתושבי תל אביב-יפו", "discount for Tel Aviv-Yafo residents")}</p>` : ""}
-      ${d.resident_tariffs && state.res ? `<h3>${L("לתושבי תל אביב-יפו", "For Tel Aviv-Yafo residents")}</h3>${tariffTable(d.resident_tariffs)}` : ""}
-      ${d.tariff_text ? `<details><summary>${L("הנוסח המפורסם", "Published text (Hebrew)")}</summary><pre>${esc(d.tariff_text)}</pre></details>` : ""}`
-    : d.tariff_text ? `<h3>${L("התעריף המפורסם", "Published tariff (Hebrew)")}</h3><pre>${esc(d.tariff_text)}</pre>` : ""}
-    ${d.hours_text ? `<h3>${L("שעות פעילות", "Opening hours (Hebrew)")}</h3><p>${esc(d.hours_text)}</p>` : ""}
-    ${d.serves ? `<p class="sub">${L("משרת את ", "Serves: ")}${esc(d.serves)}</p>` : ""}
+    ${d.hours_text ? `<h2>${L("שעות פעילות", "Opening hours (Hebrew)")}</h2><p class="pad" dir="rtl">${esc(d.hours_text)}</p>` : ""}
+    ${d.serves ? `<h2>${L("קרוב אל", "Close to (Hebrew)")}</h2><p class="pad" dir="rtl">${esc(d.serves)}</p>` : ""}
+    <div id="attach"></div>
     <p class="fine">${L("המחיר הוא הערכה לפי התעריף שפורסם, והשילוט בחניון קובע. נבדק ב-", "The price is an estimate from the published tariff; the sign at the lot is what counts. Checked ")}${esc(d.verified_at)}.
-      <a href="${esc(d.source_url)}" target="_blank" rel="noopener">${L("למקור", "Source")}</a></p>`;
-  panel.hidden = false; list.hidden = true; panel.dataset.view = "lot";
-  $("#listBtn").setAttribute("aria-pressed", "false");
+      <a href="${esc(d.source_url)}" target="_blank" rel="noopener">${L("למקור", "Source")}</a></p>`, fly ? HALF : undefined);
   drawAttach(d);
-  $("#close").onclick = () => { panel.hidden = true; state.lot = null; sync(); select(null); };
-  $("#share").onclick = () => navigator.clipboard.writeText(location.href).then(() => ($("#share span:last-child").textContent = L("הועתק ✓", "Copied ✓")));
-  if (fly) map.easeTo({ center: [d.lng, d.lat], zoom: Math.max(map.getZoom(), 15), padding: sidePad() });
+  $("#share").onclick = () => navigator.clipboard.writeText(location.href).then(() => toast(L("הקישור הועתק", "Link copied")), () => toast(L("ההעתקה נחסמה. הקישור נמצא בשורת הכתובת.", "Copying was blocked. The link is in the address bar.")));
+  if (fly) map?.easeTo({ center: [d.lng, d.lat], zoom: Math.max(map.getZoom(), 15), padding: sidePad() });
 }
 
 // a lot's rules (same shape as src/engine.ts Rule) as a day ▸ hours ▸ price table; app[i] is the app price of rules[i]
@@ -330,84 +435,92 @@ function tariffTable(rules, app) {
   return Object.values(groups).sort((a, b) => DAYKEYS.indexOf(a[0][0].days[0]) - DAYKEYS.indexOf(b[0][0].days[0])).map((items) => {
     items.sort(([a], [b]) => a.from.localeCompare(b.from));
     const allDay = items.length === 1 && items[0][0].from === items[0][0].to; // nothing to split by hour
-    return `<table class="tariff"><caption>${daysText(items[0][0].days)}</caption>
+    return `<div class="rates"><table><caption>${daysText(items[0][0].days)}</caption>
     ${app ? `<thead><tr><th scope="col"><span class="sr">${L("פריט", "Item")}</span></th><th scope="col">${L("מחיר מלא", "Full price")}</th><th scope="col">${L("באפליקציה", "In the app")}</th></tr></thead>` : ""}
-    ${items.map(([r, a]) => { const ar = a && ruleRows(a); return `<tbody>${allDay ? "" : `<tr><th colspan="3" scope="rowgroup" dir="ltr">${r.from === r.to ? L("כל היום", "All day") : `${r.from}–${r.to}`}</th></tr>`}
+    ${items.map(([r, a]) => { const ar = a && ruleRows(a); return `<tbody>${allDay ? "" : `<tr><th colspan="3" scope="rowgroup">${r.from === r.to ? L("כל היום", "All day") : `<bdi dir="ltr">${r.from}–${r.to}</bdi>`}</th></tr>`}
       ${ruleRows(r).map(([t, p], i) => `<tr><td>${t}</td><td>${ils(p)}</td>${ar ? `<td class="app">${ils(ar[i]?.[1])}</td>` : ""}</tr>`).join("")}</tbody>`; }).join("")}
-  </table>`;
+  </table></div>`;
   }).join("");
 }
 
-// keep the focused point visible beside the sheet (right side on desktop, bottom sheet on mobile)
+// keep the focused point visible beside the pane, or above the half-open sheet
 const sidePad = () => {
   const top = $("#bar").offsetHeight;
-  return innerWidth > 700 ? { top, [EN ? "left" : "right"]: 424, bottom: 0 } : { top, bottom: innerHeight * 0.62, left: 0, right: 0 };
+  return wide.matches ? { top, bottom: 0, [EN ? "left" : "right"]: pane.offsetWidth + 16, [EN ? "right" : "left"]: 0 } : { top, bottom: innerHeight * 0.52, left: 0, right: 0 };
 };
 
 function goTo(c) {
-  state.center = c;
+  state.center = c; state.shown = 0; state.best = state.street = null; // the last place's picks
   pin?.remove();
-  pin = new Marker({ color: "#ea4335" }).setLngLat([c.lng, c.lat]).addTo(map);
-  showList();
-  map.flyTo({ center: [c.lng, c.lat], zoom: 15, padding: sidePad() });
+  if (map) {
+    const el = Object.assign(document.createElement("div"), { className: "dest-at", innerHTML: `<div class="dest">${icon("place", " filled")}</div>` });
+    pin = new Marker({ element: el, anchor: "bottom" }).setLngLat([c.lng, c.lat]).addTo(map);
+    map.flyTo({ center: [c.lng, c.lat], zoom: 15, padding: sidePad() });
+  }
+  state.lot = null; sync(); select(null);
+  state.results = [];
+  showList(HALF);
   load();
 }
 
-// --- controls
+// --- search
+$(".end").addEventListener("click", (e) => e.stopPropagation()); // else the bar takes a tap on its buttons as a tap on the text box
 $("#search").addEventListener("submit", async (e) => {
   e.preventDefault();
   const q = $("#q").value.trim();
-  if (!q) return;
-  const { candidates = [], error } = await (await fetch(`/api/places?q=${encodeURIComponent(q)}`)).json().catch(() => ({ error: true }));
-  if (!candidates.length) { $("#q").setCustomValidity(error ? L("שירות החיפוש לא זמין כרגע. נסו שוב בעוד רגע.", "Search is unavailable right now. Try again in a moment.") : L("לא נמצא. נסו שם מקום, או רחוב ומספר בית.", "Not found. Try a place name, or a street and house number.")); $("#q").reportValidity(); return; }
+  if (!q) return $("#q").focus();
+  $("#q").blur();
+  const { candidates = [], error } = await fetch(`/api/places?q=${encodeURIComponent(q)}`).then((r) => r.json()).catch(() => ({ error: true }));
+  if (!candidates.length) return toast(error ? L("החיפוש לא זמין כרגע. נסו שוב בעוד רגע.", "Search is unavailable right now. Try again in a moment.") : L("לא נמצא. נסו שם מקום, או רחוב ומספר בית.", "Not found. Try a place name, or a street and house number."));
   state.alts = candidates.slice(1);
   goTo(candidates[0]);
 });
-$("#q").addEventListener("input", () => $("#q").setCustomValidity(""));
+
+// --- time: now or an entry time, and how long. The prices on the map follow every tap
 // when: "" = now, else Jerusalem wall clock "YYYY-MM-DDTHH:MM"
 const STEP = 15 * 6e4;
 const dateFmt = new Intl.DateTimeFormat(L("he-IL", "en-GB"), { timeZone: "UTC", weekday: "short", day: "numeric", month: "short" });
-function showWhen() {
-  $("#mode").value = state.when ? "at" : "now";
-  $("#mode").closest(".chip").hidden = !!subOf(); // a pass has no entry time
-  $("#at").hidden = !state.when || !!subOf();
-  if (!state.when) return;
-  $("#timeTxt").textContent = state.when.slice(11);
-  $("#dateTxt").textContent = dateFmt.format(Date.parse(state.when + ":00Z"));
-}
-const setWhen = (v) => { state.when = v; showWhen(); sync(); load(); };
-$("#mode").addEventListener("change", (e) => setWhen(e.target.value === "now" ? "" : fmt(Math.ceil(jlmNow() / STEP) * STEP)));
-// time arrows snap to the quarter hour (21:40 ▸ 21:45), date arrows keep the time
-document.querySelectorAll("[data-step]").forEach((b) => b.addEventListener("click", () => {
-  const t = Date.parse(state.when + ":00Z"), d = +b.dataset.step;
-  setWhen(fmt(b.dataset.unit === "date" ? t + d * DAY : Math[d > 0 ? "floor" : "ceil"](t / STEP) * STEP + d * STEP));
-}));
-
-// Popups for the time and date chips, as in Google Maps' "leave at": a list of half-hour slots
-// (21:40 highlights 21:30) and a Sunday-first month calendar. Each opens under its chip, inside the screen.
-const place = (pop, chip) => {
-  const r = chip.getBoundingClientRect(), w = pop.offsetWidth;
-  pop.style.top = `${r.bottom + 6}px`;
-  pop.style.left = `${Math.min(Math.max(8, EN ? r.left : r.right - w), innerWidth - w - 8)}px`;
-};
 const SLOTS = Array.from({ length: 48 }, (_, i) => `${String(i >> 1).padStart(2, "0")}:${i % 2 ? "30" : "00"}`);
-const timePop = $("#timePop"), datePop = $("#datePop");
-timePop.addEventListener("beforetoggle", (e) => {
-  if (e.newState !== "open") return;
-  const cur = SLOTS.findLast((s) => s <= state.when.slice(11));
-  timePop.innerHTML = SLOTS.map((s) => `<button type="button" data-time="${s}"${s === cur ? ' aria-pressed="true"' : ""}>${s}</button>`).join("");
-});
-timePop.addEventListener("toggle", (e) => {
-  if (e.newState !== "open") return;
-  place(timePop, $("#timeBtn").closest(".chip"));
-  const sel = timePop.querySelector("[aria-pressed]");
-  timePop.scrollTop = sel.offsetTop - (timePop.clientHeight - sel.offsetHeight) / 2;
-  sel.focus({ preventScroll: true });
-});
-timePop.addEventListener("click", (e) => {
-  const b = e.target.closest("[data-time]");
-  if (b) { timePop.hidePopover(); setWhen(state.when.slice(0, 11) + b.dataset.time); }
-});
+function showWhen() {
+  const day = state.when.slice(0, 10), today = fmt(jlmNow()).slice(0, 10), tomorrow = fmt(jlmNow() + DAY).slice(0, 10);
+  $("#whenTxt").textContent = subOf() ? SUBNAME[subOf()] : `${!state.when ? L("עכשיו", "Now") : `${day === today ? L("היום", "Today") : day === tomorrow ? L("מחר", "Tomorrow") : dateFmt.format(Date.parse(state.when + ":00Z"))} ${state.when.slice(11)}`}, ${durText(state.dur)}`;
+}
+const setWhen = (v) => { state.when = v; showWhen(); if (state.view === "when") drawAt(); sync(); load(); };
+const setDur = (v) => { state.dur = v; showWhen(); if (state.view === "when") drawAt(); sync(); load(); };
+const roundNow = () => fmt(Math.ceil(jlmNow() / STEP) * STEP);
+function showTime() {
+  const chip = (v, t) => `<m3e-filter-chip value="${esc(v)}"${state.dur === v ? " selected" : ""}>${t}</m3e-filter-chip>`;
+  const stays = [...Object.keys(DUR), ...(DUR[state.dur] || subOf() ? [] : [state.dur])];
+  view("when", L("מתי חונים?", "When are you parking?"), L("המחירים על המפה מתעדכנים מיד", "Prices on the map update as you choose"), `
+    <div class="card"><m3e-segmented-button id="mode"><m3e-button-segment value="now"${state.when ? "" : " checked"}>${L("נכנסים עכשיו", "Entering now")}</m3e-button-segment><m3e-button-segment value="at"${state.when ? " checked" : ""}>${L("בזמן אחר", "Another time")}</m3e-button-segment></m3e-segmented-button>
+      <div id="at" hidden><div class="clock" style="margin-top:16px">${iconBtn("remove", L("רבע שעה קודם", "15 minutes earlier"), 'variant="tonal" data-step="-1"')}<output id="time" dir="ltr"></output>${iconBtn("add", L("רבע שעה אחרי", "15 minutes later"), 'variant="tonal" data-step="1"')}</div>
+        <div class="slots" id="slots" role="group" aria-label="${L("שעת כניסה", "Entry time")}"></div></div></div>
+    <div class="card"><p style="margin-bottom:12px;font-size:16px;font-weight:500">${L("לכמה זמן?", "For how long?")}</p><m3e-filter-chip-set id="dur" aria-label="${L("משך החניה", "Parking duration")}">${stays.map((k) => chip(k, durText(k))).join("")}</m3e-filter-chip-set>
+      <p class="sub" style="margin:16px 0 8px">${L("או מנוי חודשי, במקום חניה חד-פעמית", "Or a monthly subscription instead of one stay")}</p><m3e-filter-chip-set id="pass" aria-label="${L("מנוי חודשי", "Monthly subscription")}">${["night", "full"].map((k) => chip(k, SUBNAME[k])).join("")}</m3e-filter-chip-set></div>
+    <div class="card" id="calBox" hidden></div>`, HALF);
+  drawAt(true);
+  $("#mode").addEventListener("change", () => setWhen($("#mode").selected?.[0]?.value === "at" ? state.when || roundNow() : ""));
+  for (const id of ["#dur", "#pass"]) $(id).addEventListener("change", () => {
+    const v = $(id).selected?.[0]?.value;
+    if (v) setDur(v); // the other set lets go in drawAt
+    else if (id === "#pass") setDur("120");
+    else drawAt(); // a stay always has a length: a tap on the chosen one keeps it
+  });
+}
+// the parts of the time view that follow state.when and state.dur
+function drawAt(centre = false) {
+  document.querySelectorAll("#dur m3e-filter-chip, #pass m3e-filter-chip").forEach((c) => (c.selected = c.getAttribute("value") === state.dur));
+  $("#mode").closest(".card").hidden = !!subOf(); // a pass has no entry time
+  $("#at").hidden = $("#calBox").hidden = !state.when || !!subOf();
+  if ($("#at").hidden) return;
+  const t = state.when.slice(11), cur = SLOTS.findLast((s) => s <= t), was = $("#slots").scrollLeft;
+  $("#time").textContent = t;
+  $("#slots").innerHTML = SLOTS.map((s) => `<button type="button" class="tok" data-time="${s}" aria-pressed="${s === cur}">${s}</button>`).join("");
+  $("#slots").scrollLeft = was;
+  if (centre || !was) { const b = $("#slots [aria-pressed=true]"), box = $("#slots").getBoundingClientRect(), r = b.getBoundingClientRect(); $("#slots").scrollLeft += r.left + r.width / 2 - box.left - box.width / 2; }
+  calMonth = Date.parse(state.when.slice(0, 8) + "01T00:00:00Z");
+  drawCal();
+}
 
 const monthFmt = new Intl.DateTimeFormat(L("he-IL", "en-GB"), { timeZone: "UTC", month: "long", year: "numeric" });
 const wdFmt = new Intl.DateTimeFormat(L("he-IL", "en-GB"), { timeZone: "UTC", weekday: "short" });
@@ -417,39 +530,15 @@ function drawCal() {
   const first = new Date(calMonth), start = calMonth - first.getUTCDay() * DAY; // 6 weeks from the Sunday on or before the 1st
   const sel = state.when.slice(0, 10), today = fmt(jlmNow()).slice(0, 10);
   const days = Array.from({ length: 42 }, (_, i) => start + i * DAY);
-  datePop.innerHTML = `<div class="cal-head">
-    <button type="button" class="arr" data-month="-1" aria-label="${L("חודש קודם", "Previous month")}"><span class="ms">chevron_right</span></button>
+  $("#calBox").innerHTML = `<div class="cal-head">
+    ${iconBtn(EN ? "chevron_left" : "chevron_right", L("חודש קודם", "Previous month"), 'data-month="-1"')}
     <span>${monthFmt.format(calMonth)}</span>
-    <button type="button" class="arr" data-month="1" aria-label="${L("חודש הבא", "Next month")}"><span class="ms">chevron_left</span></button>
+    ${iconBtn(EN ? "chevron_right" : "chevron_left", L("חודש הבא", "Next month"), 'data-month="1"')}
   </div><div class="cal">${days.slice(0, 7).map((d) => `<span aria-hidden="true">${wdFmt.format(d)}</span>`).join("")}${days.map((d) => {
     const iso = fmt(d).slice(0, 10), cls = [new Date(d).getUTCMonth() !== first.getUTCMonth() && "out", iso === today && "today"].filter(Boolean).join(" ");
     return `<button type="button" data-day="${iso}"${cls ? ` class="${cls}"` : ""} aria-label="${dayFmt.format(d)}"${iso === sel ? ' aria-pressed="true"' : ""}>${new Date(d).getUTCDate()}</button>`;
   }).join("")}</div>`;
 }
-datePop.addEventListener("beforetoggle", (e) => {
-  if (e.newState !== "open") return;
-  const t = new Date(Date.parse(state.when + ":00Z"));
-  calMonth = Date.UTC(t.getUTCFullYear(), t.getUTCMonth(), 1);
-  drawCal();
-});
-datePop.addEventListener("toggle", (e) => {
-  if (e.newState !== "open") return;
-  place(datePop, $("#dateBtn").closest(".chip"));
-  datePop.querySelector("[aria-pressed]")?.focus();
-});
-datePop.addEventListener("click", (e) => {
-  const m = e.target.closest("[data-month]"), d = e.target.closest("[data-day]");
-  if (m) {
-    const t = new Date(calMonth);
-    calMonth = Date.UTC(t.getUTCFullYear(), t.getUTCMonth() + +m.dataset.month, 1);
-    drawCal();
-    datePop.querySelector(`[data-month="${m.dataset.month}"]`).focus(); // the redraw replaced the button
-  } else if (d) { datePop.hidePopover(); setWhen(d.dataset.day + state.when.slice(10)); }
-});
-$("#dur").addEventListener("change", (e) => { state.dur = e.target.value; showWhen(); sync(); load(); });
-for (const k of ["ev", "cov"]) $("#" + k).addEventListener("change", (e) => { state[k] = e.target.checked; sync(); load(); });
-$("#listBtn").addEventListener("click", () => (list.hidden ? showList() : ((list.hidden = true), $("#listBtn").setAttribute("aria-pressed", "false"))));
-new ResizeObserver(() => document.documentElement.style.setProperty("--bar-h", `${$("#bar").offsetHeight}px`)).observe($("#bar"));
 
 // --- account: favorite places (נקודות ציון), each with its own favorite lots
 let me = null, favs = [];
@@ -461,8 +550,8 @@ async function api(path, method = "GET", body) {
 }
 async function loadMe() {
   me = (await api("/api/me").catch(() => ({}))).user ?? null;
-  favs = me ? (await api("/api/favorites")).favorites : [];
-  $("#meBtn").classList.toggle("on", !!me);
+  favs = me ? (await api("/api/favorites").catch(() => ({}))).favorites ?? [] : [];
+  $("#meBtn m3e-icon").filled = !!me;
 }
 const savedPlace = (c) => favs.find((f) => f.lat === c.lat && f.lng === c.lng);
 async function addPlace(c, label = c.label) {
@@ -474,128 +563,138 @@ async function addPlace(c, label = c.label) {
 // lot details: tick the places this lot is a favorite for
 function drawAttach(d) {
   const box = $("#attach");
-  box.innerHTML = `<h3>${L("חניון מועדף ליד", "Favorite lot near")}</h3>` + (!me ? `<button class="save" id="signin">${L("התחברו כדי לשמור חניונים מועדפים", "Sign in to save favorite lots")}</button>`
-    : !favs.length ? `<p class="sub">${L(`עוד אין לכם נקודות ציון. חפשו מקום ולחצו "שמירה כנקודת ציון".`, `You have no saved places yet. Search for a place and press "Save as a place".`)}</p>`
-    : `<div class="attach">${favs.map((f) => `<label class="chip tog"><input type="checkbox" data-attach="${f.id}"${f.lots.some((l) => l.lot_id === d.id) ? " checked" : ""}><span class="ms">place</span>${esc(f.label)}</label>`).join("")}</div>`);
+  box.innerHTML = `<h2>${L("חניון מועדף ליד", "Favorite lot near")}</h2><div class="pad">` + (!me ? `<button class="link" id="signin">${L("התחברו כדי לשמור חניונים מועדפים", "Sign in to save favorite lots")}</button>`
+    : !favs.length ? `<p class="sub">${L("עוד אין לכם מקומות שמורים. חפשו מקום ולחצו „שמירת המקום”.", "You have no saved places yet. Search for a place and press “Save this place”.")}</p>`
+    : `<m3e-filter-chip-set multi id="near">${favs.map((f) => `<m3e-filter-chip data-attach="${f.id}"${f.lots.some((l) => l.lot_id === d.id) ? " selected" : ""}>${icon("place", ' slot="icon"')}${esc(f.label)}</m3e-filter-chip>`).join("")}</m3e-filter-chip-set>`) + "</div>";
   box.onclick = (e) => e.target.closest("#signin") && showAccount();
-  box.onchange = (e) => {
-    const id = e.target.dataset.attach, on = e.target.checked;
+  $("#near")?.addEventListener("change", () => $("#near").querySelectorAll("m3e-filter-chip").forEach((chip) => { // the event names the set, not the chip
+    const id = chip.dataset.attach, on = chip.selected;
+    if (on === favs.find((f) => String(f.id) === id).lots.some((l) => l.lot_id === d.id)) return;
     (on ? api(`/api/favorites/${id}/lots`, "POST", { lot_id: d.id }) : api(`/api/favorites/${id}/lots/${encodeURIComponent(d.id)}`, "DELETE"))
-      .then(loadMe, () => (e.target.checked = !on));
-  };
+      .then(loadMe, () => { chip.selected = !on; toast(L("השמירה נכשלה. נסו שוב.", "Couldn't save. Try again.")); });
+  }));
 }
 
 const AUTH_ERR = { 401: L("שם משתמש או סיסמה שגויים.", "Wrong username or password."), 409: L("שם המשתמש הזה תפוס.", "That username is taken.") };
+const field = (label, attrs) => `<m3e-form-field variant="outlined" hide-required-marker><label slot="label" for="f-${attrs.name}">${label}</label><input id="f-${attrs.name}" ${Object.entries(attrs).map(([k, v]) => `${k}="${esc(v)}"`).join(" ")} required></m3e-form-field>`;
 function showAccount(msg = "") {
   state.lot = null; sync(); select(null);
-  panel.innerHTML = `<button id="close" class="icon-btn" aria-label="${L("סגירה", "Close")}"><span class="ms">close</span></button>` + (me ? `
-    <h2>${L("שלום, ", "Hello, ")}${esc(me.username)}</h2>
-    <h3>${L("נקודות הציון שלי", "My places")}</h3>
-    ${favs.length ? `<ol class="favs">${favs.map((f, i) => `<li>
-      <div class="row">
-        <button class="go" data-place="${i}"><span class="ms">place</span>${esc(f.label)}</button>
-        <button class="icon-btn" data-rename="${i}" aria-label="${esc(L(`שינוי השם של ${f.label}`, `Rename ${f.label}`))}" title="${L("שינוי שם", "Rename")}"><span class="ms">edit</span></button>
-        <button class="icon-btn" data-del="${i}" aria-label="${esc(L(`מחיקת ${f.label}`, `Delete ${f.label}`))}" title="${L("מחיקה", "Delete")}"><span class="ms">delete</span></button>
-      </div>
-      ${f.lots.length ? `<ul class="lots">${f.lots.map((l) => `<li class="lot">
-        <button class="go" data-lot="${esc(l.lot_id)}"><span class="ms">local_parking</span>${esc(l.name)}</button>
-        <button class="icon-btn" data-unpin="${i}" data-lot-id="${esc(l.lot_id)}" aria-label="${esc(L(`הסרת ${l.name} מ${f.label}`, `Remove ${l.name} from ${f.label}`))}"><span class="ms">close</span></button></li>`).join("")}</ul>`
-        : `<p class="hint">${L(`אין עדיין חניונים מועדפים. פתחו חניון וסמנו את "${esc(f.label)}".`, `No favorite lots yet. Open a lot and tick "${esc(f.label)}".`)}</p>`}
-    </li>`).join("")}</ol>` : `<p class="sub">${L("עוד אין לכם נקודות ציון. הוסיפו כתובת, למשל הבית או העבודה.", "You have no saved places yet. Add an address, such as home or work.")}</p>`}
-    <form class="add" id="addPlace">
-      <input name="q" required placeholder="${L("כתובת או מקום, למשל דיזנגוף 50", "Address or place, e.g. Dizengoff 50")}" aria-label="${L("הוספת נקודת ציון: כתובת או מקום", "Add a place: address or place name")}">
-      <button class="btn primary"><span class="ms">add</span>${L("הוספה", "Add")}</button>
-    </form>
-    <p class="note red" id="err" hidden></p>
-    <div class="btns"><button class="btn" id="logout"><span class="ms">logout</span>${L("התנתקות", "Sign out")}</button></div>` : `
-    <h2>${L("החשבון שלי", "My account")}</h2>
-    <p class="sub">${esc(msg || L("התחברו כדי לשמור נקודות ציון וחניונים מועדפים לכל אחת.", "Sign in to save places, and favorite lots for each."))}</p>
-    <form class="form" id="auth">
-      <label>${L("שם משתמש", "Username")}<input name="username" required minlength="3" maxlength="32" pattern="[\\p{L}\\p{N}_.\\-]+" title="${L("אותיות, ספרות, _ . -", "Letters, digits, _ . -")}" autocomplete="username"></label>
-      <label>${L("סיסמה", "Password")}<input name="password" type="password" required minlength="8" maxlength="200" autocomplete="current-password"></label>
-      <p class="note red" id="err" hidden></p>
-      <div class="btns"><button class="btn primary" value="login">${L("התחברות", "Sign in")}</button><button class="btn" value="register">${L("הרשמה", "Register")}</button></div>
-    </form>`);
-  panel.hidden = false; list.hidden = true; panel.dataset.view = "me";
-  $("#listBtn").setAttribute("aria-pressed", "false");
-  const fail = (text) => Object.assign($("#err"), { hidden: false, textContent: text });
-  $("#close").onclick = () => (panel.hidden = true);
-  $("#logout")?.addEventListener("click", async () => { await api("/api/auth/logout", "POST"); await loadMe(); showAccount(); });
-  $("#auth")?.addEventListener("submit", async (e) => {
+  if (!me) {
+    view("me", L("החשבון שלי", "My account"), esc(msg || L("התחברו כדי לשמור מקומות, ולכל מקום את החניונים שאתם אוהבים.", "Sign in to save places, and the lots you like for each.")), `
+      <form class="card" id="auth">${field(L("שם משתמש", "Username"), { name: "username", minlength: 3, maxlength: 32, pattern: "[\\p{L}\\p{N}_.\\-]+", title: L("אותיות, ספרות, _ . -", "Letters, digits, _ . -"), autocomplete: "username" })}
+        ${field(L("סיסמה", "Password"), { name: "password", type: "password", minlength: 8, maxlength: 200, autocomplete: "current-password" })}
+        <div id="err"></div><div class="row"><m3e-button variant="filled" type="submit">${L("התחברות", "Sign in")}</m3e-button><m3e-button variant="text" id="register">${L("הרשמה", "Register")}</m3e-button></div></form>`, HALF);
+    const send = async (path) => {
+      const f = $("#auth");
+      if (!f.reportValidity()) return;
+      try { await api(`/api/auth/${path}`, "POST", Object.fromEntries(new FormData(f))); await loadMe(); showAccount(); }
+      catch (err) { $("#err").innerHTML = note("t4", "warning", AUTH_ERR[err.status] ?? L("משהו השתבש. נסו שוב.", "Something went wrong. Try again.")); }
+    };
+    $("#auth").addEventListener("submit", (e) => { e.preventDefault(); send("login"); });
+    $("#register").addEventListener("click", () => send("register"));
+    return;
+  }
+  view("me", `${L("שלום, ", "Hello, ")}${esc(me.username)}`, favs.length ? L("המקומות שלכם, והחניונים המועדפים ליד כל אחד", "Your places, and your favorite lots near each") : L("הוסיפו כתובת, למשל הבית או העבודה", "Add an address, such as home or work"), `
+    ${favs.map((f, i) => `<div class="card group"><div class="fav"><button class="link" data-place="${i}">${icon("place", " filled")}${esc(f.label)}</button>
+      ${iconBtn("edit", L(`שינוי השם של ${f.label}`, `Rename ${f.label}`), `data-rename="${i}"`)}${iconBtn("delete", L(`מחיקת ${f.label}`, `Delete ${f.label}`), `data-del="${i}"`)}</div>
+      ${f.lots.length ? f.lots.map((l) => `<div class="fav lot"><button class="link" data-lot="${esc(l.lot_id)}">${esc(l.name)}</button>${iconBtn("close", L(`הסרת ${l.name} מ${f.label}`, `Remove ${l.name} from ${f.label}`), `data-unpin="${i}" data-lot-id="${esc(l.lot_id)}"`)}</div>`).join("")
+        : `<p class="sub" style="padding:0 36px 12px">${L("עוד אין כאן חניון מועדף. פתחו חניון וסמנו בו את המקום הזה.", "No favorite lot here yet. Open a lot and tick this place in it.")}</p>`}</div>`).join("")}
+    <form class="card" id="addPlace">${field(L("כתובת או מקום", "Address or place"), { name: "q", placeholder: L("דיזנגוף 50", "Dizengoff 50") })}<div id="err"></div>
+      <m3e-button variant="tonal" type="submit">${icon("add", ' slot="icon"')}${L("הוספת מקום", "Add place")}</m3e-button></form>
+    <m3e-button variant="text" id="logout">${icon("logout", ' slot="icon"')}${L("התנתקות", "Sign out")}</m3e-button>`, HALF);
+  $("#logout").addEventListener("click", async () => { await api("/api/auth/logout", "POST"); await loadMe(); showAccount(); });
+  $("#addPlace").addEventListener("submit", async (e) => {
     e.preventDefault();
-    try { await api(`/api/auth/${e.submitter.value}`, "POST", Object.fromEntries(new FormData(e.target))); await loadMe(); showAccount(); }
-    catch (err) { fail(AUTH_ERR[err.status] ?? L("משהו השתבש. נסו שוב.", "Something went wrong. Try again.")); }
-  });
-  $("#addPlace")?.addEventListener("submit", async (e) => {
-    e.preventDefault();
-    const q = e.target.q.value.trim();
+    const q = $("#f-q").value.trim();
     const { candidates = [] } = await api(`/api/places?q=${encodeURIComponent(q)}`).catch(() => ({}));
-    if (!candidates.length) return fail(L("לא נמצא. נסו שם מקום, או רחוב ומספר בית.", "Not found. Try a place name, or a street and house number."));
+    if (!candidates.length) return ($("#err").innerHTML = note("t4", "warning", L("לא נמצא. נסו שם מקום, או רחוב ומספר בית.", "Not found. Try a place name, or a street and house number.")));
     await addPlace(candidates[0], q); // named as typed; rename any time
     showAccount();
   });
 }
-panel.addEventListener("click", async (e) => {
-  const t = (k) => e.target.closest(`[data-${k}]`)?.dataset;
-  const f = (k) => favs[+t(k)[k]];
-  if (t("place")) { state.alts = []; const p = f("place"); goTo({ label: p.label, lat: p.lat, lng: p.lng }); }
-  if (t("lot")) openLot(t("lot").lot);
-  if (t("rename")) {
-    const name = prompt(L("שם חדש לנקודת הציון", "New name for this place"), f("rename").label)?.trim();
-    if (name) { await api(`/api/favorites/${f("rename").id}`, "PATCH", { label: name }); await loadMe(); showAccount(); }
-  }
-  if (t("del") && confirm(L(`למחוק את "${f("del").label}" ואת החניונים ששמרתם לידה?`, `Delete "${f("del").label}" and the lots you saved for it?`))) { await api(`/api/favorites/${f("del").id}`, "DELETE"); await loadMe(); showAccount(); }
-  if (t("unpin")) { await api(`/api/favorites/${f("unpin").id}/lots/${encodeURIComponent(t("unpin").lotId)}`, "DELETE"); await loadMe(); showAccount(); }
-});
+
 // --- my settings: discounts and car, saved in this browser; prices, lots and the street card follow them
 const PREFS = ["res", "zone", "cp", "bus", "h", "acc", "moto", "walk"], ZONES = [1, 2, 4, 6, 7, 9, 10, 12, 13], HEIGHTS = ["1.8", "1.9", "2", "2.1", "2.2"];
 function setLabel() {
   const parts = [state.zone ? `${L("אזור", "Zone")} ${state.zone}` : state.res && L("תושב/ת", "Resident"), state.cp && L("סנטרל פארק", "Central Park"),
     state.bus && L("פנגו + אוטובוס", "Pango + bus"), state.h && L(`עד ${(+state.h).toFixed(1)} מ׳`, `≤ ${(+state.h).toFixed(1)} m`), state.acc && L("תג נכה", "Disabled badge"), state.moto && L("אופנוע", "Motorcycle"),
     state.walk === "far" && L("הולך/ת רחוק", "Walks far"), state.walk === "near" && L("חונה קרוב", "Parks close")].filter(Boolean);
-  $("#setTxt").textContent = parts.length ? parts.join(" · ") : L("ההגדרות שלי", "My settings");
+  $("#setTxt").textContent = parts.length ? parts.join(", ") : L("ההגדרות שלי", "My settings");
   $("#setBtn").classList.toggle("on", parts.length > 0);
 }
 function showSettings() {
   state.lot = null; sync(); select(null);
-  const opt = (v, t, cur) => `<option value="${v}"${String(cur) === String(v) ? " selected" : ""}>${t}</option>`;
-  const box = (k, icon, t, sub) => `<label><input type="checkbox" name="${k}"${state[k] ? " checked" : ""}${k === "res" && state.zone ? " disabled" : ""}><span class="ms">${icon}</span><span>${t}<small>${sub}</small></span></label>`;
-  panel.innerHTML = `<button id="close" class="icon-btn" aria-label="${L("סגירה", "Close")}"><span class="ms">close</span></button>
-    <h2>${L("ההגדרות שלי", "My settings")}</h2>
-    <p class="sub">${L("המחירים והחניונים מוצגים לפיהן. נשמר בדפדפן הזה.", "Prices and lots are shown for these. Saved in this browser.")}</p>
-    <form class="prefs" id="prefs">
-      <fieldset><legend>${L("ההנחות שלי", "My discounts")}</legend>
-        <label><span class="ms">badge</span><span>${L("תו חניה אזורי", "Residential parking permit")}<small>${L("כחול-לבן חינם באזור התו", "Blue-white parking is free in your zone")}</small></span>
-          <select name="zone">${opt("", L("אין", "None"), state.zone)}${ZONES.map((z) => opt(z, `${L("אזור", "Zone")} ${z}`, state.zone)).join("")}</select></label>
-        ${box("res", "home", L("תושב/ת תל אביב-יפו", "Tel Aviv-Yafo resident"), L("מחיר תושב בחניוני אחוזות החוף", "Resident prices at Ahuzot HaHof lots"))}
-        ${box("cp", "smartphone", L("אפליקציית סנטרל פארק", "Central Park app"), L("מחיר מוזל בחניוני סנטרל פארק", "Lower prices at Central Park lots"))}
-        ${box("bus", "directions_bus", L("פנגו/סלו + אוטובוס", "Pango/Cello + bus"), L("הנחה בחניונים כשנוסעים באוטובוס בת״א באותו יום", "Lot discounts when you ride a Tel Aviv bus the same day"))}
-      </fieldset>
-      <fieldset><legend>${L("הרכב שלי", "My car")}</legend>
-        <label><span class="ms">height</span><span>${L("גובה הרכב", "Car height")}<small>${L("מסתיר חניונים נמוכים יותר", "Hides lots with a lower limit")}</small></span>
-          <select name="h">${opt("", L("לא משנה", "Any"), state.h)}${HEIGHTS.map((h) => opt(h, L(`עד ${(+h).toFixed(1)} מ׳`, `up to ${(+h).toFixed(1)} m`), state.h)).join("")}</select></label>
-        ${box("acc", "accessible", L("תג נכה", "Disabled parking badge"), L("רק חניונים מונגשים", "Only accessible lots"))}
-        ${box("moto", "two_wheeler", L("אופנוע", "Motorcycle"), L("חניות אופנועים ברחוב על המפה", "Street motorcycle bays on the map"))}
-      </fieldset>
-      <fieldset><legend>${L("ההעדפות שלי", "My preferences")}</legend>
-        <label><span class="ms">directions_walk</span><span>${L("הליכה", "Walking")}<small>${L("משפיע על ההמלצה", "Shapes the recommendation")}</small></span>
-          <select name="walk">${opt("far", L("לא אכפת לי ללכת", "Happy to walk far"), state.walk)}${opt("", L("רגיל", "Normal"), state.walk)}${opt("near", L("כמה שיותר קרוב", "As close as possible"), state.walk)}</select></label>
-      </fieldset>
-    </form>`;
-  panel.hidden = false; list.hidden = true; panel.dataset.view = "settings";
-  $("#listBtn").setAttribute("aria-pressed", "false");
-  $("#close").onclick = () => (panel.hidden = true);
-  $("#prefs").addEventListener("change", (e) => {
-    const t = e.target, f = t.form;
-    state[t.name] = t.type === "checkbox" ? t.checked : t.value;
-    if (t.name === "zone") { state.res = f.res.checked = f.res.checked || !!state.zone; f.res.disabled = !!state.zone; } // a permit means a resident
-    try { localStorage.settings = JSON.stringify(Object.fromEntries(PREFS.map((k) => [k, state[k] === true ? "1" : state[k] || ""]))); } catch {}
-    setLabel();
-    t.name === "moto" ? drawMoto() : load();
-  });
+  const line = (k, ic, t, sub) => `<label class="set">${icon(ic)}<span>${t}<small>${sub}</small></span><m3e-switch name="${k}"${state[k] ? " checked" : ""}${k === "res" && state.zone ? " disabled" : ""}></m3e-switch></label>`;
+  const pick = (k, ic, t, sub, opts) => `<div class="set tall">${icon(ic)}<span>${t}<small>${sub}</small></span><m3e-filter-chip-set data-pick="${k}" aria-label="${t}">${opts.map(([v, label]) => `<m3e-filter-chip value="${v}"${String(state[k]) === String(v) ? " selected" : ""}>${label}</m3e-filter-chip>`).join("")}</m3e-filter-chip-set></div>`;
+  view("settings", L("ההגדרות שלי", "My settings"), L("המחירים והחניונים מוצגים לפיהן. נשמר בדפדפן הזה.", "Prices and lots follow these. Saved in this browser."), `
+    <h2>${L("ההנחות שלי", "My discounts")}</h2><div class="card group">
+      ${pick("zone", "badge", L("תו חניה אזורי", "Residential parking permit"), L("כחול-לבן חינם באזור התו", "Blue-white parking is free in your zone"), ZONES.map((z) => [z, z]))}
+      ${line("res", "home", L("תושב/ת תל אביב-יפו", "Tel Aviv-Yafo resident"), L("מחיר תושב בחניוני אחוזות החוף", "Resident prices at Ahuzot HaHof lots"))}
+      ${line("cp", "smartphone", L("אפליקציית סנטרל פארק", "Central Park app"), L("מחיר מוזל בחניוני סנטרל פארק", "Lower prices at Central Park lots"))}
+      ${line("bus", "directions_bus", L("פנגו/סלו + אוטובוס", "Pango/Cello + bus"), L("הנחה בחניונים כשנוסעים באוטובוס בת״א באותו יום", "Lot discounts when you ride a Tel Aviv bus the same day"))}</div>
+    <h2>${L("הרכב שלי", "My car")}</h2><div class="card group">
+      ${pick("h", "height", L("גובה הרכב, במטרים", "Car height, in meters"), L("מסתיר חניונים נמוכים יותר", "Hides lots with a lower limit"), HEIGHTS.map((h) => [h, L(`עד ${(+h).toFixed(1)}`, `up to ${(+h).toFixed(1)}`)]))}
+      ${line("acc", "accessible", L("תג נכה", "Disabled parking badge"), L("רק חניונים מונגשים", "Only accessible lots"))}
+      ${line("moto", "two_wheeler", L("אופנוע", "Motorcycle"), L("חניות אופנועים ברחוב על המפה", "Street motorcycle bays on the map"))}</div>
+    <h2>${L("ההעדפות שלי", "My preferences")}</h2><div class="card group">
+      ${pick("walk", "directions_walk", L("הליכה", "Walking"), L("משפיע על ההמלצה", "Shapes the recommendation"), [["near", L("כמה שיותר קרוב", "As close as possible")], ["", L("רגיל", "Normal")], ["far", L("לא אכפת לי ללכת", "Happy to walk far")]])}</div>`, FULL);
 }
-$("#setBtn").addEventListener("click", () => (panel.hidden || panel.dataset.view !== "settings" ? showSettings() : (panel.hidden = true)));
-$("#meBtn").addEventListener("click", () => (panel.hidden || panel.dataset.view !== "me" ? showAccount() : (panel.hidden = true)));
+vb.addEventListener("change", (e) => {
+  if (state.view !== "settings") return;
+  const set = e.target.closest("[data-pick]"), sw = e.target.closest("m3e-switch"), k = set?.dataset.pick ?? sw?.getAttribute("name");
+  if (!k) return;
+  if (sw) state[k] = sw.checked;
+  else {
+    state[k] = set.selected?.[0]?.getAttribute("value") ?? ""; // nothing chosen = no permit / any height
+    if (k === "walk") set.querySelectorAll("m3e-filter-chip").forEach((c) => (c.selected = c.getAttribute("value") === state.walk)); // walking always has a value
+  }
+  if (k === "zone") { const res = $("m3e-switch[name=res]"); if (state.zone) state.res = res.checked = true; res.disabled = !!state.zone; } // a permit means a resident
+  try { localStorage.settings = JSON.stringify(Object.fromEntries(PREFS.map((x) => [x, state[x] === true ? "1" : state[x] || ""]))); } catch {}
+  setLabel();
+  k === "moto" ? drawMoto() : load();
+});
+
+// --- taps inside the view, whichever it is
+vb.addEventListener("click", async (e) => {
+  const hit = (k) => e.target.closest(`[data-${k}]`)?.dataset, f = (k) => favs[+hit(k)[k]];
+  if (hit("id")) return openLot(hit("id").id);
+  if (hit("lot")) return openLot(hit("lot").lot);
+  if (hit("settings")) return showSettings();
+  if (hit("when")) return showTime();
+  if (hit("time")) return setWhen(state.when.slice(0, 11) + hit("time").time);
+  if (hit("step")) { // snaps to the quarter hour (21:40 ▸ 21:45)
+    const t = Date.parse(state.when + ":00Z"), d = +hit("step").step;
+    $("#slots").scrollLeft = 0; // bring the new hour back to the middle
+    return setWhen(fmt(Math[d > 0 ? "floor" : "ceil"](t / STEP) * STEP + d * STEP));
+  }
+  if (hit("month")) {
+    const t = new Date(calMonth), m = hit("month").month;
+    calMonth = Date.UTC(t.getUTCFullYear(), t.getUTCMonth() + +m, 1);
+    drawCal();
+    return $(`[data-month="${m}"]`).focus(); // the redraw replaced the button
+  }
+  if (hit("day")) { setWhen(hit("day").day + state.when.slice(10)); return $("#calBox [aria-pressed=true]")?.focus(); }
+  if (e.target.closest("#retry")) { state.results = []; failed = false; showList(); return load(); }
+  if (e.target.closest("#savePlace")) return addPlace(state.center).then(() => me && showList(), () => toast(L("השמירה נכשלה. נסו שוב.", "Couldn't save. Try again.")));
+  if (hit("alt")) { const p = state.alts[+hit("alt").alt]; state.alts = [state.center, ...state.alts.filter((x) => x !== p)]; return goTo(p); }
+  if (hit("place")) { state.alts = []; const p = f("place"); return goTo({ label: p.label, lat: p.lat, lng: p.lng }); }
+  if (hit("rename")) {
+    const p = f("rename"), name = await ask(L("שם חדש למקום", "New name for this place"), { value: p.label, ok: L("שמירה", "Save") });
+    if (name) { await api(`/api/favorites/${p.id}`, "PATCH", { label: name }); await loadMe(); showAccount(); }
+  } else if (hit("del")) {
+    const p = f("del"), yes = await ask(L(`למחוק את ${p.label}?`, `Delete ${p.label}?`), { text: L("גם החניונים ששמרתם לידו יימחקו.", "The lots you saved for it will be deleted too."), ok: L("מחיקה", "Delete") });
+    if (yes) { await api(`/api/favorites/${p.id}`, "DELETE"); await loadMe(); showAccount(); }
+  } else if (hit("unpin")) { await api(`/api/favorites/${f("unpin").id}/lots/${encodeURIComponent(hit("unpin").lotId)}`, "DELETE"); await loadMe(); showAccount(); }
+});
+const toggle = (name, open) => () => (state.view === name && (wide.matches || sheet.offsetHeight > 160) ? closeView() : open());
+$("#whenBtn").addEventListener("click", toggle("when", showTime));
+$("#setBtn").addEventListener("click", toggle("settings", showSettings));
+$("#meBtn").addEventListener("click", toggle("me", () => showAccount()));
+$("#only").addEventListener("change", () => {
+  const on = $("#only").selected.map((c) => c.getAttribute("value"));
+  state.ev = on.includes("ev"); state.cov = on.includes("cov"); state.shown = 0;
+  sync(); load();
+});
 
 // language: reload with the other one, so every view is rebuilt from the same code path
 $("#langBtn").addEventListener("click", () => {
@@ -608,9 +707,9 @@ $("#langBtn").addEventListener("click", () => {
 
 // --- init from URL (deep links from the MCP land here)
 showWhen();
-$("#dur").value = [...$("#dur").options].some((o) => o.value === state.dur) ? state.dur : ($("#dur").add(new Option(`${state.dur} ${L("דק׳", "min")}`, state.dur)), state.dur);
-for (const k of ["ev", "cov"]) $("#" + k).checked = state[k];
 setLabel();
-state.moto && drawMoto();
+document.querySelectorAll("#only m3e-filter-chip").forEach((c) => (c.selected = state[c.getAttribute("value")]));
+showList(PEEK);
+dock();
 load();
 loadMe().then(() => state.lot && openLot(state.lot)); // after loadMe: the lot card shows the user's places
