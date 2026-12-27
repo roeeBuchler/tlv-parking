@@ -1,6 +1,7 @@
 // Live occupancy. A Cloudflare cron (wrangler.jsonc, every 5 min) reads each source once and stores it in D1; searches only
 // read D1, so no visitor waits for a source and no deploy can overwrite fresh data. .github/workflows/live.yml writes the
 // same table now and then, as a backup in case a source refuses Cloudflare.
+import lotsJson from "../data/lots.json" with { type: "json" };
 import { fmtLocal, localNow, MIN } from "./engine.ts";
 import { UA } from "./places.ts";
 
@@ -31,8 +32,30 @@ export async function cityStatus(tries = 3, pause = 12_000): Promise<CityRow[]> 
   return cityStatus(tries - 1, pause);
 }
 
+// Central Park: its public list page carries a free-space count for every lot, so all of them cost one request per run.
+// Their page is cached for up to 5 minutes, and a lot's own page can show a slightly higher count: call the number approximate.
+export const CENTRAL_PARK = "https://centralpark.co.il/he/parking";
+// ponytail: hand-set cutoff for "few": 10 spaces or 10% of the lot, whichever is more
+export const centralParkLive = (html: string, spaces: Record<string, number | undefined>, updated: string): LiveMap =>
+  Object.fromEntries([...html.matchAll(/\\"id\\":(\d+),\\"name\\":\\"[^{}]*?\\"freeParkingNumber\\":(-?\d+)/g)].map(([, id, n]) => {
+    const key = `centralpark-${id}`, free = Math.max(0, +n);
+    return [key, { status: !free ? "full" : free <= Math.max(10, (spaces[key] ?? 0) * 0.1) ? "few" : "free", updated, free }];
+  }).filter(([key]) => (key as string) in spaces));
+async function centralPark(): Promise<LiveMap> {
+  const get = () => fetch(CENTRAL_PARK, { headers: { "user-agent": UA }, signal: AbortSignal.timeout(15_000) });
+  let r = await get();
+  // their cache answers with an old copy once and refreshes behind it: ask again for the new one
+  if (r.headers.get("x-nextjs-cache") === "STALE") { await r.body?.cancel(); await wait(5000); r = await get(); }
+  if (!r.ok) throw new Error(`HTTP ${r.status}`);
+  const spaces = Object.fromEntries((lotsJson as { id: string; operator: string; spaces?: number }[]).filter((l) => l.operator === "centralpark").map((l) => [l.id, l.spaces]));
+  const out = centralParkLive(await r.text(), spaces, fmtLocal(localNow()));
+  if (!Object.keys(out).length) throw new Error("no free-space counts on the page: layout changed?");
+  return out;
+}
+
 const SOURCES: Record<string, () => Promise<LiveMap>> = {
   city: async () => cityLive(await cityStatus()),
+  centralpark: centralPark,
 };
 
 // Reads every source; one that fails is logged and keeps its last row, which ages out by MAX_AGE.
