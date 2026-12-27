@@ -1,24 +1,20 @@
-# Looks at the public site's map in real browsers. Reads only; no secrets.
+# Looks at the public site's map in Safari on the iPhone simulator. Reads only; no secrets.
 name: map check
-on: { push: { branches: [design-preview], paths: [map-check.mjs, .github/workflows/map-check.yml] } }
+on: { push: { branches: [design-preview], paths: [ios.mjs, .github/workflows/map-check.yml] } }
 permissions: {}
 jobs:
-  chrome:
-    runs-on: ubuntu-latest
+  iphone:
+    strategy: { fail-fast: false, matrix: { os: [macos-latest, macos-15] } }
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 25
+    env: { TAG: "${{ matrix.os }}", BASE: "https://rawcdn.githack.com/${{ github.repository }}/${{ github.sha }}/shot/" }
     steps:
       - uses: actions/setup-node@v5
         with: { node-version: 22 }
       - run: |
-          curl -fsS "https://raw.githubusercontent.com/${{ github.repository }}/${{ github.sha }}/map-check.mjs" -o map-check.mjs
-          node map-check.mjs "new|https://tlv-parking.roee-agents.workers.dev/|light" "old|https://tlv-parking.tlv-parking.workers.dev/|light" "dark|https://tlv-parking.roee-agents.workers.dev/?lang=en|dark"
-          for f in shots/*.jpg; do echo "SHOT $f $(base64 -w0 $f)"; done
-  iphone:
-    runs-on: macos-latest
-    steps:
-      - run: |
-          xcrun simctl list devices available | grep iPhone | head -12
-          U=$(xcrun simctl list devices available | grep -E "iPhone 1[5-9]" | head -1 | grep -oE "[0-9A-F-]{36}")
-          xcrun simctl boot $U; xcrun simctl bootstatus $U -b | tail -1
-          shot() { xcrun simctl io $U screenshot /tmp/s.png >/dev/null; sips -Z 1100 -s format jpeg -s formatOptions 55 /tmp/s.png --out /tmp/s.jpg >/dev/null; echo "SHOT shots/ios-$1.jpg $(base64 -i /tmp/s.jpg | tr -d '\n')"; }
-          xcrun simctl openurl $U "https://tlv-parking.roee-agents.workers.dev/"; sleep 60; shot new1; sleep 20; shot new2
-          xcrun simctl openurl $U "https://tlv-parking.tlv-parking.workers.dev/"; sleep 40; shot old
+          xcrun simctl list runtimes | grep iOS
+          sudo safaridriver --enable || true
+          curl -fsS "https://raw.githubusercontent.com/${{ github.repository }}/${{ github.sha }}/ios.mjs" -o ios.mjs
+          node ios.mjs "blank|t.html?style=blank" "liberty|t.html?style=liberty" "painted|t.html?style=painted" "painted321|t.html?style=painted&pins=321" "painteddpr1|t.html?style=painted&dpr=1" "site|https://tlv-parking.roee-agents.workers.dev/" "old|https://tlv-parking.tlv-parking.workers.dev/"
+          ls -t ~/Library/Logs/DiagnosticReports | head -20
+          for f in $(ls -t ~/Library/Logs/DiagnosticReports/*WebContent* ~/Library/Logs/DiagnosticReports/*GPU* 2>/dev/null | head -2); do echo "== $f"; head -c 6000 "$f"; done

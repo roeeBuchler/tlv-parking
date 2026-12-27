@@ -1,0 +1,46 @@
+<!doctype html><html lang="he" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@6.12.0/dist/maplibre-gl.css">
+<style>html,body{margin:0;height:100%;overflow:hidden}#map{position:fixed;inset:0}.pin{width:14px;height:14px;border-radius:50%;background:#e60}</style><div id="map"></div>
+<script>window.LOG=[];const T0=performance.now();const lg=(...x)=>LOG.push(Math.round(performance.now()-T0)+" "+x.join(" "));addEventListener("error",e=>lg("ERR",e.message));addEventListener("unhandledrejection",e=>lg("REJ",e.reason?.message??e.reason));</script>
+<script type="module">
+import { Map, Marker } from "https://cdn.jsdelivr.net/npm/maplibre-gl@6.12.0/dist/maplibre-gl.mjs";
+const p=new URLSearchParams(location.search),EN=false;
+const dark = matchMedia("(prefers-color-scheme: dark)");
+const MAPS = {
+  light: { land: "#f4f3f1", block: "#efedea", green: "#cfeed8", sand: "#f7ecd0", water: "#96d9ec", house: "#e6e4e0", minor: "#dbe1e8", mid: "#c6d1dc", major: "#b3c2d1", fast: "#93a8bd", rail: "#cfcdca", text: "#4a5563", sea: "#1c6a80", halo: "#ffffff" },
+  dark: { land: "#1d2229", block: "#20262e", green: "#1e3a2b", sand: "#2f2c24", water: "#0f3a4a", house: "#282f38", minor: "#36404b", mid: "#435060", major: "#506072", fast: "#667a91", rail: "#39424c", text: "#b4c0cd", sea: "#7cc3d8", halo: "#1d2229" },
+};
+const MAP_NAME = ["coalesce", ["get", EN ? "name:en" : "name:he"], ...(EN ? [["get", "name_en"], ["get", "name:latin"]] : []), ["get", "name"]];
+function paint(style, c) {
+  const road = (id) => (/rail/.test(id) ? c.rail : /motorway/.test(id) ? c.fast : /trunk_primary/.test(id) ? c.major : /secondary|link/.test(id) ? c.mid : c.minor);
+  const layers = style.layers.filter((l) => !/building-3d|poi_r|natural_earth|pattern|wetland|casing|hatching|park_outline|shield/.test(l.id)).map((l) => {
+    const p = { ...l.paint }, src = l["source-layer"];
+    if (l.type === "background") p["background-color"] = c.land;
+    else if (l.type === "symbol") {
+      const water = /water/.test(src ?? "");
+      Object.assign(p, { "text-color": water ? c.sea : c.text, "text-halo-color": water ? c.water : c.halo, "text-halo-width": 1.5, "text-halo-blur": 0 });
+      return { ...l, paint: p, layout: { ...l.layout, ...(l.layout?.["text-field"] && { "text-field": MAP_NAME, "text-transform": "none", "text-letter-spacing": 0 }) } };
+    } else if (l.type === "line") {
+      if (src === "waterway") p["line-color"] = c.water;
+      if (src === "transportation") p["line-color"] = road(l.id);
+      if (src === "boundary") p["line-color"] = c.rail;
+    } else if (l.type === "fill") {
+      delete p["fill-outline-color"];
+      p["fill-color"] = src === "water" ? c.water : src === "building" ? c.house : /sand/.test(l.id) ? c.sand : /residential|school|hospital|aeroway/.test(l.id) ? c.block : c.green;
+      if (/park|landcover/.test(src)) p["fill-opacity"] = 1;
+    }
+    return { ...l, paint: p };
+  });
+  return { ...style, layers };
+}
+
+const g=document.createElement("canvas").getContext("webgl2");lg("gl",g?g.getParameter((g.getExtension("WEBGL_debug_renderer_info")??{}).UNMASKED_RENDERER_WEBGL??g.RENDERER)+" tex"+g.getParameter(g.MAX_TEXTURE_SIZE):"none");
+const url="https://tiles.openfreemap.org/styles/liberty",o={container:"map",center:[34.78,32.075],zoom:13};
+if(p.get("dpr"))o.pixelRatio=+p.get("dpr");
+if(p.get("style")!=="painted")o.style=p.get("style")==="blank"?{version:8,sources:{},layers:[{id:"b",type:"background",paint:{"background-color":"#9cf"}}]}:url;
+const map=window.map=new Map(o);
+if(p.get("style")==="painted")map.setStyle(url,{diff:false,transformStyle:(_,n)=>paint(n,MAPS.light)});
+for(const k of ["style.load","load","idle","webglcontextlost","webglcontextrestored"])map.on(k,()=>lg(k));
+map.on("error",e=>lg("map error",e.error?.message??e.message));
+for(let i=0;i<+(p.get("pins")??0);i++){const el=document.createElement("div");el.className="pin";new Marker({element:el}).setLngLat([34.75+Math.random()*.06,32.04+Math.random()*.07]).addTo(map);}
+</script></html>
