@@ -1,0 +1,17 @@
+<!doctype html><meta charset="utf-8"><title>check</title><pre id="r" style="white-space:pre-wrap;font:13px/1.5 monospace"></pre><script>
+const B="https://tlv-parking.roee-agents.workers.dev",out=(...x)=>r.textContent+=x.map(y=>typeof y==="string"?y:JSON.stringify(y)).join(" ")+"\n";
+const get=async p=>{const x=await fetch(B+p);return[x.status,await x.json().catch(()=>null)]};
+(async()=>{
+ let[s,d]=await get("/api/search?duration=120");const n=(f)=>d.results.filter(f).length;
+ out("search",s,"count",d.results.length,"live ahuzot",n(x=>x.live&&x.id.startsWith("ahuzot")),"with status",n(x=>x.live&&x.id.startsWith("ahuzot")&&["free","few","full","closed"].includes(x.live.status)),"centralpark",n(x=>x.live&&x.id.startsWith("centralpark")),d.results.find(x=>x.live&&x.id.startsWith("ahuzot"))?.live,d.results.find(x=>x.live&&x.id.startsWith("centralpark"))?.live);
+ [s,d]=await get("/api/lots/centralpark-6");out("lot",s,d.live,"crowd_prices" in d);
+ [s,d]=await get("/api/reports");out("reports",s);
+ let sid;const mcp=async(b)=>{const x=await fetch(B+"/mcp",{method:"POST",headers:{"content-type":"application/json",accept:"application/json, text/event-stream",...(sid?{"mcp-session-id":sid}:{})},body:JSON.stringify({jsonrpc:"2.0",...b})});sid??=x.headers.get("mcp-session-id");const t=await x.text();return[x.status,t]};
+ try{
+  out("mcp init",...(await mcp({id:1,method:"initialize",params:{protocolVersion:"2025-06-18",capabilities:{},clientInfo:{name:"check",version:"1"}}})).map(x=>String(x).slice(0,300)));
+  let t=(await mcp({id:2,method:"tools/list",params:{}}));out("mcp tools",t[0],[...t[1].matchAll(/"name":"([a-z_]+)"/g)].map(m=>m[1]));
+  t=await mcp({id:3,method:"tools/call",params:{name:"search_parking",arguments:{near:"הבימה",duration_minutes:120,limit:3}}});out("mcp search",t[0],t[1].slice(0,1500),"live:",/"live":\{|\\"live\\":\{/.test(t[1]),"crowd:",/crowd/.test(t[1]));
+  t=await mcp({id:4,method:"tools/call",params:{name:"get_lot_details",arguments:{id:"centralpark-6",duration_minutes:120}}});out("mcp lot",t[0],t[1].slice(0,500),"free:",t[1].match(/free\\?":\s?\d+/)?.[0]);
+ }catch(e){out("mcp error",String(e))}
+ out("done")})().catch(e=>out("error",String(e)));
+</script>
