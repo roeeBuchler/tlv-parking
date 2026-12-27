@@ -105,7 +105,7 @@ const GREEN: Record<number, G | null> = {
     tariffs: [{ days: WEEK, from: "00:00", to: "00:00", kind: "per_minute", rate: 30, daily_max: 120 }] },
   2142: { name: "חניון בן יהודה 11", address: "בן יהודה 11", lat: 32.07468, lng: 34.76791,
     text: "ראשון–רביעי, תעריף יום: שעה ראשונה ₪18, כל רבע שעה נוספת ₪6, מקסימום ליום ₪90. / ראשון–רביעי, תעריף ערב: שעה ראשונה ₪20, כל רבע שעה נוספת ₪7, מקסימום ₪90. / חמישי–שבת: שעה ראשונה ₪25, כל רבע שעה נוספת ₪7, מקסימום ליום ₪100. / חניה יומית / אובדן כרטיס / 100 ליום ₪ / שישי שבת",
-    tariffs: [step(THU_SAT, "00:00", "00:00", 25, 7, 100), step(SUN_WED, "18:00", "06:00", 20, 7, 90), step(SUN_WED, "06:00", "18:00", 18, 6, 90)] }, // ponytail: the site gives no evening start; 18:00 assumed, as at nearby Green lots
+    tariffs: [step(THU_SAT, "06:00", "06:00", 25, 7, 100), step(SUN_WED, "18:00", "06:00", 20, 7, 90), step(SUN_WED, "06:00", "18:00", 18, 6, 90)] }, // ponytail: the site gives no evening start; 18:00 assumed, as at nearby Green lots. Thu-Sat runs 06:00 to 06:00 so Sunday's small hours are covered
   1969: { name: "חניון דוד חכמי 16", address: "דוד חכמי 16", lat: 32.06335, lng: 34.78201,
     text: "שעה ראשונה או חלק ממנה - ₪18 / כל רבע שעה נוספת או חלק ממנה - ₪6 / חניה יומית / ₪70 / אובדן כרטיס / 100 ליום ₪ / שישי שבת / שישי או שבת מהשעה 6:00 ועד השעה 6:00 למחרת. 25 ש\"ח ₪ / בימי חול, כניסה משעה 19:00: מחיר קבוע 20 ש״ח",
     tariffs: [flat(FRI_SAT, "06:00", "06:00", 25), flat(SUN_THU, "19:00", "06:00", 20), step(SUN_THU, "06:00", "19:00", 18, 6, 70)] },

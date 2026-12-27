@@ -24,6 +24,10 @@ for (let t = Date.UTC(year, 0, 1); t < Date.UTC(year + 2, 0, 1); t += 864e5) if 
 writeFileSync("data/holidays.json", JSON.stringify(holidays, null, 1) + "\n");
 const { quote, parseLocal, inWindow } = await import("../src/engine.ts"); // after holidays.json is fresh
 
+// last week's data: the fallback when a source is down or stops matching (OSM, operator sites, GIS coordinates)
+let old: any[] = [];
+try { old = JSON.parse(readFileSync("data/lots.json", "utf8")); } catch {}
+
 // 2. GIS layer 970: coordinates + live-status key
 const gis = await gisQuery(970, { where: "1=1", outFields: "code_achoza,shem_chenyon,ktovet,lat,lon" });
 // join key; drops vowel letters (ברזאני = ברזני)
@@ -56,8 +60,13 @@ for (const id of ids) {
   if (!name || !tariff_text) { problems.push(`ID ${id}: page layout changed (no name/tariff)`); continue; }
 
   const g = gis.find((g) => key(g.shem_chenyon) === key(name)) ?? gis.find((g) => key(g.ktovet) === key(address));
-  const pos = g ? { lat: g.lat, lng: g.lon } : await geocode(address).then((p) => p[0] && { lat: p[0].lat, lng: p[0].lng });
+  // a lot we already placed keeps last week's coordinates and live key when the GIS stops matching it
+  // (layer 970 was reloaded 2026-12-26 and three lots lost their match)
+  const prev = old.find((o) => o.id === `ahuzot-${id}`);
+  const pos = g ? { lat: g.lat, lng: g.lon } : await geocode(address).then((p) => p[0] && { lat: p[0].lat, lng: p[0].lng })
+    ?? (prev && { lat: prev.lat, lng: prev.lng });
   if (!pos) { problems.push(`ID ${id} ${name}: no coordinates for "${address}"`); continue; }
+  if (!g && prev) console.warn(`ID ${id} ${name}: no GIS match, keeping last week's coordinates`);
 
   const parsed = parseTariff(tariff_text);
   if (!parsed.tariffs && !/בהתאם לשילוט/.test(tariff_text)) problems.push(`ID ${id} ${name}: unparsed tariff text`);
@@ -68,12 +77,9 @@ for (const id of ids) {
     serves: field("מתחם, איזור אותו משמש החניון"), hours_text: field("שעות פעילות החניון").replace(/^שעות פעילות החניון:\s*/, ""),
     ...(/החניון מונגש לנכים/.test(html) && { accessible: true }),
     tariff_text, ...parsed, ...overrides[id],
-    live_key: g?.code_achoza, source_url, verified_at: today,
+    live_key: g?.code_achoza ?? prev?.live_key, source_url, verified_at: today,
   });
 }
-
-let old: any[] = [];
-try { old = JSON.parse(readFileSync("data/lots.json", "utf8")); } catch {}
 
 // 4. private operators. A site that is down or answers with a web page instead of its data (greenparking.co.il's
 // price API did, 2026-12-27) keeps last week's lots for that operator, so one site can't sink the whole refresh.

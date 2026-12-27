@@ -9588,8 +9588,8 @@
      "fri",
      "sat"
     ],
-    "from": "00:00",
-    "to": "00:00",
+    "from": "06:00",
+    "to": "06:00",
     "kind": "step",
     "first_hour": 25,
     "step_minutes": 15,
