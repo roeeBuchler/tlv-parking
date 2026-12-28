@@ -1,4 +1,4 @@
-# The public site at iPhone size in WebKit and Chromium. Reads only; no secrets.
+# The fixed site at iPhone size in WebKit and Chromium. Reads only; no secrets.
 name: webkit check
 on: { push: { branches: [design-preview], paths: [wk.mjs, live/**, .github/workflows/webkit-check.yml] } }
 permissions: {}
@@ -6,13 +6,12 @@ jobs:
   phone:
     runs-on: ubuntu-latest
     timeout-minutes: 12
-    env: { BASE: "https://rawcdn.githack.com/${{ github.repository }}/${{ github.sha }}/shot/", SITE: "https://tlv-parking.roee-agents.workers.dev/" }
     steps:
       - uses: actions/setup-node@v5
         with: { node-version: 22 }
       - run: |
-          mkdir c && cd c && npm init -y >/dev/null && npm i --no-audit --no-fund playwright >/dev/null && npx playwright install --with-deps webkit chromium >/dev/null 2>&1
-          curl -fsS "https://raw.githubusercontent.com/${{ github.repository }}/${{ github.sha }}/wk.mjs" -o wk.mjs
-          F="https://rawcdn.githack.com/${{ github.repository }}/${{ github.sha }}/live/index.html"
-          node wk.mjs webkit fixed "$F" > a.log 2>&1 & node wk.mjs chromium fixed "$F" > b.log 2>&1 & node wk.mjs webkit fixedendark "$F?lang=en" dark > c.log 2>&1 &
-          wait; cat a.log b.log c.log
+          curl -fsSL "https://codeload.github.com/${{ github.repository }}/tar.gz/${{ github.sha }}" | tar xz --strip-components=1
+          node server.mjs & npm init -y >/dev/null && npm i --no-audit --no-fund playwright >/dev/null && npx playwright install --with-deps webkit chromium >/dev/null 2>&1
+          F=http://localhost:8080/
+          (node wk.mjs webkit fixed "$F"; node wk.mjs webkit fixeddark "$F" dark) > a.log 2>&1 & A=$!; (node wk.mjs chromium fixed "$F"; node wk.mjs chromium fixedendark "$F?lang=en" dark) > b.log 2>&1 & B=$!; node wk.mjs webkit live "https://tlv-parking.roee-agents.workers.dev/" > c.log 2>&1 & C=$!
+          wait $A $B $C; cat a.log b.log c.log

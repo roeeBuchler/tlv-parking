@@ -1,5 +1,5 @@
-import "https://cdn.jsdelivr.net/npm/@m3e/web@2.14.1/dist/all.min.js"; // Material 3 Expressive components (<m3e-*>)
-import { Map, Marker, Popup, NavigationControl, GeolocateControl } from "https://cdn.jsdelivr.net/npm/maplibre-gl@6.23.1/dist/maplibre-gl.mjs";
+import "./lib/m3e-2.14.1/all.min.js"; // Material 3 Expressive components (<m3e-*>)
+import { Map, Marker, Popup, NavigationControl, GeolocateControl } from "./lib/maplibre-gl-6.23.1/maplibre-gl.mjs";
 
 const $ = (s) => document.querySelector(s);
 const EN = document.documentElement.lang === "en"; // set by the inline script in index.html before first paint

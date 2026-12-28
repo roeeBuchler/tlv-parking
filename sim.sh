@@ -3,7 +3,7 @@ V="$1"; shift
 U=$(xcrun simctl list devices available | sed -n "/-- iOS ${V//./\\.}/,/^-- /p" | grep -E "iPhone 1[67]" | head -1 | grep -oE "[0-9A-F]{8}-[0-9A-F-]{27}")
 xcrun simctl boot $U; xcrun simctl bootstatus $U -b | tail -1; sleep 10
 xcrun simctl list devices | grep $U
-for x in "$@"; do n=${x%%|*}; u=${x#*|}; case $u in http*) ;; *) u="$BASE$u";; esac
+for x in "$@"; do n=${x%%|*}; u=${x#*|}; case $u in http*) ;; *) u="http://localhost:8080/$u";; esac
   xcrun simctl terminate $U com.apple.mobilesafari 2>/dev/null; sleep 2
   xcrun simctl openurl $U "$u"; for t in 1 2; do sleep 14; xcrun simctl io $U screenshot /tmp/s.png >/dev/null 2>&1; sips -Z 900 -s format jpeg -s formatOptions 50 /tmp/s.png --out /tmp/s.jpg >/dev/null; echo "SHOT shots/$TAG-$n-$t.jpg $(base64 -i /tmp/s.jpg | tr -d '\n')"; done
 done

@@ -4,7 +4,7 @@
 <script>window.LOG=[];const T0=performance.now();const lg=(...x)=>{LOG.push(Math.round(performance.now()-T0)+" "+x.join(" "));L0.textContent=location.search+"\n"+LOG.slice(-22).join("\n")};try{const n=+(sessionStorage.n??0)+1;sessionStorage.n=n;setTimeout(()=>lg("page load number",n))}catch{};addEventListener("error",e=>lg("ERR",e.message));addEventListener("unhandledrejection",e=>lg("REJ",e.reason?.message??e.reason));</script>
 <script type="module">
 const p=new URLSearchParams(location.search),EN=false;
-const { Map, Marker } = await import(`https://cdn.jsdelivr.net/npm/maplibre-gl@${p.get("v")??"6.12.0"}/dist/maplibre-gl.mjs`);
+const { Map, Marker } = await import(p.get("v")==="local"?"/lib/maplibre-gl-6.23.1/maplibre-gl.mjs":"https://cdn.jsdelivr.net/npm/maplibre-gl@6.12.0/dist/maplibre-gl.mjs").catch(e=>{lg("import",e.message);throw e});
 const dark = matchMedia("(prefers-color-scheme: dark)");
 const MAPS = {
   light: { land: "#f4f3f1", block: "#efedea", green: "#cfeed8", sand: "#f7ecd0", water: "#96d9ec", house: "#e6e4e0", minor: "#dbe1e8", mid: "#c6d1dc", major: "#b3c2d1", fast: "#93a8bd", rail: "#cfcdca", text: "#4a5563", sea: "#1c6a80", halo: "#ffffff" },

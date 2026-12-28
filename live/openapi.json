@@ -1,0 +1,72 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "TLV Parking",
+    "version": "1.0.0",
+    "description": "Tel Aviv-Yafo parking lots with estimated prices for a time window. Times are Asia/Jerusalem. Prices are estimates; the sign at the gate prevails. Coverage: Ahuzot HaHof municipal lots, Central Park, Green Parking, Azrieli, Dizengoff Center and Sarona with prices; other public lots (city license registry, OpenStreetMap) with price_ils null."
+  },
+  "servers": [{ "url": "/" }],
+  "paths": {
+    "/api/search": {
+      "get": {
+        "operationId": "searchParking",
+        "summary": "Parking lots near a place, ranked by estimated price for the time window",
+        "parameters": [
+          { "name": "near", "in": "query", "schema": { "type": "string" }, "description": "Place or address, Hebrew or English, e.g. 'Dizengoff Center' or 'דיזנגוף 50'" },
+          { "name": "lat", "in": "query", "schema": { "type": "number" } },
+          { "name": "lng", "in": "query", "schema": { "type": "number" } },
+          { "name": "start", "in": "query", "schema": { "type": "string" }, "description": "Entry time, local, e.g. 2026-10-10T14:00. Default: now." },
+          { "name": "weekday", "in": "query", "schema": { "type": "string", "enum": ["sun", "mon", "tue", "wed", "thu", "fri", "sat"] }, "description": "Next such day, with `time`" },
+          { "name": "time", "in": "query", "schema": { "type": "string" }, "description": "HH:MM" },
+          { "name": "duration", "in": "query", "schema": { "type": "integer", "default": 120 }, "description": "Minutes" },
+          { "name": "max_walk", "in": "query", "schema": { "type": "integer", "default": 800 }, "description": "Meters, straight line" },
+          { "name": "resident", "in": "query", "schema": { "type": "integer", "enum": [0, 1] }, "description": "1 = Tel Aviv resident" },
+          { "name": "zone", "in": "query", "schema": { "type": "integer", "enum": [1, 2, 4, 6, 7, 9, 10, 12, 13] }, "description": "The user's TLV residential parking permit zone (blue-white parking there is free)" },
+          { "name": "apps", "in": "query", "schema": { "type": "string" }, "description": "Comma list: pango,cello,moovit,centralpark (centralpark = Central Park in-app price)" },
+          { "name": "transit", "in": "query", "schema": { "type": "integer", "enum": [0, 1] }, "description": "1 = will ride a TLV bus the same day" },
+          { "name": "sub", "in": "query", "schema": { "type": "string", "enum": ["full", "night", "weekdays", "motorcycle", "reserved"] }, "description": "Monthly pass instead of a one-off stay: only lots selling it (night = evenings/nights, full = 24/7), ranked by the pass price (subscription.price_ils, ILS incl. VAT); time and duration are ignored. source 'city' prices may be out of date." },
+          { "name": "sort", "in": "query", "schema": { "type": "string", "enum": ["price", "distance"] } },
+          { "name": "walk", "in": "query", "schema": { "type": "string", "enum": ["far", "normal", "near"], "default": "normal" }, "description": "How far the user is happy to walk; shapes `best`, the one recommendation (a lot, or blue-white first with `best.lot` as the fallback)" },
+          { "name": "limit", "in": "query", "schema": { "type": "integer" } },
+          { "name": "ev", "in": "query", "schema": { "type": "integer", "enum": [0, 1] }, "description": "1 = only lots known to have EV chargers" },
+          { "name": "covered", "in": "query", "schema": { "type": "integer", "enum": [0, 1] }, "description": "1 = only lots known to be covered (inferred from a published height limit)" },
+          { "name": "accessible", "in": "query", "schema": { "type": "integer", "enum": [0, 1] }, "description": "1 = only lots known to be accessible / with disabled bays" },
+          { "name": "height", "in": "query", "schema": { "type": "number" }, "description": "Car height in meters: drops lots with a lower published limit; lots with no published limit (height_m null) stay" }
+        ],
+        "responses": { "200": { "description": "resolved_location, query, street (blue-white curbside parking at the point: zone, price_ils, chance_pct estimate; null outside TLV zones), results[] (price_ils null = price on sign), caveats[]" } }
+      }
+    },
+    "/api/lots/{id}": {
+      "get": {
+        "operationId": "getLot",
+        "summary": "One lot: tariffs, original Hebrew tariff text, hours, offers, live status, quote, links",
+        "parameters": [
+          { "name": "id", "in": "path", "required": true, "schema": { "type": "string" }, "description": "e.g. ahuzot-94" },
+          { "name": "start", "in": "query", "schema": { "type": "string" } },
+          { "name": "duration", "in": "query", "schema": { "type": "integer", "default": 120 } },
+          { "name": "resident", "in": "query", "schema": { "type": "integer", "enum": [0, 1] } }
+        ],
+        "responses": { "200": { "description": "Lot details" }, "404": { "description": "No such lot" } }
+      }
+    },
+    "/api/places": {
+      "get": {
+        "operationId": "resolvePlace",
+        "summary": "Place or address to coordinates (ambiguous names return several)",
+        "parameters": [{ "name": "q", "in": "query", "required": true, "schema": { "type": "string" } }],
+        "responses": { "200": { "description": "candidates[]" } }
+      }
+    },
+    "/api/street": {
+      "get": {
+        "operationId": "streetZones",
+        "summary": "The street nearest a point and the blue-white parking zones along it, by side and house number",
+        "parameters": [
+          { "name": "lat", "in": "query", "required": true, "schema": { "type": "number" } },
+          { "name": "lng", "in": "query", "required": true, "schema": { "type": "number" } }
+        ],
+        "responses": { "200": { "description": "{street, street_en, odd: [{zone, from, to}], even: [...]}" }, "404": { "description": "Not in a Tel Aviv-Yafo parking zone" } }
+      }
+    }
+  }
+}
