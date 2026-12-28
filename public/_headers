@@ -1,0 +1,3 @@
+# the folder names carry the version, so a browser may keep these files
+/lib/*
+  Cache-Control: public, max-age=31536000, immutable

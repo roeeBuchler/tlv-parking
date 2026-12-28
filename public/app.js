@@ -1,5 +1,5 @@
-import "https://cdn.jsdelivr.net/npm/@m3e/web@2.14.1/dist/all.min.js"; // Material 3 Expressive components (<m3e-*>)
-import { Map, Marker, Popup, NavigationControl, GeolocateControl } from "https://cdn.jsdelivr.net/npm/maplibre-gl@6.12.0/dist/maplibre-gl.mjs";
+import "./lib/m3e-2.14.1/all.min.js"; // Material 3 Expressive components (<m3e-*>)
+import { Map, Marker, Popup, NavigationControl, GeolocateControl } from "./lib/maplibre-gl-6.23.1/maplibre-gl.mjs";
 
 const $ = (s) => document.querySelector(s);
 const EN = document.documentElement.lang === "en"; // set by the inline script in index.html before first paint
@@ -190,7 +190,7 @@ if (map) {
   map.on("zoom", far);
   far();
 }
-function atMe(c) { state.center = { lat: c.latitude, lng: c.longitude, label: L("המיקום שלי", "My location") }; state.alts = []; state.shown = 0; load().then(() => showList(HALF)); }
+function atMe(c) { pin?.remove(); state.center = { lat: c.latitude, lng: c.longitude, label: L("המיקום שלי", "My location") }; state.alts = []; state.shown = 0; load().then(() => showList(HALF)); }
 function noFix() { toast(L("לא קיבלנו את המיקום. אשרו גישה למיקום בדפדפן, או חפשו כתובת.", "No location. Allow location access in the browser, or search an address.")); }
 $("#loc").addEventListener("click", () => (geo ? geo.trigger() : navigator.geolocation?.getCurrentPosition((e) => atMe(e.coords), noFix)));
 let pin, pins = [];

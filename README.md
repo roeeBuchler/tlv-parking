@@ -16,7 +16,7 @@ pipeline/          ahuzot.co.il + GIS, centralpark.co.il, greenparking.co.il, ma
                    city license registry (GIS 556) + OpenStreetMap -> unpriced lots; all into data/lots.json; hebcal -> data/holidays.json; parking zones -> data/zones.json
 data/offers.json   hand-curated deals · data/places.json  landmarks
 public/pois.tsv    ~55k businesses for place search (npm run pois): Overture Maps, + Foursquare OS Places with HF_TOKEN
-public/            the site: Material 3 Expressive components (@m3e/web, as on the discounts site) and MapLibre, both from CDN, no build step;
+public/            the site: Material 3 Expressive components (@m3e/web, as on the discounts site) and MapLibre, both kept in public/lib so the page needs no CDN to draw the map, no build step;
                    llms.txt, openapi.json
 ```
 

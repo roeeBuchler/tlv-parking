@@ -14,13 +14,13 @@
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1d2229">
 <title>חניונים בתל אביב</title>
 <meta name="description" content="מפת חניונים בתל אביב-יפו (אחוזות החוף, סנטרל פארק, גרין פרקינג) עם מחיר משוער לשעה וליום שבחרתם, תפוסה בזמן אמת והטבות.">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@6.12.0/dist/maplibre-gl.css">
+<link rel="stylesheet" href="lib/maplibre-gl-6.23.1/maplibre-gl.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght,ROND@6..144,400..800,0..100&family=Noto+Sans+Hebrew:wght@400..800&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0..1,0&icon_names=accessible,account_circle,add,arrow_back,arrow_forward,badge,block,calendar_month,check_circle,chevron_left,chevron_right,close,cloud_off,delete,directions_bus,directions_walk,edit,ev_station,garage,height,home,info,link,local_offer,local_parking,logout,map,my_location,navigation,place,recommend,remove,schedule,search,smartphone,timer,tune,two_wheeler,warning&display=block">
 <!-- Material 3 Expressive web components, the same build as the discounts site: https://github.com/matraic/m3e -->
-<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/@m3e/web@2.14.1/dist/all.min.js">
+<link rel="modulepreload" href="lib/m3e-2.14.1/all.min.js">
 <style>
   /* Google's Material 3 Expressive. The components generate the --md-sys-color-* roles; the main ones are set here to the
      blue and greys of Google's own apps. What is ours is the price: four tonal bands (t1 cheap … t4 dear), shared by
@@ -130,6 +130,7 @@
   .far .pin { padding: 0; }
   .far .pin .plate:not(.sel) { width: 14px; min-width: 0; height: 14px; padding: 0; border-radius: 50%; font-size: 0; }
   .far .pin .plate.sign:not(.sel) { width: 10px; height: 10px; border-radius: 3px; opacity: .7; }
+  .far .pin .plate::after { content: ""; position: absolute; inset: -9px; } /* a dot is small, a finger is not */
   .far .pin .plate:not(.sel)::before, .far .pin .plate:not(.sel) .live { display: none; }
   .dest { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 22px 22px 22px 4px; transform: rotate(-45deg); background: #041e49; color: #fff; box-shadow: 0 0 0 2px #fff, var(--shadow); }
   .dest m3e-icon { transform: rotate(45deg); }
