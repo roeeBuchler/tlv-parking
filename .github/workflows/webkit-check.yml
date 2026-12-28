@@ -1,6 +1,6 @@
 # The public site at iPhone size in WebKit and Chromium. Reads only; no secrets.
 name: webkit check
-on: { push: { branches: [design-preview], paths: [wk.mjs, .github/workflows/webkit-check.yml] } }
+on: { push: { branches: [design-preview], paths: [wk.mjs, live/**, .github/workflows/webkit-check.yml] } }
 permissions: {}
 jobs:
   phone:
@@ -13,5 +13,6 @@ jobs:
       - run: |
           mkdir c && cd c && npm init -y >/dev/null && npm i --no-audit --no-fund playwright >/dev/null && npx playwright install --with-deps webkit chromium >/dev/null 2>&1
           curl -fsS "https://raw.githubusercontent.com/${{ github.repository }}/${{ github.sha }}/wk.mjs" -o wk.mjs
-          node wk.mjs webkit site "$SITE" > a.log 2>&1 & node wk.mjs chromium site "$SITE" > b.log 2>&1 & node wk.mjs webkit tpaint "${BASE}t.html?style=painted&pins=321" > c.log 2>&1 & node wk.mjs webkit old "https://tlv-parking.tlv-parking.workers.dev/" > d.log 2>&1 &
-          wait; cat a.log b.log c.log d.log
+          F="https://rawcdn.githack.com/${{ github.repository }}/${{ github.sha }}/live/index.html"
+          node wk.mjs webkit fixed "$F" > a.log 2>&1 & node wk.mjs chromium fixed "$F" > b.log 2>&1 & node wk.mjs webkit fixedendark "$F?lang=en" dark > c.log 2>&1 &
+          wait; cat a.log b.log c.log

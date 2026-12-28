@@ -1,6 +1,6 @@
 # Looks at the public site's map in Safari on the iPhone simulator. Reads only; no secrets.
 name: map check
-on: { push: { branches: [design-preview], paths: [sim.sh, .github/workflows/map-check.yml] } }
+on: { push: { branches: [design-preview], paths: [sim.sh, live/**, .github/workflows/map-check.yml] } }
 permissions: {}
 jobs:
   iphone:
@@ -11,4 +11,4 @@ jobs:
     steps:
       - run: |
           curl -fsS "https://raw.githubusercontent.com/${{ github.repository }}/${{ github.sha }}/sim.sh" -o sim.sh
-          bash sim.sh ${{ matrix.ios }} "blank|t.html?style=blank" "liberty|t.html?style=liberty" "liberty623|t.html?style=liberty&v=6.23.1" "painted|t.html?style=painted" "painted321|t.html?style=painted&pins=321" "site|https://tlv-parking.roee-agents.workers.dev/"
+          bash sim.sh ${{ matrix.ios }} "blank|t.html?style=blank" "liberty|t.html?style=liberty" "liberty623|t.html?style=liberty&v=6.23.1" "site|https://tlv-parking.roee-agents.workers.dev/" "fixed|../live/index.html"
